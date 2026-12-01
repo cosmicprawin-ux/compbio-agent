@@ -1,0 +1,26 @@
+{
+  "skills_root": "../../../compbio-skills",
+  "skills_catalog_sha256": "af6154aeedc6559612baf3e89a82ee957cb36ad6f937c728d6b4bcf5e280956e",
+  "run_root": "./run",
+  "readable_roots": [],
+  "model": {
+    "kind": "local",
+    "base_url": "http://127.0.0.1:8080/v1",
+    "name": "gemma-4-31b-it",
+    "max_tokens": 1536,
+    "timeout_seconds": 120
+  },
+  "site": {
+    "profile": "palmetto",
+    "scheduler": "slurm",
+    "enable_real_submission": false,
+    "account": "REPLACE_WITH_ACCOUNT",
+    "partition": "REPLACE_WITH_PARTITION"
+  },
+  "public_docs": {
+    "enabled": false,
+    "urls": [
+      "https://manual.gromacs.org/documentation/2025.1/onlinehelp/gmx-convert-tpr.html"
+    ]
+  }
+}

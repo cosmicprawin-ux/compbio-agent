@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compbio-agent"
+version = "0.3.1"
+description = "A LangGraph assistant for computational biophysics and bioinformatics"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["langgraph==1.2.22", "langsmith>=0.16.3,<1"]
+classifiers = ["Programming Language :: Python :: 3 :: Only", "Operating System :: POSIX"]
+
+[project.scripts]
+compbio-agent = "compbio_agent.cli:main"
+
+[tool.setuptools]
+packages = ["compbio_agent", "compbio_agent_skills"]
+package-dir = {compbio_agent = "src/compbio_agent", compbio_agent_skills = "skills"}
+include-package-data = false
+
+[tool.setuptools.package-data]
+compbio_agent = ["demo_skills/catalog.json", "demo_skills/scientific/demo/*/SKILL.md"]
+compbio_agent_skills = ["**/*.md", "**/*.json", "LICENSE"]

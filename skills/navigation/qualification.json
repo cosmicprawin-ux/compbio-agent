@@ -1,0 +1,1721 @@
+{
+  "schema": 1,
+  "scope": "Per-skill source and evidence qualifications.",
+  "source_documents": {
+    "qualification": "QUALIFICATION.md",
+    "validation": "VALIDATION.md",
+    "public_source_index": "citations/refinement-review.json"
+  },
+  "entries": [
+    {
+      "id": "admet-liability-evidence-intake",
+      "path": "execution/general-execution/drug-discovery/admet-liability-evidence-intake/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/admet-liability-evidence-intake.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "antibody-workflow-execution",
+      "path": "execution/general-execution/protein-models/antibody-workflow-execution/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/antibody-workflow-execution.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "archived-scientific-result-reuse",
+      "path": "execution/shared/provenance/archived-scientific-result-reuse/SKILL.md",
+      "layer": "execution",
+      "subject": "shared",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/archived-scientific-result-reuse.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "bulk-rnaseq-de-execution",
+      "path": "execution/general-execution/transcriptomics/bulk-rnaseq-de-execution/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-revised"
+      },
+      "public_references": "citations/by-skill/bulk-rnaseq-de-execution.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "bulk-rnaseq-design-audit-execution",
+      "path": "execution/general-execution/transcriptomics/bulk-rnaseq-design-audit-execution/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/bulk-rnaseq-design-audit-execution.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "bulk-rnaseq-reproducible-execution",
+      "path": "execution/general-execution/transcriptomics/bulk-rnaseq-reproducible-execution/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/bulk-rnaseq-reproducible-execution.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "cellular-system-controls",
+      "path": "execution/general-execution/scientific-analysis/cellular-system-controls/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/cellular-system-controls.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "checked-scientific-handoff",
+      "path": "execution/shared/agent-workflows/checked-scientific-handoff/SKILL.md",
+      "layer": "execution",
+      "subject": "shared",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/checked-scientific-handoff.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "complex-preparation-execution",
+      "path": "execution/general-execution/molecular-dynamics/complex-preparation-execution/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/complex-preparation-execution.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "compound-priority-table-intake",
+      "path": "execution/general-execution/drug-discovery/compound-priority-table-intake/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/compound-priority-table-intake.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "database-bounded-public-lookup",
+      "path": "execution/general-execution/provenance/database-bounded-public-lookup/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": true
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/database-bounded-public-lookup.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "database-provenance-packaging",
+      "path": "execution/general-execution/provenance/database-provenance-packaging/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": true
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/database-provenance-packaging.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "endpoint-binding-energy-execution",
+      "path": "execution/scientific-workflows/molecular-dynamics/endpoint-binding-energy-execution/SKILL.md",
+      "layer": "execution",
+      "subject": "scientific-workflows",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/endpoint-binding-energy-execution.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "ensemble-numerical-controls",
+      "path": "execution/general-execution/scientific-analysis/ensemble-numerical-controls/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-revised"
+      },
+      "public_references": "citations/by-skill/ensemble-numerical-controls.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "enzyme-learning-and-inference-execution",
+      "path": "execution/general-execution/protein-models/enzyme-learning-and-inference-execution/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/enzyme-learning-and-inference-execution.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "execute-bulk-rnaseq-transcript-aware-import",
+      "path": "execution/general-execution/transcriptomics/execute-bulk-rnaseq-transcript-aware-import/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-revised"
+      },
+      "public_references": "citations/by-skill/execute-bulk-rnaseq-transcript-aware-import.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "execute-celltypist-external-annotation",
+      "path": "execution/general-execution/transcriptomics/execute-celltypist-external-annotation/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/execute-celltypist-external-annotation.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "execute-milo-neighborhood-abundance",
+      "path": "execution/general-execution/transcriptomics/execute-milo-neighborhood-abundance/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-revised"
+      },
+      "public_references": "citations/by-skill/execute-milo-neighborhood-abundance.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "execute-native-plm-resume-check",
+      "path": "execution/shared/model-runtimes/execute-native-plm-resume-check/SKILL.md",
+      "layer": "execution",
+      "subject": "shared",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/execute-native-plm-resume-check.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "execute-rna-alignment-coordinate-maps",
+      "path": "execution/general-execution/rna-computation/execute-rna-alignment-coordinate-maps/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/execute-rna-alignment-coordinate-maps.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "execute-rna-foundation-formats",
+      "path": "execution/general-execution/rna-computation/execute-rna-foundation-formats/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/execute-rna-foundation-formats.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "execute-rna-secondary-structure-ensemble",
+      "path": "execution/general-execution/rna-computation/execute-rna-secondary-structure-ensemble/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-revised"
+      },
+      "public_references": "citations/by-skill/execute-rna-secondary-structure-ensemble.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "execute-rnafm-sequence-embeddings",
+      "path": "execution/general-execution/rna-computation/execute-rnafm-sequence-embeddings/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/execute-rnafm-sequence-embeddings.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "execute-rnaseq-native-pathway-tf-activity",
+      "path": "execution/general-execution/transcriptomics/execute-rnaseq-native-pathway-tf-activity/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/execute-rnaseq-native-pathway-tf-activity.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "execute-rnaseq-real-read-quantification",
+      "path": "execution/general-execution/transcriptomics/execute-rnaseq-real-read-quantification/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/execute-rnaseq-real-read-quantification.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "execute-single-cell-raw-read-count-handoff",
+      "path": "execution/general-execution/transcriptomics/execute-single-cell-raw-read-count-handoff/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/execute-single-cell-raw-read-count-handoff.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "execute-single-cell-real-batch-integration",
+      "path": "execution/general-execution/transcriptomics/execute-single-cell-real-batch-integration/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/execute-single-cell-real-batch-integration.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "execute-soupx-ambient-correction",
+      "path": "execution/general-execution/transcriptomics/execute-soupx-ambient-correction/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/execute-soupx-ambient-correction.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "frozen-label-role-guard",
+      "path": "execution/shared/provenance/frozen-label-role-guard/SKILL.md",
+      "layer": "execution",
+      "subject": "shared",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/frozen-label-role-guard.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "generated-ligand-artifact-intake",
+      "path": "execution/general-execution/drug-discovery/generated-ligand-artifact-intake/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/generated-ligand-artifact-intake.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "manifest-task-binding",
+      "path": "execution/shared/agent-workflows/manifest-task-binding/SKILL.md",
+      "layer": "execution",
+      "subject": "shared",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/manifest-task-binding.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "membrane-protein-preparation-execution",
+      "path": "execution/general-execution/molecular-dynamics/membrane-protein-preparation-execution/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/membrane-protein-preparation-execution.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "native-bme-execution",
+      "path": "execution/general-execution/scientific-analysis/native-bme-execution/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-revised"
+      },
+      "public_references": "citations/by-skill/native-bme-execution.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "observable-fit-review-execution",
+      "path": "execution/scientific-workflows/scientific-analysis/observable-fit-review-execution/SKILL.md",
+      "layer": "execution",
+      "subject": "scientific-workflows",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-revised"
+      },
+      "public_references": "citations/by-skill/observable-fit-review-execution.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-allostery-analysis",
+      "path": "sites/palmetto/palmetto/molecular-dynamics/palmetto-allostery-analysis/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-allostery-analysis.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-antibody-workflow",
+      "path": "sites/palmetto/palmetto/protein-models/palmetto-antibody-workflow/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-antibody-workflow.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-bulk-rnaseq-cpu",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-bulk-rnaseq-cpu/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-bulk-rnaseq-cpu.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-bulk-rnaseq-de",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-bulk-rnaseq-de/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-bulk-rnaseq-de.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-bulk-rnaseq-design-audit",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-bulk-rnaseq-design-audit/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-bulk-rnaseq-design-audit.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-bulk-rnaseq-transcript-aware-import",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-bulk-rnaseq-transcript-aware-import/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-bulk-rnaseq-transcript-aware-import.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-celltypist-external-annotation",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-celltypist-external-annotation/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-celltypist-external-annotation.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-cellular-controls",
+      "path": "sites/palmetto/palmetto/scientific-analysis/palmetto-cellular-controls/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-cellular-controls.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-complex-preparation",
+      "path": "sites/palmetto/palmetto/molecular-dynamics/palmetto-complex-preparation/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-complex-preparation.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-database-documentation",
+      "path": "sites/palmetto/palmetto/provenance/palmetto-database-documentation/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-database-documentation.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-ensemble-controls",
+      "path": "sites/palmetto/palmetto/scientific-analysis/palmetto-ensemble-controls/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-ensemble-controls.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-enzyme-learning-profile",
+      "path": "sites/palmetto/palmetto/protein-models/palmetto-enzyme-learning-profile/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-enzyme-learning-profile.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-membrane-preparation-profile",
+      "path": "sites/palmetto/palmetto/molecular-dynamics/palmetto-membrane-preparation-profile/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-membrane-preparation-profile.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-milo-neighborhood-abundance",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-milo-neighborhood-abundance/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-milo-neighborhood-abundance.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-protein-active-learning",
+      "path": "sites/palmetto/palmetto/protein-models/palmetto-protein-active-learning/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-protein-active-learning.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-result-handoff",
+      "path": "sites/palmetto/sites/results/palmetto-result-handoff/SKILL.md",
+      "layer": "palmetto",
+      "subject": "sites",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-result-handoff.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-rna-alignment-coordinate-maps",
+      "path": "sites/palmetto/palmetto/rna-computation/palmetto-rna-alignment-coordinate-maps/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-rna-alignment-coordinate-maps.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-rna-foundation-formats",
+      "path": "sites/palmetto/palmetto/rna-computation/palmetto-rna-foundation-formats/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-rna-foundation-formats.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-rna-secondary-structure-ensemble",
+      "path": "sites/palmetto/palmetto/rna-computation/palmetto-rna-secondary-structure-ensemble/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-rna-secondary-structure-ensemble.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-rnafm-sequence-embeddings",
+      "path": "sites/palmetto/palmetto/rna-computation/palmetto-rnafm-sequence-embeddings/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-rnafm-sequence-embeddings.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-rnaseq-native-pathway-tf-activity",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-rnaseq-native-pathway-tf-activity/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-rnaseq-native-pathway-tf-activity.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-rnaseq-real-read-quantification",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-rnaseq-real-read-quantification/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-rnaseq-real-read-quantification.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-session-access",
+      "path": "sites/palmetto/sites/access/palmetto-session-access/SKILL.md",
+      "layer": "palmetto",
+      "subject": "sites",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-session-access.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-single-cell-pseudobulk",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-single-cell-pseudobulk/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-single-cell-pseudobulk.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-single-cell-qc",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-single-cell-qc/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-single-cell-qc.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-single-cell-raw-read-count-handoff",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-single-cell-raw-read-count-handoff/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-single-cell-raw-read-count-handoff.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-single-cell-real-batch-integration",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-single-cell-real-batch-integration/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-single-cell-real-batch-integration.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-single-cell-representation",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-single-cell-representation/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-single-cell-representation.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-slurm-jobs",
+      "path": "sites/palmetto/sites/jobs/palmetto-slurm-jobs/SKILL.md",
+      "layer": "palmetto",
+      "subject": "sites",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-slurm-jobs.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-soupx-ambient-correction",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-soupx-ambient-correction/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-soupx-ambient-correction.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "palmetto-target-engagement-profile",
+      "path": "sites/palmetto/palmetto/scientific-analysis/palmetto-target-engagement-profile/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/palmetto-target-engagement-profile.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "peptide-method-execution",
+      "path": "execution/general-execution/scientific-analysis/peptide-method-execution/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/peptide-method-execution.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "peptide-palmetto-profile",
+      "path": "sites/palmetto/palmetto/scientific-analysis/peptide-palmetto-profile/SKILL.md",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/peptide-palmetto-profile.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "plm-offline-runtime-reuse",
+      "path": "execution/shared/model-runtimes/plm-offline-runtime-reuse/SKILL.md",
+      "layer": "execution",
+      "subject": "shared",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-revised"
+      },
+      "public_references": "citations/by-skill/plm-offline-runtime-reuse.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "profile-search-result-intake",
+      "path": "execution/scientific-workflows/sequence-analysis/profile-search-result-intake/SKILL.md",
+      "layer": "execution",
+      "subject": "scientific-workflows",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/profile-search-result-intake.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "protein-active-learning-execution",
+      "path": "execution/general-execution/protein-models/protein-active-learning-execution/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/protein-active-learning-execution.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "residue-network-analysis-execution",
+      "path": "execution/general-execution/molecular-dynamics/residue-network-analysis-execution/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/residue-network-analysis-execution.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "scientific-agent-tool-contracts",
+      "path": "execution/shared/agent-workflows/scientific-agent-tool-contracts/SKILL.md",
+      "layer": "execution",
+      "subject": "shared",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/scientific-agent-tool-contracts.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "scientific-job-lifecycle",
+      "path": "execution/shared/jobs/scientific-job-lifecycle/SKILL.md",
+      "layer": "execution",
+      "subject": "shared",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/scientific-job-lifecycle.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "scientific-job-recovery-receipts",
+      "path": "execution/shared/jobs/scientific-job-recovery-receipts/SKILL.md",
+      "layer": "execution",
+      "subject": "shared",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/scientific-job-recovery-receipts.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "scientific-run-receipts",
+      "path": "execution/shared/provenance/scientific-run-receipts/SKILL.md",
+      "layer": "execution",
+      "subject": "shared",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/scientific-run-receipts.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "scientific-runtime-capability-contracts",
+      "path": "execution/shared/environments/scientific-runtime-capability-contracts/SKILL.md",
+      "layer": "execution",
+      "subject": "shared",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/scientific-runtime-capability-contracts.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "scientific-runtime-readiness",
+      "path": "execution/shared/environments/scientific-runtime-readiness/SKILL.md",
+      "layer": "execution",
+      "subject": "shared",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": true
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/scientific-runtime-readiness.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "scientific-skill-artifact-evaluation",
+      "path": "execution/shared/validation/scientific-skill-artifact-evaluation/SKILL.md",
+      "layer": "execution",
+      "subject": "shared",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/scientific-skill-artifact-evaluation.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "single-cell-pseudobulk-execution",
+      "path": "execution/general-execution/transcriptomics/single-cell-pseudobulk-execution/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/single-cell-pseudobulk-execution.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "single-cell-qc-execution",
+      "path": "execution/general-execution/transcriptomics/single-cell-qc-execution/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/single-cell-qc-execution.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "single-cell-representation-execution",
+      "path": "execution/general-execution/transcriptomics/single-cell-representation-execution/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/single-cell-representation-execution.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "small-molecule-spectral-intake",
+      "path": "execution/general-execution/chemical-analysis/small-molecule-spectral-intake/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-revised"
+      },
+      "public_references": "citations/by-skill/small-molecule-spectral-intake.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "solubility-evidence-intake",
+      "path": "execution/general-execution/chemical-analysis/solubility-evidence-intake/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/solubility-evidence-intake.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "stage-evidence-reconciliation",
+      "path": "execution/shared/agent-workflows/stage-evidence-reconciliation/SKILL.md",
+      "layer": "execution",
+      "subject": "shared",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/stage-evidence-reconciliation.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "structure-runtime-and-parameter-provenance",
+      "path": "execution/shared/model-runtimes/structure-runtime-and-parameter-provenance/SKILL.md",
+      "layer": "execution",
+      "subject": "shared",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/structure-runtime-and-parameter-provenance.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "synthesis-route-record-intake",
+      "path": "execution/general-execution/drug-discovery/synthesis-route-record-intake/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-revised"
+      },
+      "public_references": "citations/by-skill/synthesis-route-record-intake.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "target-engagement-analysis-execution",
+      "path": "execution/general-execution/scientific-analysis/target-engagement-analysis-execution/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/target-engagement-analysis-execution.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "ternary-complex-evidence-intake",
+      "path": "execution/general-execution/chemical-analysis/ternary-complex-evidence-intake/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/ternary-complex-evidence-intake.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "typed-evidence-tool-review",
+      "path": "execution/shared/agent-workflows/typed-evidence-tool-review/SKILL.md",
+      "layer": "execution",
+      "subject": "shared",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/typed-evidence-tool-review.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "variant-drug-evidence-intake",
+      "path": "execution/general-execution/chemical-analysis/variant-drug-evidence-intake/SKILL.md",
+      "layer": "execution",
+      "subject": "general-execution",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/variant-drug-evidence-intake.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    }
+  ]
+}

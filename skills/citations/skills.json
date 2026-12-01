@@ -1,0 +1,1114 @@
+{
+  "schema_version": 1,
+  "association_types": {
+    "curated-topic-reference": "Newly selected topical background/implementation reference; no historical provenance or claim verification asserted."
+  },
+  "skills": [
+    {
+      "skill_id": "admet-liability-evidence-intake",
+      "source_ids": [
+        "ref-00ad490e6383a1ee68b4",
+        "ref-1b115980bc43b7be65e6",
+        "ref-290baae8a80b0772b4e6",
+        "ref-7f560f10320fe9fca55f",
+        "ref-eb4b7f650fa927c106bc"
+      ],
+      "citation_file": "citations/by-skill/admet-liability-evidence-intake.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "antibody-workflow-execution",
+      "source_ids": [
+        "ref-e3e8002626c2f76d79b3"
+      ],
+      "citation_file": "citations/by-skill/antibody-workflow-execution.md",
+      "citation_status": "references_assigned",
+      "reference_associations": [
+        {
+          "source_id": "ref-e3e8002626c2f76d79b3",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "archived-scientific-result-reuse",
+      "source_ids": [],
+      "citation_file": "citations/by-skill/archived-scientific-result-reuse.md",
+      "citation_status": "bibliography_not_required"
+    },
+    {
+      "skill_id": "bulk-rnaseq-de-execution",
+      "source_ids": [
+        "ref-2378fb99b0697148dd1d"
+      ],
+      "citation_file": "citations/by-skill/bulk-rnaseq-de-execution.md",
+      "citation_status": "citationcoverageincomplete"
+    },
+    {
+      "skill_id": "bulk-rnaseq-design-audit-execution",
+      "source_ids": [
+        "ref-4046648c52d0aa85cc86",
+        "ref-7561568dfa3e6c5d42e7",
+        "ref-8ee07597b3aa2699f4d8",
+        "ref-aefcd9a88181c4f72898",
+        "ref-f64abcdc4dbf5bc29304"
+      ],
+      "citation_file": "citations/by-skill/bulk-rnaseq-design-audit-execution.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "bulk-rnaseq-reproducible-execution",
+      "source_ids": [],
+      "citation_file": "citations/by-skill/bulk-rnaseq-reproducible-execution.md",
+      "citation_status": "bibliography_not_required"
+    },
+    {
+      "skill_id": "cellular-system-controls",
+      "source_ids": [],
+      "citation_file": "citations/by-skill/cellular-system-controls.md",
+      "citation_status": "bibliography_not_required"
+    },
+    {
+      "skill_id": "checked-scientific-handoff",
+      "source_ids": [],
+      "citation_file": "citations/by-skill/checked-scientific-handoff.md",
+      "citation_status": "bibliography_not_required"
+    },
+    {
+      "skill_id": "complex-preparation-execution",
+      "source_ids": [
+        "ref-079567840d512b6d0a1c"
+      ],
+      "citation_file": "citations/by-skill/complex-preparation-execution.md",
+      "citation_status": "references_assigned",
+      "reference_associations": [
+        {
+          "source_id": "ref-079567840d512b6d0a1c",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "compound-priority-table-intake",
+      "source_ids": [
+        "ref-2db812e19f07d9d2b2b5",
+        "ref-4066a1da20ef42fbfebd",
+        "ref-51ec3a6b6ce60d3cd946",
+        "ref-541684dd5b3a638f4c4f",
+        "ref-7d3902673122a84cd762"
+      ],
+      "citation_file": "citations/by-skill/compound-priority-table-intake.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "database-bounded-public-lookup",
+      "source_ids": [
+        "ref-1f8d6713dddee3dbd710",
+        "ref-27b0af9c477944ede553",
+        "ref-3ffb0c943ca0cc007752",
+        "ref-a2dce7a562c25e48bf90",
+        "ref-d5ab70d06b219dac8018"
+      ],
+      "citation_file": "citations/by-skill/database-bounded-public-lookup.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "database-provenance-packaging",
+      "source_ids": [
+        "ref-1f8d6713dddee3dbd710",
+        "ref-27b0af9c477944ede553",
+        "ref-3ffb0c943ca0cc007752",
+        "ref-a2dce7a562c25e48bf90",
+        "ref-d5ab70d06b219dac8018"
+      ],
+      "citation_file": "citations/by-skill/database-provenance-packaging.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "endpoint-binding-energy-execution",
+      "source_ids": [
+        "ref-079567840d512b6d0a1c",
+        "ref-625daa115ace3dd3f051",
+        "ref-73ce6987bbb0d7ca5dbd",
+        "ref-8cac68bc2da8b5cba80d",
+        "ref-b31dd0aa27075fc340d4",
+        "ref-e7ee53c373d57158b37b",
+        "ref-fdcb42292213fd04bb99"
+      ],
+      "citation_file": "citations/by-skill/endpoint-binding-energy-execution.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "ensemble-numerical-controls",
+      "source_ids": [
+        "ref-668d404dcf89d236079a",
+        "ref-df3fc3eb5501d96b58b8"
+      ],
+      "citation_file": "citations/by-skill/ensemble-numerical-controls.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "enzyme-learning-and-inference-execution",
+      "source_ids": [],
+      "citation_file": "citations/by-skill/enzyme-learning-and-inference-execution.md",
+      "citation_status": "bibliography_not_required"
+    },
+    {
+      "skill_id": "execute-bulk-rnaseq-transcript-aware-import",
+      "source_ids": [
+        "ref-8a7c9383c7db845ef97e",
+        "ref-a37e2cfccf308fca73ad",
+        "ref-ac50bbf32d5f1fe3b6f6",
+        "ref-b7496d34ee56b87c0f44"
+      ],
+      "citation_file": "citations/by-skill/execute-bulk-rnaseq-transcript-aware-import.md",
+      "citation_status": "citationcoverageincomplete"
+    },
+    {
+      "skill_id": "execute-celltypist-external-annotation",
+      "source_ids": [
+        "ref-3af99f0d9944e410370d",
+        "ref-45cd2766ae8a4d00d1b5",
+        "ref-8707b35d862e878e8158",
+        "ref-9884efa295e418b90ff6",
+        "ref-b29ac07b8ca3c4491711",
+        "ref-df53b0d81102e5177695"
+      ],
+      "citation_file": "citations/by-skill/execute-celltypist-external-annotation.md",
+      "citation_status": "citationcoverageincomplete"
+    },
+    {
+      "skill_id": "execute-milo-neighborhood-abundance",
+      "source_ids": [
+        "ref-13c99c901f9b0c868c1f",
+        "ref-18ce5349879716f9efc8",
+        "ref-401bb00c432dd990c7b8",
+        "ref-55616afea46ff18335f0",
+        "ref-62212589f84a67524a9c",
+        "ref-67ad42213c31f6736621",
+        "ref-ab02e0708e8bd3586b24"
+      ],
+      "citation_file": "citations/by-skill/execute-milo-neighborhood-abundance.md",
+      "citation_status": "citationcoverageincomplete"
+    },
+    {
+      "skill_id": "execute-native-plm-resume-check",
+      "source_ids": [
+        "ref-2cacfb0f6d9e9b83260e",
+        "ref-6819c33b7b9cd245df0a",
+        "ref-b6d387979b0652157835",
+        "ref-cae140a2c5e76d680684",
+        "ref-edaec0e9b0601e4e7130",
+        "ref-f7d1babf2d3d8deb6fb2"
+      ],
+      "citation_file": "citations/by-skill/execute-native-plm-resume-check.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "execute-rna-alignment-coordinate-maps",
+      "source_ids": [
+        "ref-d72f83d4df4673f02053",
+        "ref-d7dd6dba51ac4ed4bced"
+      ],
+      "citation_file": "citations/by-skill/execute-rna-alignment-coordinate-maps.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "execute-rna-foundation-formats",
+      "source_ids": [
+        "ref-1efaf4de8f61f4d865a6",
+        "ref-e3e8002626c2f76d79b3"
+      ],
+      "citation_file": "citations/by-skill/execute-rna-foundation-formats.md",
+      "citation_status": "references_assigned",
+      "reference_associations": [
+        {
+          "source_id": "ref-1efaf4de8f61f4d865a6",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        },
+        {
+          "source_id": "ref-e3e8002626c2f76d79b3",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "execute-rna-secondary-structure-ensemble",
+      "source_ids": [
+        "ref-0230952d9bdb04e7829c",
+        "ref-6ce815a2b8e4ea521d0d",
+        "ref-916d7d89d8c892f98012",
+        "ref-9296e90ccf7c98beb48d",
+        "ref-c48fa6319658e36cf834",
+        "ref-e479920726ad648ba2aa"
+      ],
+      "citation_file": "citations/by-skill/execute-rna-secondary-structure-ensemble.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "execute-rnafm-sequence-embeddings",
+      "source_ids": [
+        "ref-4492d600cf7bb7e0faef",
+        "ref-461b58672234b96fe6f8",
+        "ref-4df7cedbfaf6444665bc",
+        "ref-4f56b1d859ba6b17c2e2",
+        "ref-99687b579546c88234c6",
+        "ref-e9a0ff24f1cc261b50a8",
+        "ref-fde99e61387e9bebc1b8"
+      ],
+      "citation_file": "citations/by-skill/execute-rnafm-sequence-embeddings.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "execute-rnaseq-native-pathway-tf-activity",
+      "source_ids": [
+        "ref-721f7f3d134a809ca97b"
+      ],
+      "citation_file": "citations/by-skill/execute-rnaseq-native-pathway-tf-activity.md",
+      "citation_status": "references_assigned",
+      "reference_associations": [
+        {
+          "source_id": "ref-721f7f3d134a809ca97b",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "execute-rnaseq-real-read-quantification",
+      "source_ids": [
+        "ref-4519383bc6346d9e3578",
+        "ref-5162347088c21a5022d1",
+        "ref-592946b64ed6a6f0c489",
+        "ref-90077473d7be287aedeb"
+      ],
+      "citation_file": "citations/by-skill/execute-rnaseq-real-read-quantification.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "execute-single-cell-raw-read-count-handoff",
+      "source_ids": [
+        "ref-7e89b22274d4d88a75ca",
+        "ref-a2d1d2bf340ba4f574c8",
+        "ref-cd26f047cfdb771413ee"
+      ],
+      "citation_file": "citations/by-skill/execute-single-cell-raw-read-count-handoff.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "execute-single-cell-real-batch-integration",
+      "source_ids": [
+        "ref-13921fa0d56b47e7c788",
+        "ref-44efbffd4bfbb67f637d",
+        "ref-7319bba349a39a33f82d",
+        "ref-92aee8169ff48f37d4bc",
+        "ref-b9dcb9476894a4306088"
+      ],
+      "citation_file": "citations/by-skill/execute-single-cell-real-batch-integration.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "execute-soupx-ambient-correction",
+      "source_ids": [
+        "ref-1d0eb6bd061e487a5251",
+        "ref-56a684c3c937d1970629",
+        "ref-627e5f5798094e78f1e4",
+        "ref-7700262f58aae1a34e2e",
+        "ref-ab8de1a9ebb5c112c611",
+        "ref-c4ce3ac2f28621ba999d",
+        "ref-cef4e472e52b14a4cbca",
+        "ref-e17711d3a7187b349046",
+        "ref-e69ab15ceed77ff89812",
+        "ref-f96715791bea10e5aec6"
+      ],
+      "citation_file": "citations/by-skill/execute-soupx-ambient-correction.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "frozen-label-role-guard",
+      "source_ids": [],
+      "citation_file": "citations/by-skill/frozen-label-role-guard.md",
+      "citation_status": "bibliography_not_required"
+    },
+    {
+      "skill_id": "generated-ligand-artifact-intake",
+      "source_ids": [
+        "ref-2b04affb5affc5e12917",
+        "ref-3fd94f8d188635c379e9",
+        "ref-84929e5a8fcf83c0f2ac",
+        "ref-939633926d5596ba8fe4",
+        "ref-94c224df2f45e303ba40",
+        "ref-c41078137b6da1294590",
+        "ref-d10a8ed797f2ba20173a",
+        "ref-e6c86482d804a5956d0f"
+      ],
+      "citation_file": "citations/by-skill/generated-ligand-artifact-intake.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "manifest-task-binding",
+      "source_ids": [],
+      "citation_file": "citations/by-skill/manifest-task-binding.md",
+      "citation_status": "bibliography_not_required"
+    },
+    {
+      "skill_id": "membrane-protein-preparation-execution",
+      "source_ids": [
+        "ref-508456d453f08035fd4e",
+        "ref-cd4da30f65670c207293"
+      ],
+      "citation_file": "citations/by-skill/membrane-protein-preparation-execution.md",
+      "citation_status": "references_assigned",
+      "reference_associations": [
+        {
+          "source_id": "ref-508456d453f08035fd4e",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        },
+        {
+          "source_id": "ref-cd4da30f65670c207293",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "native-bme-execution",
+      "source_ids": [
+        "ref-15e64c3a01053ebf2f55",
+        "ref-df3fc3eb5501d96b58b8",
+        "ref-e0cc10df48a603da4c4e"
+      ],
+      "citation_file": "citations/by-skill/native-bme-execution.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "observable-fit-review-execution",
+      "source_ids": [],
+      "citation_file": "citations/by-skill/observable-fit-review-execution.md",
+      "citation_status": "bibliography_not_required"
+    },
+    {
+      "skill_id": "palmetto-allostery-analysis",
+      "source_ids": [
+        "ref-f006641521c80f049c13"
+      ],
+      "citation_file": "citations/by-skill/palmetto-allostery-analysis.md",
+      "citation_status": "references_assigned",
+      "reference_associations": [
+        {
+          "source_id": "ref-f006641521c80f049c13",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "palmetto-antibody-workflow",
+      "source_ids": [
+        "ref-f006641521c80f049c13"
+      ],
+      "citation_file": "citations/by-skill/palmetto-antibody-workflow.md",
+      "citation_status": "references_assigned",
+      "reference_associations": [
+        {
+          "source_id": "ref-f006641521c80f049c13",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "palmetto-bulk-rnaseq-cpu",
+      "source_ids": [
+        "ref-f006641521c80f049c13"
+      ],
+      "citation_file": "citations/by-skill/palmetto-bulk-rnaseq-cpu.md",
+      "citation_status": "references_assigned",
+      "reference_associations": [
+        {
+          "source_id": "ref-f006641521c80f049c13",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "palmetto-bulk-rnaseq-de",
+      "source_ids": [
+        "ref-f006641521c80f049c13"
+      ],
+      "citation_file": "citations/by-skill/palmetto-bulk-rnaseq-de.md",
+      "citation_status": "references_assigned",
+      "reference_associations": [
+        {
+          "source_id": "ref-f006641521c80f049c13",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "palmetto-bulk-rnaseq-design-audit",
+      "source_ids": [
+        "ref-7561568dfa3e6c5d42e7",
+        "ref-8ee07597b3aa2699f4d8",
+        "ref-aefcd9a88181c4f72898"
+      ],
+      "citation_file": "citations/by-skill/palmetto-bulk-rnaseq-design-audit.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "palmetto-bulk-rnaseq-transcript-aware-import",
+      "source_ids": [
+        "ref-ac50bbf32d5f1fe3b6f6",
+        "ref-b7496d34ee56b87c0f44",
+        "ref-f006641521c80f049c13"
+      ],
+      "citation_file": "citations/by-skill/palmetto-bulk-rnaseq-transcript-aware-import.md",
+      "citation_status": "citationcoverageincomplete",
+      "reference_associations": [
+        {
+          "source_id": "ref-f006641521c80f049c13",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "palmetto-celltypist-external-annotation",
+      "source_ids": [
+        "ref-3af99f0d9944e410370d",
+        "ref-45cd2766ae8a4d00d1b5",
+        "ref-8707b35d862e878e8158",
+        "ref-9884efa295e418b90ff6",
+        "ref-b29ac07b8ca3c4491711",
+        "ref-df53b0d81102e5177695",
+        "ref-f006641521c80f049c13"
+      ],
+      "citation_file": "citations/by-skill/palmetto-celltypist-external-annotation.md",
+      "citation_status": "citationcoverageincomplete",
+      "reference_associations": [
+        {
+          "source_id": "ref-f006641521c80f049c13",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "palmetto-cellular-controls",
+      "source_ids": [
+        "ref-f006641521c80f049c13"
+      ],
+      "citation_file": "citations/by-skill/palmetto-cellular-controls.md",
+      "citation_status": "references_assigned",
+      "reference_associations": [
+        {
+          "source_id": "ref-f006641521c80f049c13",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "palmetto-complex-preparation",
+      "source_ids": [
+        "ref-f006641521c80f049c13"
+      ],
+      "citation_file": "citations/by-skill/palmetto-complex-preparation.md",
+      "citation_status": "references_assigned",
+      "reference_associations": [
+        {
+          "source_id": "ref-f006641521c80f049c13",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "palmetto-database-documentation",
+      "source_ids": [
+        "ref-77514907d31d12ad2923"
+      ],
+      "citation_file": "citations/by-skill/palmetto-database-documentation.md",
+      "citation_status": "references_assigned",
+      "reference_associations": [
+        {
+          "source_id": "ref-77514907d31d12ad2923",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "palmetto-ensemble-controls",
+      "source_ids": [
+        "ref-f006641521c80f049c13"
+      ],
+      "citation_file": "citations/by-skill/palmetto-ensemble-controls.md",
+      "citation_status": "references_assigned",
+      "reference_associations": [
+        {
+          "source_id": "ref-f006641521c80f049c13",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "palmetto-enzyme-learning-profile",
+      "source_ids": [
+        "ref-f006641521c80f049c13"
+      ],
+      "citation_file": "citations/by-skill/palmetto-enzyme-learning-profile.md",
+      "citation_status": "references_assigned",
+      "reference_associations": [
+        {
+          "source_id": "ref-f006641521c80f049c13",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "palmetto-membrane-preparation-profile",
+      "source_ids": [
+        "ref-f006641521c80f049c13"
+      ],
+      "citation_file": "citations/by-skill/palmetto-membrane-preparation-profile.md",
+      "citation_status": "references_assigned",
+      "reference_associations": [
+        {
+          "source_id": "ref-f006641521c80f049c13",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "palmetto-milo-neighborhood-abundance",
+      "source_ids": [
+        "ref-13c99c901f9b0c868c1f",
+        "ref-18ce5349879716f9efc8",
+        "ref-401bb00c432dd990c7b8",
+        "ref-55616afea46ff18335f0",
+        "ref-62212589f84a67524a9c",
+        "ref-67ad42213c31f6736621",
+        "ref-ab02e0708e8bd3586b24",
+        "ref-f006641521c80f049c13"
+      ],
+      "citation_file": "citations/by-skill/palmetto-milo-neighborhood-abundance.md",
+      "citation_status": "citationcoverageincomplete",
+      "reference_associations": [
+        {
+          "source_id": "ref-f006641521c80f049c13",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "palmetto-protein-active-learning",
+      "source_ids": [
+        "ref-f006641521c80f049c13"
+      ],
+      "citation_file": "citations/by-skill/palmetto-protein-active-learning.md",
+      "citation_status": "references_assigned",
+      "reference_associations": [
+        {
+          "source_id": "ref-f006641521c80f049c13",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "palmetto-result-handoff",
+      "source_ids": [],
+      "citation_file": "citations/by-skill/palmetto-result-handoff.md",
+      "citation_status": "bibliography_not_required"
+    },
+    {
+      "skill_id": "palmetto-rna-alignment-coordinate-maps",
+      "source_ids": [
+        "ref-d72f83d4df4673f02053",
+        "ref-d7dd6dba51ac4ed4bced"
+      ],
+      "citation_file": "citations/by-skill/palmetto-rna-alignment-coordinate-maps.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "palmetto-rna-foundation-formats",
+      "source_ids": [
+        "ref-f006641521c80f049c13"
+      ],
+      "citation_file": "citations/by-skill/palmetto-rna-foundation-formats.md",
+      "citation_status": "references_assigned",
+      "reference_associations": [
+        {
+          "source_id": "ref-f006641521c80f049c13",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "palmetto-rna-secondary-structure-ensemble",
+      "source_ids": [
+        "ref-0230952d9bdb04e7829c",
+        "ref-6ce815a2b8e4ea521d0d",
+        "ref-916d7d89d8c892f98012",
+        "ref-9296e90ccf7c98beb48d",
+        "ref-c48fa6319658e36cf834",
+        "ref-e479920726ad648ba2aa"
+      ],
+      "citation_file": "citations/by-skill/palmetto-rna-secondary-structure-ensemble.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "palmetto-rnafm-sequence-embeddings",
+      "source_ids": [
+        "ref-4492d600cf7bb7e0faef",
+        "ref-461b58672234b96fe6f8",
+        "ref-4df7cedbfaf6444665bc",
+        "ref-4f56b1d859ba6b17c2e2",
+        "ref-99687b579546c88234c6",
+        "ref-e9a0ff24f1cc261b50a8",
+        "ref-fde99e61387e9bebc1b8"
+      ],
+      "citation_file": "citations/by-skill/palmetto-rnafm-sequence-embeddings.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "palmetto-rnaseq-native-pathway-tf-activity",
+      "source_ids": [
+        "ref-f006641521c80f049c13"
+      ],
+      "citation_file": "citations/by-skill/palmetto-rnaseq-native-pathway-tf-activity.md",
+      "citation_status": "references_assigned",
+      "reference_associations": [
+        {
+          "source_id": "ref-f006641521c80f049c13",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "palmetto-rnaseq-real-read-quantification",
+      "source_ids": [
+        "ref-4519383bc6346d9e3578",
+        "ref-5162347088c21a5022d1",
+        "ref-592946b64ed6a6f0c489",
+        "ref-90077473d7be287aedeb"
+      ],
+      "citation_file": "citations/by-skill/palmetto-rnaseq-real-read-quantification.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "palmetto-session-access",
+      "source_ids": [
+        "ref-81c946c29c20171d11c0"
+      ],
+      "citation_file": "citations/by-skill/palmetto-session-access.md",
+      "citation_status": "references_assigned",
+      "reference_associations": [
+        {
+          "source_id": "ref-81c946c29c20171d11c0",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "palmetto-single-cell-pseudobulk",
+      "source_ids": [
+        "ref-f006641521c80f049c13"
+      ],
+      "citation_file": "citations/by-skill/palmetto-single-cell-pseudobulk.md",
+      "citation_status": "references_assigned",
+      "reference_associations": [
+        {
+          "source_id": "ref-f006641521c80f049c13",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "palmetto-single-cell-qc",
+      "source_ids": [
+        "ref-f006641521c80f049c13"
+      ],
+      "citation_file": "citations/by-skill/palmetto-single-cell-qc.md",
+      "citation_status": "references_assigned",
+      "reference_associations": [
+        {
+          "source_id": "ref-f006641521c80f049c13",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "palmetto-single-cell-raw-read-count-handoff",
+      "source_ids": [
+        "ref-7e89b22274d4d88a75ca",
+        "ref-a2d1d2bf340ba4f574c8",
+        "ref-cd26f047cfdb771413ee"
+      ],
+      "citation_file": "citations/by-skill/palmetto-single-cell-raw-read-count-handoff.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "palmetto-single-cell-real-batch-integration",
+      "source_ids": [
+        "ref-13921fa0d56b47e7c788",
+        "ref-44efbffd4bfbb67f637d",
+        "ref-7319bba349a39a33f82d",
+        "ref-92aee8169ff48f37d4bc",
+        "ref-b9dcb9476894a4306088"
+      ],
+      "citation_file": "citations/by-skill/palmetto-single-cell-real-batch-integration.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "palmetto-single-cell-representation",
+      "source_ids": [
+        "ref-f006641521c80f049c13"
+      ],
+      "citation_file": "citations/by-skill/palmetto-single-cell-representation.md",
+      "citation_status": "references_assigned",
+      "reference_associations": [
+        {
+          "source_id": "ref-f006641521c80f049c13",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "palmetto-slurm-jobs",
+      "source_ids": [
+        "ref-b4f8ee968b387d51319c",
+        "ref-f006641521c80f049c13"
+      ],
+      "citation_file": "citations/by-skill/palmetto-slurm-jobs.md",
+      "citation_status": "references_assigned",
+      "reference_associations": [
+        {
+          "source_id": "ref-b4f8ee968b387d51319c",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        },
+        {
+          "source_id": "ref-f006641521c80f049c13",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "palmetto-soupx-ambient-correction",
+      "source_ids": [
+        "ref-1d0eb6bd061e487a5251",
+        "ref-56a684c3c937d1970629",
+        "ref-627e5f5798094e78f1e4",
+        "ref-7700262f58aae1a34e2e",
+        "ref-ab8de1a9ebb5c112c611",
+        "ref-c4ce3ac2f28621ba999d",
+        "ref-cef4e472e52b14a4cbca",
+        "ref-e17711d3a7187b349046",
+        "ref-e69ab15ceed77ff89812",
+        "ref-f96715791bea10e5aec6"
+      ],
+      "citation_file": "citations/by-skill/palmetto-soupx-ambient-correction.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "palmetto-target-engagement-profile",
+      "source_ids": [
+        "ref-f006641521c80f049c13"
+      ],
+      "citation_file": "citations/by-skill/palmetto-target-engagement-profile.md",
+      "citation_status": "references_assigned",
+      "reference_associations": [
+        {
+          "source_id": "ref-f006641521c80f049c13",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "peptide-method-execution",
+      "source_ids": [
+        "ref-b5eaa143100d8a204aa6",
+        "ref-e92c9f8a5e0f74b024af"
+      ],
+      "citation_file": "citations/by-skill/peptide-method-execution.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "peptide-palmetto-profile",
+      "source_ids": [
+        "ref-f006641521c80f049c13"
+      ],
+      "citation_file": "citations/by-skill/peptide-palmetto-profile.md",
+      "citation_status": "references_assigned",
+      "reference_associations": [
+        {
+          "source_id": "ref-f006641521c80f049c13",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "plm-offline-runtime-reuse",
+      "source_ids": [
+        "ref-57c32395a94cecda2e05",
+        "ref-d5db2e1abd2a9bb79635"
+      ],
+      "citation_file": "citations/by-skill/plm-offline-runtime-reuse.md",
+      "citation_status": "references_assigned",
+      "reference_associations": [
+        {
+          "source_id": "ref-57c32395a94cecda2e05",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        },
+        {
+          "source_id": "ref-d5db2e1abd2a9bb79635",
+          "association": "curated-topic-reference",
+          "role": "background/implementation-reference"
+        }
+      ]
+    },
+    {
+      "skill_id": "profile-search-result-intake",
+      "source_ids": [
+        "ref-2db8778b07bc3b1d6c94",
+        "ref-31473b2953ecfda128bc",
+        "ref-48771f23faae0393cc4b",
+        "ref-487d5c9d1f5f45945bbc",
+        "ref-968c970f05902ad1b7bf",
+        "ref-9a200c40ecdde39f2d9b",
+        "ref-beab8a4d713f7d6de668",
+        "ref-d28f0757dc35ad846d9f",
+        "ref-da71c6d49d722d153bcf"
+      ],
+      "citation_file": "citations/by-skill/profile-search-result-intake.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "protein-active-learning-execution",
+      "source_ids": [
+        "ref-46674b9ca2cabe80184c",
+        "ref-626566f625fc91cc186a",
+        "ref-bf776b6b54779d990e60",
+        "ref-c75ee957b68fdc00e134",
+        "ref-c97f4e0cb622d3a9627a",
+        "ref-ebf9746fa34c5b5d2970"
+      ],
+      "citation_file": "citations/by-skill/protein-active-learning-execution.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "residue-network-analysis-execution",
+      "source_ids": [],
+      "citation_file": "citations/by-skill/residue-network-analysis-execution.md",
+      "citation_status": "bibliography_not_required"
+    },
+    {
+      "skill_id": "scientific-agent-tool-contracts",
+      "source_ids": [
+        "ref-1b7a10a00011cd51f6f2",
+        "ref-32e972a03a605c5cfd83",
+        "ref-3c2a6b276b65d241b192",
+        "ref-a36dd778b4d94688bb4c",
+        "ref-e284dd86757a6b78b651",
+        "ref-e372663cee052e6b3808"
+      ],
+      "citation_file": "citations/by-skill/scientific-agent-tool-contracts.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "scientific-job-lifecycle",
+      "source_ids": [],
+      "citation_file": "citations/by-skill/scientific-job-lifecycle.md",
+      "citation_status": "bibliography_not_required"
+    },
+    {
+      "skill_id": "scientific-job-recovery-receipts",
+      "source_ids": [
+        "ref-144a42364a0e63790933"
+      ],
+      "citation_file": "citations/by-skill/scientific-job-recovery-receipts.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "scientific-run-receipts",
+      "source_ids": [
+        "ref-1b7a10a00011cd51f6f2",
+        "ref-32e972a03a605c5cfd83",
+        "ref-3c2a6b276b65d241b192",
+        "ref-a36dd778b4d94688bb4c",
+        "ref-e284dd86757a6b78b651",
+        "ref-e372663cee052e6b3808"
+      ],
+      "citation_file": "citations/by-skill/scientific-run-receipts.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "scientific-runtime-capability-contracts",
+      "source_ids": [],
+      "citation_file": "citations/by-skill/scientific-runtime-capability-contracts.md",
+      "citation_status": "bibliography_not_required"
+    },
+    {
+      "skill_id": "scientific-runtime-readiness",
+      "source_ids": [
+        "ref-1a740d51994a0fe44855",
+        "ref-cb7a51175ab1f2f0ae1c"
+      ],
+      "citation_file": "citations/by-skill/scientific-runtime-readiness.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "scientific-skill-artifact-evaluation",
+      "source_ids": [],
+      "citation_file": "citations/by-skill/scientific-skill-artifact-evaluation.md",
+      "citation_status": "bibliography_not_required"
+    },
+    {
+      "skill_id": "single-cell-pseudobulk-execution",
+      "source_ids": [
+        "ref-28e3a371aabd9d40990f",
+        "ref-62212589f84a67524a9c",
+        "ref-7ff0dfeb38d92bb7951c",
+        "ref-989f503fc5a792d69d16"
+      ],
+      "citation_file": "citations/by-skill/single-cell-pseudobulk-execution.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "single-cell-qc-execution",
+      "source_ids": [
+        "ref-1d0eb6bd061e487a5251",
+        "ref-325f83b6584aa2452689",
+        "ref-f00a6852618dccf2e2ba"
+      ],
+      "citation_file": "citations/by-skill/single-cell-qc-execution.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "single-cell-representation-execution",
+      "source_ids": [
+        "ref-44efbffd4bfbb67f637d",
+        "ref-b29ac07b8ca3c4491711",
+        "ref-f8e6710e20df23e54470"
+      ],
+      "citation_file": "citations/by-skill/single-cell-representation-execution.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "small-molecule-spectral-intake",
+      "source_ids": [
+        "ref-1b5ac25f89d197b69932",
+        "ref-2b6a578c164e35213cf3",
+        "ref-2d9ebf8844241b645d5b",
+        "ref-4a4f9f71a20fb8fa9b2a",
+        "ref-9cff2b002972c718c055",
+        "ref-f11482f0daa5210e30f0"
+      ],
+      "citation_file": "citations/by-skill/small-molecule-spectral-intake.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "solubility-evidence-intake",
+      "source_ids": [
+        "ref-2071d4175105f29b316d",
+        "ref-2357982450cde172bbc3",
+        "ref-87084816bd4aa48e7b86",
+        "ref-b764e171ce64b7ea0708"
+      ],
+      "citation_file": "citations/by-skill/solubility-evidence-intake.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "stage-evidence-reconciliation",
+      "source_ids": [],
+      "citation_file": "citations/by-skill/stage-evidence-reconciliation.md",
+      "citation_status": "bibliography_not_required"
+    },
+    {
+      "skill_id": "structure-runtime-and-parameter-provenance",
+      "source_ids": [
+        "ref-34474cf965e14f052e84"
+      ],
+      "citation_file": "citations/by-skill/structure-runtime-and-parameter-provenance.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "synthesis-route-record-intake",
+      "source_ids": [
+        "ref-1d2f3d566b3860bbc9de",
+        "ref-3fc035322e264db0b561",
+        "ref-4410805f6ddbdeb90250",
+        "ref-473a1bc45e1f9098ec97",
+        "ref-a5208f1343c054a2107e",
+        "ref-f32cd48d9f1b31ee3f66"
+      ],
+      "citation_file": "citations/by-skill/synthesis-route-record-intake.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "target-engagement-analysis-execution",
+      "source_ids": [],
+      "citation_file": "citations/by-skill/target-engagement-analysis-execution.md",
+      "citation_status": "bibliography_not_required"
+    },
+    {
+      "skill_id": "ternary-complex-evidence-intake",
+      "source_ids": [
+        "ref-1d4e2ebf15b141ade2a6",
+        "ref-23e02e2e35b3106045ac",
+        "ref-3215d3fd396fa43a3950",
+        "ref-4ac916f1ef9c825dc1e1",
+        "ref-7dcc1dda683cda3c5500",
+        "ref-8765fced9de66b07ae83",
+        "ref-885119c60763bb6e688f",
+        "ref-9081c1ad81275fdbbf42",
+        "ref-a64a9acbf6a0b724be00",
+        "ref-e3bc251ccf1b9a2c8704",
+        "ref-ecaf9787eaffd54e6ee0"
+      ],
+      "citation_file": "citations/by-skill/ternary-complex-evidence-intake.md",
+      "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "typed-evidence-tool-review",
+      "source_ids": [],
+      "citation_file": "citations/by-skill/typed-evidence-tool-review.md",
+      "citation_status": "bibliography_not_required"
+    },
+    {
+      "skill_id": "variant-drug-evidence-intake",
+      "source_ids": [
+        "ref-6c8e05e31e202cb0ee84",
+        "ref-74fec2dab7348e2b7033",
+        "ref-cceff0a29e466732e7ad",
+        "ref-d7da5770c6f1706b1f54",
+        "ref-f801d8df99a84afeb5e5"
+      ],
+      "citation_file": "citations/by-skill/variant-drug-evidence-intake.md",
+      "citation_status": "references_assigned"
+    }
+  ]
+}

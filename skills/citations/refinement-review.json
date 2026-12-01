@@ -1,0 +1,1648 @@
+{
+  "schema": 1,
+  "scope": "Public source locators associated with each reviewed skill. Refer to the skill and original sources for the supported procedure.",
+  "entries": [
+    {
+      "id": "admet-liability-evidence-intake",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [
+        "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m12-drug-interaction-studies"
+      ],
+      "shared_source_references": [
+        {
+          "scientific_skill": "metabolism-and-safety-triage",
+          "source_references": [
+            {
+              "public_source_urls": [
+                "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m12-drug-interaction-studies"
+              ],
+              "locator": "FDA official current guidance listing, accessed2026-11-30"
+            }
+          ],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/drug-discovery/admet-and-pk/metabolism-and-safety-triage/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "antibody-workflow-execution",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "archived-scientific-result-reuse",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "bulk-rnaseq-de-execution",
+      "method_status": "source-verified-revised",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": [
+        {
+          "scientific_skill": "bulk-rnaseq-differential-expression",
+          "source_references": [],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/transcriptomics/bulk-rna-seq/bulk-rnaseq-differential-expression/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "bulk-rnaseq-design-audit-execution",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": [
+        {
+          "scientific_skill": "bulk-rnaseq-design-replication",
+          "source_references": [],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/transcriptomics/bulk-rna-seq/bulk-rnaseq-design-replication/SKILL.md"
+        },
+        {
+          "scientific_skill": "bulk-rnaseq-study-archive-lineage",
+          "source_references": [],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/transcriptomics/bulk-rna-seq/bulk-rnaseq-study-archive-lineage/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "bulk-rnaseq-reproducible-execution",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": [
+        {
+          "scientific_skill": "bulk-rnaseq-fastq-qc",
+          "source_references": [],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/transcriptomics/bulk-rna-seq/bulk-rnaseq-fastq-qc/SKILL.md"
+        },
+        {
+          "scientific_skill": "bulk-rnaseq-reference-compatibility",
+          "source_references": [],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/transcriptomics/bulk-rna-seq/bulk-rnaseq-reference-compatibility/SKILL.md"
+        },
+        {
+          "scientific_skill": "bulk-rnaseq-quantification-handoff",
+          "source_references": [],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/transcriptomics/bulk-rna-seq/bulk-rnaseq-quantification-handoff/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "cellular-system-controls",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [
+        "https://www.beilstein-institut.de/en/projects/strenda/guidelines/",
+        "https://iubmb.qmul.ac.uk/kinetics/ek4t6.html",
+        "https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Puromycin.html"
+      ],
+      "shared_source_references": [
+        {
+          "scientific_skill": "enzyme-kinetics-review",
+          "source_references": [
+            {
+              "public_source_urls": [
+                "https://www.beilstein-institut.de/en/projects/strenda/guidelines/"
+              ],
+              "locator": "Level1A/B v1.8 initial-rate, enzyme basis, model, units, repeats and fit-quality requirements"
+            },
+            {
+              "public_source_urls": [
+                "https://iubmb.qmul.ac.uk/kinetics/ek4t6.html"
+              ],
+              "locator": "Recommendation1981 §§4.1–4.3 and5.2; Eq8/9/10 definition and substrate-range limits"
+            },
+            {
+              "public_source_urls": [
+                "https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Puromycin.html"
+              ],
+              "locator": "Full R datasets4.6.0 Puromycin documentation: Format, Details, Examples"
+            },
+            {
+              "public_source_urls": [
+                "https://iubmb.qmul.ac.uk/kinetics/ek4t6.html"
+              ],
+              "locator": "Recommendation1981 §§4.1–4.3 and5.2; Eq8/9/10 definition and substrate-range limits"
+            }
+          ],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/experimental-biophysics/kinetics/enzyme-kinetics-review/SKILL.md"
+        },
+        {
+          "scientific_skill": "single-cell-spatial-communication",
+          "source_references": [],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/transcriptomics/spatial/single-cell-spatial-communication/SKILL.md"
+        },
+        {
+          "scientific_skill": "single-cell-perturbation-evaluation",
+          "source_references": [],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/transcriptomics/single-cell/single-cell-perturbation-evaluation/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "checked-scientific-handoff",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "complex-preparation-execution",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "compound-priority-table-intake",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "database-bounded-public-lookup",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [
+        "https://eutilities.github.io/site/API_Key/usageandkey/",
+        "https://pmc.ncbi.nlm.nih.gov/tools/textmining/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "database-provenance-packaging",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "endpoint-binding-energy-execution",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [
+        "https://ambermd.org/doc12/Amber26.pdf",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4487606",
+        "https://github.com/Valdes-Tresanco-MS/gmx_MMPBSA/blob/v1.6.3/docs/input_file.md",
+        "https://doi.org/10.33011/livecoms.1.1.5067"
+      ],
+      "shared_source_references": [
+        {
+          "scientific_skill": "endpoint-mmpbsa-mmgbsa-review",
+          "source_references": [
+            {
+              "public_source_urls": [
+                "https://ambermd.org/doc12/Amber26.pdf",
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC4487606"
+              ],
+              "locator": "Amber26 ch6 pp90–93 PB dielectric/radii/grid; ch27 pp555–559 icfe/clambda/logdvdl; ch40 pp952–963 MMPBSA settings/protocol/entropy/decomposition. First-batch pp434–438 restart/dynamics reused. | PMC4487606 §2 lines152–181 single/multiple-trajectory reorganization; §7 lines495–536 entropy approximation and omissions."
+            },
+            {
+              "public_source_urls": [
+                "https://github.com/Valdes-Tresanco-MS/gmx_MMPBSA/blob/v1.6.3/docs/input_file.md",
+                "https://ambermd.org/doc12/Amber26.pdf"
+              ],
+              "locator": "PBRadii273–279;PB1021–1032;idecomp1840–1850;actualpinnedversionread. | Amber26 ch6 pp90–93 PB dielectric/radii/grid; ch27 pp555–559 icfe/clambda/logdvdl; ch40 pp952–963 MMPBSA settings/protocol/entropy/decomposition. First-batch pp434–438 restart/dynamics reused."
+            },
+            {
+              "public_source_urls": [
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC4487606",
+                "https://ambermd.org/doc12/Amber26.pdf",
+                "https://doi.org/10.33011/livecoms.1.1.5067"
+              ]
+            }
+          ],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/molecular-dynamics/04-estimate-thermodynamics-or-kinetics/endpoint-mmpbsa-mmgbsa-review/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "ensemble-numerical-controls",
+      "method_status": "source-verified-revised",
+      "source_references": [],
+      "additional_public_source_urls": [
+        "https://doi.org/10.1007/978-1-0716-0270-6_15",
+        "https://doi.org/10.33011/livecoms.1.1.5067",
+        "https://www.plumed.org/doc-v2.10/user-doc/html/_m_e_t_a_i_n_f_e_r_e_n_c_e.html",
+        "https://github.com/sboresch/abfe_restraints",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8388617",
+        "https://publications.imp.fu-berlin.de/1411/1/14_CurrOpin_ChoderaNoe_MSMReview.pdf",
+        "https://deeptime-ml.github.io/latest/notebooks/transition-counting.html",
+        "https://arxiv.org/pdf/0803.3861",
+        "https://www.plumed.org/doc-v2.10/user-doc/html/_c_h_a_n_g_e_s-2-10.html"
+      ],
+      "shared_source_references": [
+        {
+          "scientific_skill": "bayesian-ensemble-refinement",
+          "source_references": [
+            {
+              "public_source_urls": [
+                "https://doi.org/10.1007/978-1-0716-0270-6_15"
+              ]
+            },
+            {
+              "public_source_urls": [
+                "https://doi.org/10.1007/978-1-0716-0270-6_15",
+                "https://doi.org/10.33011/livecoms.1.1.5067"
+              ]
+            },
+            {
+              "public_source_urls": [
+                "https://www.plumed.org/doc-v2.10/user-doc/html/_m_e_t_a_i_n_f_e_r_e_n_c_e.html"
+              ],
+              "locator": "PLUMED2.10 METAINFERENCE lines7–19 and components/keywords298–426 likelihood, replica averaging, biasedweights, sigmaMean versusnoise, scaling/restart."
+            }
+          ],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/molecular-dynamics/05-interpret-results/bayesian-ensemble-refinement/SKILL.md"
+        },
+        {
+          "scientific_skill": "absolute-binding-restraint-validation",
+          "source_references": [
+            {
+              "public_source_urls": [
+                "https://github.com/sboresch/abfe_restraints",
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC8388617"
+              ],
+              "locator": "Author notebook export entire6KB, §II r² andsin Jacobians/finite torsion andRRHO, §III −RTln(8π²V0/Z) and1660Å³; coefficient k corresponds to K/2. | PMC8388617 §§6–7 lines1989–2048 chemistry/water; restraint/standard-state lines2320–2427; charge/path lines2430–2499; §8.5 overlap lines4316–4407."
+            },
+            {
+              "public_source_urls": [
+                "https://github.com/sboresch/abfe_restraints",
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC8388617"
+              ]
+            }
+          ],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/molecular-dynamics/04-estimate-thermodynamics-or-kinetics/absolute-binding-restraint-validation/SKILL.md"
+        },
+        {
+          "scientific_skill": "markov-state-kinetic-validation",
+          "source_references": [
+            {
+              "public_source_urls": [
+                "https://publications.imp.fu-berlin.de/1411/1/14_CurrOpin_ChoderaNoe_MSMReview.pdf",
+                "https://deeptime-ml.github.io/latest/notebooks/transition-counting.html"
+              ]
+            },
+            {
+              "public_source_urls": [
+                "https://deeptime-ml.github.io/latest/notebooks/transition-counting.html",
+                "https://publications.imp.fu-berlin.de/1411/1/14_CurrOpin_ChoderaNoe_MSMReview.pdf"
+              ]
+            },
+            {
+              "public_source_urls": [
+                "https://publications.imp.fu-berlin.de/1411/1/14_CurrOpin_ChoderaNoe_MSMReview.pdf"
+              ]
+            }
+          ],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/molecular-dynamics/04-estimate-thermodynamics-or-kinetics/markov-state-kinetic-validation/SKILL.md"
+        },
+        {
+          "scientific_skill": "well-tempered-metadynamics",
+          "source_references": [
+            {
+              "public_source_urls": [
+                "https://arxiv.org/pdf/0803.3861"
+              ],
+              "locator": "PDFp2 Eqs3–6 and surrounding assumptions; rendered pages inspected"
+            },
+            {
+              "public_source_urls": [
+                "https://arxiv.org/pdf/0803.3861"
+              ],
+              "locator": "PDFpp1–2 derivation/discussion"
+            },
+            {
+              "public_source_urls": [
+                "https://www.plumed.org/doc-v2.10/user-doc/html/_c_h_a_n_g_e_s-2-10.html"
+              ],
+              "locator": "2.10.2 Oct19,2026 corrections"
+            }
+          ],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/molecular-dynamics/02-run-or-resume/well-tempered-metadynamics/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "enzyme-learning-and-inference-execution",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [
+        "https://doi.org/10.1038/s41467-025-57215-9",
+        "https://doi.org/10.1038/s41467-025-58038-4",
+        "https://github.com/DeepBxM/EnzGFM",
+        "https://www.beilstein-institut.de/en/projects/strenda/guidelines/",
+        "https://iubmb.qmul.ac.uk/kinetics/ek4t6.html",
+        "https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Puromycin.html"
+      ],
+      "shared_source_references": [
+        {
+          "scientific_skill": "enzyme-substrate-prediction-benchmark",
+          "source_references": [
+            {
+              "public_source_urls": [
+                "https://doi.org/10.1038/s41467-025-57215-9"
+              ],
+              "locator": "lines70,75,177; original Methods implementation"
+            },
+            {
+              "public_source_urls": [
+                "https://doi.org/10.1038/s41467-025-58038-4"
+              ],
+              "locator": "Methods Dataset preparation/Encoding; primaryPMC11923063 web332,336–345"
+            },
+            {
+              "public_source_urls": [
+                "https://doi.org/10.1038/s41467-025-57215-9"
+              ],
+              "locator": "Discussion lines149–153; dataset descriptions lines38–45"
+            },
+            {
+              "public_source_urls": [
+                "https://github.com/DeepBxM/EnzGFM"
+              ],
+              "locator": "lines23–144"
+            }
+          ],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/protein-language-models/evaluation/enzyme-substrate-prediction-benchmark/SKILL.md"
+        },
+        {
+          "scientific_skill": "enzyme-kinetics-review",
+          "source_references": [
+            {
+              "public_source_urls": [
+                "https://www.beilstein-institut.de/en/projects/strenda/guidelines/"
+              ],
+              "locator": "Level1A/B v1.8 initial-rate, enzyme basis, model, units, repeats and fit-quality requirements"
+            },
+            {
+              "public_source_urls": [
+                "https://iubmb.qmul.ac.uk/kinetics/ek4t6.html"
+              ],
+              "locator": "Recommendation1981 §§4.1–4.3 and5.2; Eq8/9/10 definition and substrate-range limits"
+            },
+            {
+              "public_source_urls": [
+                "https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Puromycin.html"
+              ],
+              "locator": "Full R datasets4.6.0 Puromycin documentation: Format, Details, Examples"
+            },
+            {
+              "public_source_urls": [
+                "https://iubmb.qmul.ac.uk/kinetics/ek4t6.html"
+              ],
+              "locator": "Recommendation1981 §§4.1–4.3 and5.2; Eq8/9/10 definition and substrate-range limits"
+            }
+          ],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/experimental-biophysics/kinetics/enzyme-kinetics-review/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "execute-bulk-rnaseq-transcript-aware-import",
+      "method_status": "source-verified-revised",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": [
+        {
+          "scientific_skill": "bulk-rnaseq-transcript-aware-import",
+          "source_references": [],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/transcriptomics/bulk-rna-seq/bulk-rnaseq-transcript-aware-import/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "execute-celltypist-external-annotation",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": [
+        {
+          "scientific_skill": "single-cell-celltypist-external-annotation",
+          "source_references": [],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/transcriptomics/single-cell/single-cell-celltypist-external-annotation/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "execute-milo-neighborhood-abundance",
+      "method_status": "source-verified-revised",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": [
+        {
+          "scientific_skill": "single-cell-milo-neighborhood-abundance",
+          "source_references": [],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/transcriptomics/single-cell/single-cell-milo-neighborhood-abundance/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "execute-native-plm-resume-check",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [
+        "https://arxiv.org/abs/2106.09685"
+      ],
+      "shared_source_references": [
+        {
+          "scientific_skill": "native-plm-training-resume",
+          "source_references": [
+            {
+              "public_source_urls": [
+                "https://arxiv.org/abs/2106.09685"
+              ],
+              "locator": "§4.1 lines200–228"
+            }
+          ],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/protein-language-models/training/native-plm-training-resume/SKILL.md"
+        },
+        {
+          "scientific_skill": "plm-task-head-checkpoint-resume",
+          "source_references": [],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/protein-language-models/training/plm-task-head-checkpoint-resume/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "execute-rna-alignment-coordinate-maps",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [
+        "https://pysam.readthedocs.io/en/latest/api.html"
+      ],
+      "shared_source_references": [
+        {
+          "scientific_skill": "rna-pairwise-alignment-coordinate-maps",
+          "source_references": [
+            {
+              "public_source_urls": [
+                "https://pysam.readthedocs.io/en/latest/api.html"
+              ],
+              "locator": "API90; aligned-pairs732–764; reference positions807–819"
+            }
+          ],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/rna-computation/formats-and-mapping/rna-pairwise-alignment-coordinate-maps/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "execute-rna-foundation-formats",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": [
+        {
+          "scientific_skill": "rna-omics-file-interoperability",
+          "source_references": [],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/rna-computation/formats-and-mapping/rna-omics-file-interoperability/SKILL.md"
+        },
+        {
+          "scientific_skill": "rna-structural-format-curation",
+          "source_references": [],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/rna-computation/formats-and-mapping/rna-structural-format-curation/SKILL.md"
+        },
+        {
+          "scientific_skill": "rna-sequence-annotation-curation",
+          "source_references": [],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/rna-computation/formats-and-mapping/rna-sequence-annotation-curation/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "execute-rna-secondary-structure-ensemble",
+      "method_status": "source-verified-revised",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": [
+        {
+          "scientific_skill": "rna-secondary-structure-ensemble-computation",
+          "source_references": [],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/rna-computation/secondary-structure/rna-secondary-structure-ensemble-computation/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "execute-rnafm-sequence-embeddings",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [
+        "https://arxiv.org/html/2204.00300v5"
+      ],
+      "shared_source_references": [
+        {
+          "scientific_skill": "rnafm-sequence-embeddings",
+          "source_references": [
+            {
+              "public_source_urls": [
+                "https://arxiv.org/html/2204.00300v5"
+              ],
+              "locator": "Full primary v5 Methods429–473"
+            }
+          ],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/rna-computation/language-models/rnafm-sequence-embeddings/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "execute-rnaseq-native-pathway-tf-activity",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [
+        "https://doi.org/10.1038/s41467-017-02391-6",
+        "https://doi.org/10.1093/nar/gkad841",
+        "https://files.pythonhosted.org/packages/17/ea/30d51c7fd0edccf4c5e860a6e88f1f6f4d3bd141180a8caf7a57450c3c21/decoupler-1.8.0-py3-none-any.whl",
+        "https://doi.org/10.1371/journal.pcbi.1002375"
+      ],
+      "shared_source_references": [
+        {
+          "scientific_skill": "rnaseq-native-pathway-tf-activity",
+          "source_references": [
+            {
+              "public_source_urls": [
+                "https://doi.org/10.1038/s41467-017-02391-6"
+              ],
+              "locator": "PROGENy original Methods curation525–566, model568–580 and scores581–591: signed perturbation-derived genes and weighted expression score"
+            },
+            {
+              "public_source_urls": [
+                "https://doi.org/10.1093/nar/gkad841"
+              ],
+              "locator": "CollecTRI original Methods90–163 source aggregation/PMID lineage, sign assignment and complexes; activity242–263"
+            },
+            {
+              "public_source_urls": [
+                "https://files.pythonhosted.org/packages/17/ea/30d51c7fd0edccf4c5e860a6e88f1f6f4d3bd141180a8caf7a57450c3c21/decoupler-1.8.0-py3-none-any.whl"
+              ],
+              "locator": "Archived decoupler1.8.0 method_ulm.py17–60 and65–126: centered covariance/std, t statistic, df=features−2, two-sided gene-fit p and API"
+            },
+            {
+              "public_source_urls": [
+                "https://doi.org/10.1371/journal.pcbi.1002375"
+              ],
+              "locator": "Khatri2012 original framework §§ORA82–103,FCS289–366 and topology369–389: input universe, threshold/rank information loss and pathway overlap"
+            }
+          ],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/systems-biology/pathways/rnaseq-native-pathway-tf-activity/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "execute-rnaseq-real-read-quantification",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": [
+        {
+          "scientific_skill": "rnaseq-experimental-read-quantification",
+          "source_references": [],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/transcriptomics/bulk-rna-seq/rnaseq-experimental-read-quantification/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "execute-single-cell-raw-read-count-handoff",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": [
+        {
+          "scientific_skill": "single-cell-raw-read-count-handoff",
+          "source_references": [],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/transcriptomics/single-cell/single-cell-raw-read-count-handoff/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "execute-single-cell-real-batch-integration",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": [
+        {
+          "scientific_skill": "single-cell-real-batch-integration",
+          "source_references": [],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/transcriptomics/single-cell/single-cell-real-batch-integration/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "execute-soupx-ambient-correction",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": [
+        {
+          "scientific_skill": "single-cell-soupx-ambient-correction",
+          "source_references": [],
+          "repository": "compbio-skills",
+          "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/transcriptomics/single-cell/single-cell-soupx-ambient-correction/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "frozen-label-role-guard",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "generated-ligand-artifact-intake",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "manifest-task-binding",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://slurm.schedmd.com/job_array.html"
+          ],
+          "locator": "Job ID and Environment Variables, lines26–65"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://slurm.schedmd.com/job_array.html"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "membrane-protein-preparation-execution",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://raw.githubusercontent.com/Tsjerk/Insane/master/README.md"
+          ],
+          "locator": "README: membrane composition, -l/-u leaflet options, protein input, periodic box and water/ions"
+        },
+        {
+          "public_source_urls": [
+            "https://manual.gromacs.org/2025.1/user-guide/mdp-options.html"
+          ],
+          "locator": "Pressure coupling, pcoupltype, ref-p and compressibility"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://raw.githubusercontent.com/Tsjerk/Insane/master/README.md",
+        "https://manual.gromacs.org/2025.1/user-guide/mdp-options.html"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "native-bme-execution",
+      "method_status": "source-verified-revised",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://doi.org/10.1007/978-1-0716-0270-6_15"
+          ],
+          "locator": "Original BME Chapter15, Sections2,3,4 and5; PDF printed222–224,229–233; rendered formula pages231/232 checked"
+        },
+        {
+          "public_source_urls": [
+            "https://github.com/KULL-Centre/BME/blob/314d3b5bb8cd400c1a9eee984acdb903a03c3da4/BME_tools.py"
+          ],
+          "locator": "srel lines12–15, calc_chi lines141–149; BME.py phi line334 (MAXENT counterpart line372)"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://doi.org/10.1007/978-1-0716-0270-6_15",
+        "https://github.com/KULL-Centre/BME/blob/314d3b5bb8cd400c1a9eee984acdb903a03c3da4/BME_tools.py"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "observable-fit-review-execution",
+      "method_status": "source-verified-revised",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-allostery-analysis",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Slurm commands and resource flags, salloc/sbatch/srun; official current manual opened 2026-11-29"
+        },
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+          ],
+          "locator": "Lifecycle states and job/log inspection, lines60–132"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-antibody-workflow",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Slurm commands and resource flags, salloc/sbatch/srun; official current manual opened 2026-11-29"
+        },
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+          ],
+          "locator": "Lifecycle states and job/log inspection, lines60–132"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-bulk-rnaseq-cpu",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Slurm commands and resource flags, salloc/sbatch/srun; official current manual opened 2026-11-29"
+        },
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+          ],
+          "locator": "Lifecycle states and job/log inspection, lines60–132"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-bulk-rnaseq-de",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Slurm commands and resource flags, salloc/sbatch/srun; official current manual opened 2026-11-29"
+        },
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+          ],
+          "locator": "Lifecycle states and job/log inspection, lines60–132"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-bulk-rnaseq-design-audit",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Slurm commands and resource flags, salloc/sbatch/srun; official current manual opened 2026-11-29"
+        },
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+          ],
+          "locator": "Lifecycle states and job/log inspection, lines60–132"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-bulk-rnaseq-transcript-aware-import",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Slurm commands and resource flags, salloc/sbatch/srun; official current manual opened 2026-11-29"
+        },
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+          ],
+          "locator": "Lifecycle states and job/log inspection, lines60–132"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-celltypist-external-annotation",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Slurm commands and resource flags, salloc/sbatch/srun; official current manual opened 2026-11-29"
+        },
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+          ],
+          "locator": "Lifecycle states and job/log inspection, lines60–132"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-cellular-controls",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Slurm commands and resource flags, salloc/sbatch/srun; official current manual opened 2026-11-29"
+        },
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+          ],
+          "locator": "Lifecycle states and job/log inspection, lines60–132"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-complex-preparation",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Slurm commands and resource flags, salloc/sbatch/srun; official current manual opened 2026-11-29"
+        },
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+          ],
+          "locator": "Lifecycle states and job/log inspection, lines60–132"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-database-documentation",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Slurm commands and resource flags, salloc/sbatch/srun; official current manual opened 2026-11-29"
+        },
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+          ],
+          "locator": "Lifecycle states and job/log inspection, lines60–132"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-ensemble-controls",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Slurm commands and resource flags, salloc/sbatch/srun; official current manual opened 2026-11-29"
+        },
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+          ],
+          "locator": "Lifecycle states and job/log inspection, lines60–132"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-enzyme-learning-profile",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Slurm commands and resource flags, salloc/sbatch/srun; official current manual opened 2026-11-29"
+        },
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+          ],
+          "locator": "Lifecycle states and job/log inspection, lines60–132"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-membrane-preparation-profile",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Slurm commands and resource flags, salloc/sbatch/srun; official current manual opened 2026-11-29"
+        },
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+          ],
+          "locator": "Lifecycle states and job/log inspection, lines60–132"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-milo-neighborhood-abundance",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Slurm commands and resource flags, salloc/sbatch/srun; official current manual opened 2026-11-29"
+        },
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+          ],
+          "locator": "Lifecycle states and job/log inspection, lines60–132"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-protein-active-learning",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Slurm commands and resource flags, salloc/sbatch/srun; official current manual opened 2026-11-29"
+        },
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+          ],
+          "locator": "Lifecycle states and job/log inspection, lines60–132"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-result-handoff",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Slurm commands and resource flags, salloc/sbatch/srun; official current manual opened 2026-11-29"
+        },
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+          ],
+          "locator": "Lifecycle states and job/log inspection, lines60–132"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-rna-alignment-coordinate-maps",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Slurm commands and resource flags, salloc/sbatch/srun; official current manual opened 2026-11-29"
+        },
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+          ],
+          "locator": "Lifecycle states and job/log inspection, lines60–132"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-rna-foundation-formats",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Slurm commands and resource flags, salloc/sbatch/srun; official current manual opened 2026-11-29"
+        },
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+          ],
+          "locator": "Lifecycle states and job/log inspection, lines60–132"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-rna-secondary-structure-ensemble",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Slurm commands and resource flags, salloc/sbatch/srun; official current manual opened 2026-11-29"
+        },
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+          ],
+          "locator": "Lifecycle states and job/log inspection, lines60–132"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-rnafm-sequence-embeddings",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Slurm commands and resource flags, salloc/sbatch/srun; official current manual opened 2026-11-29"
+        },
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+          ],
+          "locator": "Lifecycle states and job/log inspection, lines60–132"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-rnaseq-native-pathway-tf-activity",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Slurm commands and resource flags, salloc/sbatch/srun; official current manual opened 2026-11-29"
+        },
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+          ],
+          "locator": "Lifecycle states and job/log inspection, lines60–132"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-rnaseq-real-read-quantification",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Slurm commands and resource flags, salloc/sbatch/srun; official current manual opened 2026-11-29"
+        },
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+          ],
+          "locator": "Lifecycle states and job/log inspection, lines60–132"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-session-access",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Slurm commands and resource flags, salloc/sbatch/srun; official current manual opened 2026-11-29"
+        },
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+          ],
+          "locator": "Lifecycle states and job/log inspection, lines60–132"
+        },
+        {
+          "public_source_urls": [
+            "https://man.openbsd.org/ssh_config"
+          ],
+          "locator": "ControlMaster and ProxyCommand, lines150–156 and354–363"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/",
+        "https://man.openbsd.org/ssh_config"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-single-cell-pseudobulk",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Slurm commands and resource flags, salloc/sbatch/srun; official current manual opened 2026-11-29"
+        },
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+          ],
+          "locator": "Lifecycle states and job/log inspection, lines60–132"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-single-cell-qc",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Slurm commands and resource flags, salloc/sbatch/srun; official current manual opened 2026-11-29"
+        },
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+          ],
+          "locator": "Lifecycle states and job/log inspection, lines60–132"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-single-cell-raw-read-count-handoff",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Slurm commands and resource flags, salloc/sbatch/srun; official current manual opened 2026-11-29"
+        },
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+          ],
+          "locator": "Lifecycle states and job/log inspection, lines60–132"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-single-cell-real-batch-integration",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Shared configurable boundary and unique task/resource clause"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-single-cell-representation",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Shared configurable boundary and unique task/resource clause"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-slurm-jobs",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Shared configurable boundary and unique task/resource clause"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-soupx-ambient-correction",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Shared configurable boundary and unique task/resource clause"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "palmetto-target-engagement-profile",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Shared configurable boundary and unique task/resource clause"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "peptide-method-execution",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [
+        "https://psi4.github.io/psi4docs/master/optking.html"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "peptide-palmetto-profile",
+      "method_status": "source-verified-retained",
+      "source_references": [
+        {
+          "public_source_urls": [
+            "https://docs.rcd.clemson.edu/palmetto/job_management/submit/"
+          ],
+          "locator": "Shared configurable boundary and unique task/resource clause"
+        }
+      ],
+      "additional_public_source_urls": [
+        "https://docs.rcd.clemson.edu/palmetto/job_management/submit/",
+        "https://docs.rcd.clemson.edu/palmetto/job_management/control/"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "plm-offline-runtime-reuse",
+      "method_status": "source-verified-revised",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "profile-search-result-intake",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "protein-active-learning-execution",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "residue-network-analysis-execution",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "scientific-agent-tool-contracts",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "scientific-job-lifecycle",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "scientific-job-recovery-receipts",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "scientific-run-receipts",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "scientific-runtime-capability-contracts",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "scientific-runtime-readiness",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [
+        "https://numpy.org/doc/2.0/numpy_2_0_migration_guide.html"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "scientific-skill-artifact-evaluation",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "single-cell-pseudobulk-execution",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "single-cell-qc-execution",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "single-cell-representation-execution",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "small-molecule-spectral-intake",
+      "method_status": "source-verified-revised",
+      "source_references": [],
+      "additional_public_source_urls": [
+        "https://raw.githubusercontent.com/HUPO-PSI/mzML/master/schema/schema_1.1/mzML1.1.0.xsd"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "solubility-evidence-intake",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "stage-evidence-reconciliation",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "structure-runtime-and-parameter-provenance",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "synthesis-route-record-intake",
+      "method_status": "source-verified-revised",
+      "source_references": [],
+      "additional_public_source_urls": [
+        "https://raw.githubusercontent.com/MolecularAI/aizynthfinder/v4.4.1/aizynthfinder/analysis/tree_analysis.py"
+      ],
+      "shared_source_references": []
+    },
+    {
+      "id": "target-engagement-analysis-execution",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "ternary-complex-evidence-intake",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "typed-evidence-tool-review",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "variant-drug-evidence-intake",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    }
+  ]
+}

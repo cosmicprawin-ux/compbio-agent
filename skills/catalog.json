@@ -1,0 +1,2016 @@
+{
+  "schema": 1,
+  "release": "0.2.1",
+  "status": "CompBio Agent execution and Palmetto skills catalog",
+  "counts": {
+    "entries": 90,
+    "layers": {
+      "execution": 58,
+      "palmetto": 32
+    }
+  },
+  "entries": [
+    {
+      "id": "admet-liability-evidence-intake",
+      "name": "admet-liability-evidence-intake",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "drug-discovery",
+      "family": "drug-discovery",
+      "path": "execution/general-execution/drug-discovery/admet-liability-evidence-intake/SKILL.md",
+      "description": "Assemble a portable endpoint-level evidence contract for metabolism and safety-liability review from supplied assay files, predictions and public records, preserving context and unresolved gaps.",
+      "sha256": "414ecf7238541f074d6f0eff4a2df17151a85847a333451e96568e29d74e21aa",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "antibody-workflow-execution",
+      "name": "antibody-workflow-execution",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "protein-models",
+      "family": "protein-models",
+      "path": "execution/general-execution/protein-models/antibody-workflow-execution/SKILL.md",
+      "description": "Reproduce isolated antibody workflow checks with explicit native versus synthetic scope.",
+      "sha256": "3874dacf79c3249cfd6b4af1b390615c1b7cdad7583889ec47af7b1361ef520f",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "archived-scientific-result-reuse",
+      "name": "archived-scientific-result-reuse",
+      "layer": "execution",
+      "subject": "shared",
+      "topic": "provenance",
+      "family": "provenance",
+      "path": "execution/shared/provenance/archived-scientific-result-reuse/SKILL.md",
+      "description": "Decide whether an existing scientific run or artifact can answer a new request before repeating work. Use for archive lookup, exact attempt selection, and reuse of completed or partially supported evidence.",
+      "sha256": "f7836e7f45e245fa3bc2c72ec89a9e899770de34f2d7882aee812bd4955cab01",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "bulk-rnaseq-de-execution",
+      "name": "bulk-rnaseq-de-execution",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "execution/general-execution/transcriptomics/bulk-rnaseq-de-execution/SKILL.md",
+      "description": "Execute an isolated reproducible R/Bioconductor count-analysis workflow with staged dependencies, exact inputs, negative controls and preserved failures.",
+      "sha256": "a35559a0d8bba7c29544df83ef1921511d856a875bfc8fa843089d5391d5afce",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-revised"
+      }
+    },
+    {
+      "id": "bulk-rnaseq-design-audit-execution",
+      "name": "bulk-rnaseq-design-audit-execution",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "execution/general-execution/transcriptomics/bulk-rnaseq-design-audit-execution/SKILL.md",
+      "description": "Run and record deterministic bulk RNA-seq identity, design-rank and archive-lineage checks with isolated outputs and reusable input hashes.",
+      "sha256": "f5e1b621e37c5ad8e100ab00bbf6699063d37491c7cfc6d0dde62e7173fcd9f6",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "bulk-rnaseq-reproducible-execution",
+      "name": "bulk-rnaseq-reproducible-execution",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "execution/general-execution/transcriptomics/bulk-rnaseq-reproducible-execution/SKILL.md",
+      "description": "Stage, preflight, execute and audit isolated RNA-seq QC and quantification without conflating tool readiness, synthetic validation and biological evidence.",
+      "sha256": "60f9f1f83b813c36632b1bc25bd24818d95302a248ece2fad5545dcc83891d07",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "cellular-system-controls",
+      "name": "cellular-system-controls",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "scientific-analysis",
+      "family": "scientific-analysis",
+      "path": "execution/general-execution/scientific-analysis/cellular-system-controls/SKILL.md",
+      "description": "Execute brief synthetic cellular and systems numerical controls with explicit native scope and reproducibility limits.",
+      "sha256": "8929465692d608748d5c1c300b0f337986fff2ded45b57ad3eef7b4abc998c42",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "checked-scientific-handoff",
+      "name": "checked-scientific-handoff",
+      "layer": "execution",
+      "subject": "shared",
+      "topic": "agent-workflows",
+      "family": "agent-workflows",
+      "path": "execution/shared/agent-workflows/checked-scientific-handoff/SKILL.md",
+      "description": "Use typed scientific receipts to resolve an identity, verify a workflow handoff, and cite only matching archive evidence.",
+      "sha256": "26384f62c4801693fb80bcd1064437c5ee8bdffb1d325ec4e1cb952618769c4a",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "complex-preparation-execution",
+      "name": "complex-preparation-execution",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "molecular-dynamics",
+      "family": "molecular-dynamics",
+      "path": "execution/general-execution/molecular-dynamics/complex-preparation-execution/SKILL.md",
+      "description": "Reproduce and qualify isolated complex-preparation artifacts and failures.",
+      "sha256": "4aa136290352a804c7305cd24c9c76ecaa410eb3842afdf8f9d872bcbdb82845",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "compound-priority-table-intake",
+      "name": "compound-priority-table-intake",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "drug-discovery",
+      "family": "drug-discovery",
+      "path": "execution/general-execution/drug-discovery/compound-priority-table-intake/SKILL.md",
+      "description": "Turn supplied compound and endpoint tables into a traceable lead-prioritization handoff with identity mappings, assay contexts, bounds, missingness and reconciliation receipts.",
+      "sha256": "8d18ee2246aa38a39c2ec3dc2bf33c74b5d20b34fb4e50da0b114251d9dd217b",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "database-bounded-public-lookup",
+      "name": "database-bounded-public-lookup",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "provenance",
+      "family": "provenance",
+      "path": "execution/general-execution/provenance/database-bounded-public-lookup/SKILL.md",
+      "description": "Plan small public scientific database lookups or documentation collection with explicit access, rate, pagination and storage limits.",
+      "sha256": "083aa12a428b0b62f92510ae01ff153ea1cdac373c2b1dbfa30dbfdc35a48acb",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": true
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "database-provenance-packaging",
+      "name": "database-provenance-packaging",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "provenance",
+      "family": "provenance",
+      "path": "execution/general-execution/provenance/database-provenance-packaging/SKILL.md",
+      "description": "Package source-grounded database documentation and evidence claims with versions, readable locators, rights and reproducible hashes.",
+      "sha256": "e03b790edbc185bca2ea5565918e5276437acf1239048b78369cca519162093a",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": true
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "endpoint-binding-energy-execution",
+      "name": "endpoint-binding-energy-execution",
+      "layer": "execution",
+      "subject": "scientific-workflows",
+      "topic": "molecular-dynamics",
+      "family": "molecular-dynamics",
+      "path": "execution/scientific-workflows/molecular-dynamics/endpoint-binding-energy-execution/SKILL.md",
+      "description": "Prepare, run when authorized, and audit version-bound Amber MMPBSA.py or pinned gmx_MMPBSA endpoint workflows with explicit inputs, frame identity, generated writes and output semantics.",
+      "sha256": "5fd2291a3e13e7d9c58a684c292c861737bbdde4b02774249781fdc7d4aa4e7e",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "ensemble-numerical-controls",
+      "name": "ensemble-numerical-controls",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "scientific-analysis",
+      "family": "scientific-analysis",
+      "path": "execution/general-execution/scientific-analysis/ensemble-numerical-controls/SKILL.md",
+      "description": "Run bounded overlap, data-role and thermodynamic-ledger controls alongside inherited ensemble numerics.",
+      "sha256": "07ad050c909d1686a2a09b4fc9a965b1c762db9db1218d8966c1d4b2c66930c9",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-revised"
+      }
+    },
+    {
+      "id": "enzyme-learning-and-inference-execution",
+      "name": "enzyme-learning-and-inference-execution",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "protein-models",
+      "family": "protein-models",
+      "path": "execution/general-execution/protein-models/enzyme-learning-and-inference-execution/SKILL.md",
+      "description": "Reproduce bounded enzyme learning and kinetic inference controls with explicit package, numerical and model-execution qualification.",
+      "sha256": "e16290db0e322442ee7de4ae7651f70252b6b7a6ccf68dc9a67c84bea091f48d",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "execute-bulk-rnaseq-transcript-aware-import",
+      "name": "execute-bulk-rnaseq-transcript-aware-import",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "execution/general-execution/transcriptomics/execute-bulk-rnaseq-transcript-aware-import/SKILL.md",
+      "description": "Execute and verify the bulk-import RNA handoff in a compatible isolated CPU runtime.",
+      "sha256": "0616082077e0d91e850d9df94c4c1589eadd27c8bcff78d96c8a092af25efd79",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-revised"
+      }
+    },
+    {
+      "id": "execute-celltypist-external-annotation",
+      "name": "execute-celltypist-external-annotation",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "execution/general-execution/transcriptomics/execute-celltypist-external-annotation/SKILL.md",
+      "description": "Run a reproducible isolated fixed external atlas annotation check with pinned runtimes, immutable inputs, native artifact readback and honest scope.",
+      "sha256": "138654da3323f995e95754b3da86df3d2fbeac0323eb96d0c6cc6cc1125956c2",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "execute-milo-neighborhood-abundance",
+      "name": "execute-milo-neighborhood-abundance",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "execution/general-execution/transcriptomics/execute-milo-neighborhood-abundance/SKILL.md",
+      "description": "Run a reproducible isolated milo donor-aware neighborhood abundance check with pinned runtimes, immutable inputs, native artifact readback and honest scope.",
+      "sha256": "fc819bf96bb0b7a3a7dd9d66a34415600541cba13b73a95c93c2ec25592593de",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-revised"
+      }
+    },
+    {
+      "id": "execute-native-plm-resume-check",
+      "name": "execute-native-plm-resume-check",
+      "layer": "execution",
+      "subject": "shared",
+      "topic": "model-runtimes",
+      "family": "model-runtimes",
+      "path": "execution/shared/model-runtimes/execute-native-plm-resume-check/SKILL.md",
+      "description": "Run and inspect the bounded native fair-esm CPU checkpoint-continuation in its existing runtime, preserving controls, hashes and raw failures.",
+      "sha256": "220ad0c52e67877091bd7be44d424a9a15a0fea5215c210f8a90356a1177a72e",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "execute-rna-alignment-coordinate-maps",
+      "name": "execute-rna-alignment-coordinate-maps",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "rna-computation",
+      "family": "rna-computation",
+      "path": "execution/general-execution/rna-computation/execute-rna-alignment-coordinate-maps/SKILL.md",
+      "description": "Run reproducible rna alignment and coordinate maps checks with isolated runtime, frozen inputs and native artifact readback.",
+      "sha256": "86b7ffc3524b24ef70c241d905c97c6ce9cf97d2e0778b5bdd67fd6ab8c07bd8",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "execute-rna-foundation-formats",
+      "name": "execute-rna-foundation-formats",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "rna-computation",
+      "family": "rna-computation",
+      "path": "execution/general-execution/rna-computation/execute-rna-foundation-formats/SKILL.md",
+      "description": "Execute isolated rna representations and file integrity checks with pinned inputs, runtimes, native artifact readback and explicit limits.",
+      "sha256": "6021ead0ec6d5c2e0ba9329817ac8a051ab6c369fae19c564c12c9bfe4f9973c",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "execute-rna-secondary-structure-ensemble",
+      "name": "execute-rna-secondary-structure-ensemble",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "rna-computation",
+      "family": "rna-computation",
+      "path": "execution/general-execution/rna-computation/execute-rna-secondary-structure-ensemble/SKILL.md",
+      "description": "Run reproducible rna secondary structure and ensembles checks with isolated runtime, frozen inputs and native artifact readback.",
+      "sha256": "24e2eab716d81e2ae693bb891ba511d820f9d8ab466247c097345965d01671b6",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-revised"
+      }
+    },
+    {
+      "id": "execute-rnafm-sequence-embeddings",
+      "name": "execute-rnafm-sequence-embeddings",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "rna-computation",
+      "family": "rna-computation",
+      "path": "execution/general-execution/rna-computation/execute-rnafm-sequence-embeddings/SKILL.md",
+      "description": "Run reproducible rna-fm sequence embeddings checks with isolated runtime, frozen inputs and native artifact readback.",
+      "sha256": "1933d85f4500668a4155cc62b55067f0565f37e5bb832fb9e76de861bd19b078",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "execute-rnaseq-native-pathway-tf-activity",
+      "name": "execute-rnaseq-native-pathway-tf-activity",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "execution/general-execution/transcriptomics/execute-rnaseq-native-pathway-tf-activity/SKILL.md",
+      "description": "Execute isolated native pathway and tf activity checks with pinned inputs, runtimes, native artifact readback and explicit limits.",
+      "sha256": "81645b5169688cef04a559da359835600ccff1ebfffc27bb6b0b89f414b5ab90",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "execute-rnaseq-real-read-quantification",
+      "name": "execute-rnaseq-real-read-quantification",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "execution/general-execution/transcriptomics/execute-rnaseq-real-read-quantification/SKILL.md",
+      "description": "Execute isolated experimental rna-seq read quantification checks with pinned inputs, runtimes, native artifact readback and explicit limits.",
+      "sha256": "3641d4fadfd16ad88c8c8b3b02061ac9b2813cea5441dc7ff6a56256d3cdf944",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "execute-single-cell-raw-read-count-handoff",
+      "name": "execute-single-cell-raw-read-count-handoff",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "execution/general-execution/transcriptomics/execute-single-cell-raw-read-count-handoff/SKILL.md",
+      "description": "Execute and verify the single-cell RNA handoff in a compatible isolated CPU runtime.",
+      "sha256": "ee3e115bb49005f80c886d0d6d8c69b53136f6ff0cff42532281a54c87ae2b98",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "execute-single-cell-real-batch-integration",
+      "name": "execute-single-cell-real-batch-integration",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "execution/general-execution/transcriptomics/execute-single-cell-real-batch-integration/SKILL.md",
+      "description": "Execute isolated real-data batch integration review checks with pinned inputs, runtimes, native artifact readback and explicit limits.",
+      "sha256": "77478b206ed54a191d0decaf29d549fff236d90ac6843d28e66e6175da04c50c",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "execute-soupx-ambient-correction",
+      "name": "execute-soupx-ambient-correction",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "execution/general-execution/transcriptomics/execute-soupx-ambient-correction/SKILL.md",
+      "description": "Run a reproducible isolated soupx ambient rna correction check with pinned runtimes, immutable inputs, native artifact readback and honest scope.",
+      "sha256": "7e5b5fc2ba6a63bd86ea84ee3fe947c7a4e361a9781d28d37eb872eab88f2ca7",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "frozen-label-role-guard",
+      "name": "frozen-label-role-guard",
+      "layer": "execution",
+      "subject": "shared",
+      "topic": "provenance",
+      "family": "provenance",
+      "path": "execution/shared/provenance/frozen-label-role-guard/SKILL.md",
+      "description": "Validate frozen mutation records with a registry loaded from a pinned authoritative source, complete mutation identity and protected role checks. Use to reject caller relabeling and coherent alternate substitutions before archival evaluation.",
+      "sha256": "93c760aa131ddee5badcc37dc97fc11d707a45631c75cafba1c4a197a58ba921",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "generated-ligand-artifact-intake",
+      "name": "generated-ligand-artifact-intake",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "drug-discovery",
+      "family": "drug-discovery",
+      "path": "execution/general-execution/drug-discovery/generated-ligand-artifact-intake/SKILL.md",
+      "description": "Inspect and bind existing generated-ligand files to exact chemistry, model/conditioning provenance, coordinate frames, stage IDs and complete attempt counts before downstream scientific review.",
+      "sha256": "28afd3a7bb3e5164ebb07fb98f0792ee1ded7001970de3d21f76834b88078cb9",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "manifest-task-binding",
+      "name": "manifest-task-binding",
+      "layer": "execution",
+      "subject": "shared",
+      "topic": "agent-workflows",
+      "family": "agent-workflows",
+      "path": "execution/shared/agent-workflows/manifest-task-binding/SKILL.md",
+      "description": "Bind immutable task IDs to array indexes or strided shards before running a scientific batch.",
+      "sha256": "0ed53f09cc053882f79bc80e11ac7b9ac42f6bab1e1f252117d0021711b5924e",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "membrane-protein-preparation-execution",
+      "name": "membrane-protein-preparation-execution",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "molecular-dynamics",
+      "family": "molecular-dynamics",
+      "path": "execution/general-execution/molecular-dynamics/membrane-protein-preparation-execution/SKILL.md",
+      "description": "Reproduce bounded membrane preparation and readback checks with pinned builders, force-field files and explicit CPU/runtime scope.",
+      "sha256": "f6c4f41faec74c2ea4c8d438bc8b79e113617cf110998ef9ed119c7c4fb5aa9e",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "native-bme-execution",
+      "name": "native-bme-execution",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "scientific-analysis",
+      "family": "scientific-analysis",
+      "path": "execution/general-execution/scientific-analysis/native-bme-execution/SKILL.md",
+      "description": "Run the pinned BME source on a controlled noisy-mean with an isolated dependency overlay and recorded execution scope.",
+      "sha256": "e36a2ceb964b7540437d65a6f0beac819f4daec9836e1138c1406caee5065a80",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-revised"
+      }
+    },
+    {
+      "id": "observable-fit-review-execution",
+      "name": "observable-fit-review-execution",
+      "layer": "execution",
+      "subject": "scientific-workflows",
+      "topic": "scientific-analysis",
+      "family": "scientific-analysis",
+      "path": "execution/scientific-workflows/scientific-analysis/observable-fit-review-execution/SKILL.md",
+      "description": "Reproduce supplied binding or SAXS evidence reviews with pinned arrays, explicit units and isolated outputs; keep scientific fit interpretation in its method skill.",
+      "sha256": "2704df128ba59ae12474fc1635ca5c3e762a8a4f20b39bd9f8292fa1d81fc338",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-revised"
+      }
+    },
+    {
+      "id": "palmetto-allostery-analysis",
+      "name": "palmetto-allostery-analysis",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "molecular-dynamics",
+      "family": "molecular-dynamics",
+      "path": "sites/palmetto/palmetto/molecular-dynamics/palmetto-allostery-analysis/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for allostery analysis.",
+      "sha256": "a745b466b30585e836d3eba627fc9964caa1e15841dbc3f4d1a439284921358b",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-antibody-workflow",
+      "name": "palmetto-antibody-workflow",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "protein-models",
+      "family": "protein-models",
+      "path": "sites/palmetto/palmetto/protein-models/palmetto-antibody-workflow/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for antibody workflow.",
+      "sha256": "e9caca5cd87427ca14075ccf0e823aaa92b1a104bd146d209af3c12a4447566a",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-bulk-rnaseq-cpu",
+      "name": "palmetto-bulk-rnaseq-cpu",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-bulk-rnaseq-cpu/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for bulk rnaseq cpu.",
+      "sha256": "9d12c7e5d4efa24a6bc2554555c00a2addfe62c0dc8c2035125b974f21db73dd",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-bulk-rnaseq-de",
+      "name": "palmetto-bulk-rnaseq-de",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-bulk-rnaseq-de/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for bulk rnaseq de.",
+      "sha256": "e07357b865dadee1c42b2ce8a620f37c213d406b4d6793fb2597fd722f4b4f29",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-bulk-rnaseq-design-audit",
+      "name": "palmetto-bulk-rnaseq-design-audit",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-bulk-rnaseq-design-audit/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for bulk rnaseq design audit.",
+      "sha256": "9b35ecccbadb42824f097559e5ad383f6c4dbf7be0a0ecb281c957732f47cb22",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-bulk-rnaseq-transcript-aware-import",
+      "name": "palmetto-bulk-rnaseq-transcript-aware-import",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-bulk-rnaseq-transcript-aware-import/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for bulk rnaseq transcript aware import.",
+      "sha256": "e3759f8bf3a00295ee5f79c1f1642ee8ee01b248b43ce9d497754c770a9876a8",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-celltypist-external-annotation",
+      "name": "palmetto-celltypist-external-annotation",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-celltypist-external-annotation/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for celltypist external annotation.",
+      "sha256": "7228966247c89136d67ab4609170fc0d7c77657f69ccc09de61c2c670506c5b4",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-cellular-controls",
+      "name": "palmetto-cellular-controls",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "scientific-analysis",
+      "family": "scientific-analysis",
+      "path": "sites/palmetto/palmetto/scientific-analysis/palmetto-cellular-controls/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for cellular controls.",
+      "sha256": "2a9f4941c473594155de4980babe9cdd577be494c0e1dbbc91d09361793db546",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-complex-preparation",
+      "name": "palmetto-complex-preparation",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "molecular-dynamics",
+      "family": "molecular-dynamics",
+      "path": "sites/palmetto/palmetto/molecular-dynamics/palmetto-complex-preparation/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for complex preparation.",
+      "sha256": "20d4e83830e19f8fb866375ae96d850c37966713457e932d340581b588b387d0",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-database-documentation",
+      "name": "palmetto-database-documentation",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "provenance",
+      "family": "provenance",
+      "path": "sites/palmetto/palmetto/provenance/palmetto-database-documentation/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for database documentation.",
+      "sha256": "85fe1c059358e6293f953ae427e1a4d8c246da21cff492615af7e2471624058a",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-ensemble-controls",
+      "name": "palmetto-ensemble-controls",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "scientific-analysis",
+      "family": "scientific-analysis",
+      "path": "sites/palmetto/palmetto/scientific-analysis/palmetto-ensemble-controls/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for ensemble controls.",
+      "sha256": "77c2d04e190e6ed0886376781a769a6ecf791fa7dba3d5587b37f3085f5d863c",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-enzyme-learning-profile",
+      "name": "palmetto-enzyme-learning-profile",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "protein-models",
+      "family": "protein-models",
+      "path": "sites/palmetto/palmetto/protein-models/palmetto-enzyme-learning-profile/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for enzyme learning profile.",
+      "sha256": "5d0c61f3f1826882cc81defb10abafc8af48104ba5536e9e10340d25ca9c6d53",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-membrane-preparation-profile",
+      "name": "palmetto-membrane-preparation-profile",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "molecular-dynamics",
+      "family": "molecular-dynamics",
+      "path": "sites/palmetto/palmetto/molecular-dynamics/palmetto-membrane-preparation-profile/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for membrane preparation profile.",
+      "sha256": "1a1df7e2c56f08a78376f47f4880708983a705a1a13601118d71d83f080a0a71",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-milo-neighborhood-abundance",
+      "name": "palmetto-milo-neighborhood-abundance",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-milo-neighborhood-abundance/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for milo neighborhood abundance.",
+      "sha256": "e1cb51cd2deb464ee6f4b861d81fdceb361674d19e4cc47f558299c1ccb012d5",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-protein-active-learning",
+      "name": "palmetto-protein-active-learning",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "protein-models",
+      "family": "protein-models",
+      "path": "sites/palmetto/palmetto/protein-models/palmetto-protein-active-learning/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for protein active learning.",
+      "sha256": "eb86111dd6dda9b7e605542c955b60a48e9a9f1154db28ae65333e06e29cfe56",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-result-handoff",
+      "name": "palmetto-result-handoff",
+      "layer": "palmetto",
+      "subject": "sites",
+      "topic": "results",
+      "family": "results",
+      "path": "sites/palmetto/sites/results/palmetto-result-handoff/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for result handoff.",
+      "sha256": "c208da291031f4cbab2b659f340c9abb9c118676e0b148540395955ccb6c3ac0",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-rna-alignment-coordinate-maps",
+      "name": "palmetto-rna-alignment-coordinate-maps",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "rna-computation",
+      "family": "rna-computation",
+      "path": "sites/palmetto/palmetto/rna-computation/palmetto-rna-alignment-coordinate-maps/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for rna alignment coordinate maps.",
+      "sha256": "f9ac26a85373a575da1a9e752483b9f28eedefa75870eecaa0aec08c9029f756",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-rna-foundation-formats",
+      "name": "palmetto-rna-foundation-formats",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "rna-computation",
+      "family": "rna-computation",
+      "path": "sites/palmetto/palmetto/rna-computation/palmetto-rna-foundation-formats/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for rna foundation formats.",
+      "sha256": "f918af89292294fddb6a3812cbae607579fbbdcfe6c9ce774f2718cc0216b552",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-rna-secondary-structure-ensemble",
+      "name": "palmetto-rna-secondary-structure-ensemble",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "rna-computation",
+      "family": "rna-computation",
+      "path": "sites/palmetto/palmetto/rna-computation/palmetto-rna-secondary-structure-ensemble/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for rna secondary structure ensemble.",
+      "sha256": "95437728f744dd7b9965f77089c7ddbd5501bd35087e84ef80b5242ccc49f08a",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-rnafm-sequence-embeddings",
+      "name": "palmetto-rnafm-sequence-embeddings",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "rna-computation",
+      "family": "rna-computation",
+      "path": "sites/palmetto/palmetto/rna-computation/palmetto-rnafm-sequence-embeddings/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for rnafm sequence embeddings.",
+      "sha256": "d17cac692f639ff0d1aab99c7e986681f8330ec1a3bf865008d8f2220113c4ce",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-rnaseq-native-pathway-tf-activity",
+      "name": "palmetto-rnaseq-native-pathway-tf-activity",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-rnaseq-native-pathway-tf-activity/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for rnaseq native pathway tf activity.",
+      "sha256": "4718ee2e29e77713e432f1a2b762ad48703edec5332e2d6a295be4ecfa0f5784",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-rnaseq-real-read-quantification",
+      "name": "palmetto-rnaseq-real-read-quantification",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-rnaseq-real-read-quantification/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for rnaseq real read quantification.",
+      "sha256": "a9a2fc4fb3225bf5e9ddc044bf7d45a04caef4eaafb4b97a357ae5bebfa28f02",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-session-access",
+      "name": "palmetto-session-access",
+      "layer": "palmetto",
+      "subject": "sites",
+      "topic": "access",
+      "family": "access",
+      "path": "sites/palmetto/sites/access/palmetto-session-access/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for session access.",
+      "sha256": "aaa3ff8acc455fca7c62c9a992c9b2054f51e819952c1607b5459d6e4b1e7d1c",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-single-cell-pseudobulk",
+      "name": "palmetto-single-cell-pseudobulk",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-single-cell-pseudobulk/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for single cell pseudobulk.",
+      "sha256": "b74de263db37de499b976fcbaba9455a67d5bd3e138d15aaab6c7447811a1d6f",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-single-cell-qc",
+      "name": "palmetto-single-cell-qc",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-single-cell-qc/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for single cell qc.",
+      "sha256": "7a81eee4916ac20a589f8547ec5297874be74dd048b9637c3d10cfdbcbbcf565",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-single-cell-raw-read-count-handoff",
+      "name": "palmetto-single-cell-raw-read-count-handoff",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-single-cell-raw-read-count-handoff/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for single cell raw read count handoff.",
+      "sha256": "fa2787e35eff8ba1f1983293a76ca357c8381f60d5787b3d0bb3507c31d96d65",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-single-cell-real-batch-integration",
+      "name": "palmetto-single-cell-real-batch-integration",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-single-cell-real-batch-integration/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for single cell real batch integration.",
+      "sha256": "728e3df9b973a11523c4daf421ae9cefb000273454076a26e837df3aa6559b96",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-single-cell-representation",
+      "name": "palmetto-single-cell-representation",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-single-cell-representation/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for single cell representation.",
+      "sha256": "98305c70b468b3d902c9eb5b2a908b43a14a4b7964f5b1a377edbc6f8bc412d8",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-slurm-jobs",
+      "name": "palmetto-slurm-jobs",
+      "layer": "palmetto",
+      "subject": "sites",
+      "topic": "jobs",
+      "family": "jobs",
+      "path": "sites/palmetto/sites/jobs/palmetto-slurm-jobs/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for slurm jobs.",
+      "sha256": "288027d76bf63e6eacc37ae992a501f543b4ff63e78761d1b4facef750303096",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-soupx-ambient-correction",
+      "name": "palmetto-soupx-ambient-correction",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-soupx-ambient-correction/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for soupx ambient correction.",
+      "sha256": "2083d5a7efdabc89fbe0cdf5813d8678021f8664ec378fbf3a63e580c0091cae",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "palmetto-target-engagement-profile",
+      "name": "palmetto-target-engagement-profile",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "scientific-analysis",
+      "family": "scientific-analysis",
+      "path": "sites/palmetto/palmetto/scientific-analysis/palmetto-target-engagement-profile/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for target engagement profile.",
+      "sha256": "ff83f61e60661363c55fbc44e9f7540e7ec9e7c2c03f22894e670159b3c154f0",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "peptide-method-execution",
+      "name": "peptide-method-execution",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "scientific-analysis",
+      "family": "scientific-analysis",
+      "path": "execution/general-execution/scientific-analysis/peptide-method-execution/SKILL.md",
+      "description": "Execute isolated peptide and quantum-method evidence controls while separating artifact arithmetic, native readiness and scientific accuracy.",
+      "sha256": "f9f96ea247fb86e7907d7873c5a9eac03bc21645013294c031698e5937c01abe",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "peptide-palmetto-profile",
+      "name": "peptide-palmetto-profile",
+      "layer": "palmetto",
+      "subject": "palmetto",
+      "topic": "scientific-analysis",
+      "family": "scientific-analysis",
+      "path": "sites/palmetto/palmetto/scientific-analysis/peptide-palmetto-profile/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for peptide profile.",
+      "sha256": "2eee8a7b62966ad94136e71d66f8c0700a41746afe2bdd47773d7cdd23200609",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "plm-offline-runtime-reuse",
+      "name": "plm-offline-runtime-reuse",
+      "layer": "execution",
+      "subject": "shared",
+      "topic": "model-runtimes",
+      "family": "model-runtimes",
+      "path": "execution/shared/model-runtimes/plm-offline-runtime-reuse/SKILL.md",
+      "description": "Reuse cached protein model assets in a compatible environment with explicit offline loading, package versions and bounded smoke tests.",
+      "sha256": "c8261a09bdb55b9f38418f243139967626c0ee983be2679164d06e5479f462af",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-revised"
+      }
+    },
+    {
+      "id": "profile-search-result-intake",
+      "name": "profile-search-result-intake",
+      "layer": "execution",
+      "subject": "scientific-workflows",
+      "topic": "sequence-analysis",
+      "family": "sequence-analysis",
+      "path": "execution/scientific-workflows/sequence-analysis/profile-search-result-intake/SKILL.md",
+      "description": "Intake existing HMMER 3.4 protein tblout and domtblout results with explicit program direction, typed field contracts, coordinate and database provenance, completion evidence and safe output/runtime boundaries.",
+      "sha256": "8eb110cb7c6f74bf441272d1d62bba8ea67e404f129bdca0b448745c29d219ae",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "protein-active-learning-execution",
+      "name": "protein-active-learning-execution",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "protein-models",
+      "family": "protein-models",
+      "path": "execution/general-execution/protein-models/protein-active-learning-execution/SKILL.md",
+      "description": "Reproduce the isolated CPU active-learning controls with pinned BoTorch dependencies and explicit oracle, budget and native-scope boundaries.",
+      "sha256": "68ccc98c9baef2e02a2a09f9a29fc80dbf408e550ae3cbcbc9d7e7a8af6b835d",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "residue-network-analysis-execution",
+      "name": "residue-network-analysis-execution",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "molecular-dynamics",
+      "family": "molecular-dynamics",
+      "path": "execution/general-execution/molecular-dynamics/residue-network-analysis-execution/SKILL.md",
+      "description": "Reproduce mapped residue-network CPU checks while separating native trajectory processing, numerical algorithms and biological interpretation.",
+      "sha256": "d613992383e025b1512c9571d0387709f5dfe37faebd1c22c6208581d35a6761",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "scientific-agent-tool-contracts",
+      "name": "scientific-agent-tool-contracts",
+      "layer": "execution",
+      "subject": "shared",
+      "topic": "agent-workflows",
+      "family": "agent-workflows",
+      "path": "execution/shared/agent-workflows/scientific-agent-tool-contracts/SKILL.md",
+      "description": "Execute and assess scientific tool-use tasks with exact artifact contracts, evidence statuses and matched retrieval/input modes.",
+      "sha256": "7a59702ed2d05670cbd47e61324c291ca786371df5d97455b9bb89f6877702d1",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "scientific-job-lifecycle",
+      "name": "scientific-job-lifecycle",
+      "layer": "execution",
+      "subject": "shared",
+      "topic": "jobs",
+      "family": "jobs",
+      "path": "execution/shared/jobs/scientific-job-lifecycle/SKILL.md",
+      "description": "Coordinate a scientific job from method selection and preflight through an authorized submission, monitoring, validation and result handoff on a selected compute site.",
+      "sha256": "795cf1b68e8658cfa934653c9e208bc7eb5552c40ec3e61ebcc2e61c940beb80",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "scientific-job-recovery-receipts",
+      "name": "scientific-job-recovery-receipts",
+      "layer": "execution",
+      "subject": "shared",
+      "topic": "jobs",
+      "family": "jobs",
+      "path": "execution/shared/jobs/scientific-job-recovery-receipts/SKILL.md",
+      "description": "Use to review authorized plan identities, attempt transitions and checkpoint compatibility before execution or recovery.",
+      "sha256": "0fdcbf261d4a73d67ed8a70158609af7db8b9d3b91fbdd6d0e6b5280756f8a62",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "scientific-run-receipts",
+      "name": "scientific-run-receipts",
+      "layer": "execution",
+      "subject": "shared",
+      "topic": "provenance",
+      "family": "provenance",
+      "path": "execution/shared/provenance/scientific-run-receipts/SKILL.md",
+      "description": "Preserve reproducible scientific and agent-evaluation receipts with dependency lineage, matched case definitions and complete attempt outcomes.",
+      "sha256": "c8f8e62b3753fbfee1b4941db8f9542645ba085440d9a45f299d57959d805785",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "scientific-runtime-capability-contracts",
+      "name": "scientific-runtime-capability-contracts",
+      "layer": "execution",
+      "subject": "shared",
+      "topic": "environments",
+      "family": "environments",
+      "path": "execution/shared/environments/scientific-runtime-capability-contracts/SKILL.md",
+      "description": "Establish operation-specific scientific runtime capability with native smoke output, host/backend identity and separate scientific-validity limits.",
+      "sha256": "a9e368459dc6d06367a57bbb857919eb0f6ab1b310d2378370bb24bff70272a4",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "scientific-runtime-readiness",
+      "name": "scientific-runtime-readiness",
+      "layer": "execution",
+      "subject": "shared",
+      "topic": "environments",
+      "family": "environments",
+      "path": "execution/shared/environments/scientific-runtime-readiness/SKILL.md",
+      "description": "Check scientific runtime compatibility before execution, including Python, engine versions, libraries, hardware, model caches and isolated write locations.",
+      "sha256": "8246e4e67922de636a02a7a25c67e8571034f4eb6c1eff06f5bd91d07626c71c",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": true
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "scientific-skill-artifact-evaluation",
+      "name": "scientific-skill-artifact-evaluation",
+      "layer": "execution",
+      "subject": "shared",
+      "topic": "validation",
+      "family": "validation",
+      "path": "execution/shared/validation/scientific-skill-artifact-evaluation/SKILL.md",
+      "description": "Compare scientific skill revisions through bounded model-selected tool tasks, independent artifact checks and matched runtime settings without conflating execution with scientific acceptance.",
+      "sha256": "a30d5e0e8ef8baeb47c90c152cf313a6f2d1368b12d477803ec811febc1c4d20",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "single-cell-pseudobulk-execution",
+      "name": "single-cell-pseudobulk-execution",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "execution/general-execution/transcriptomics/single-cell-pseudobulk-execution/SKILL.md",
+      "description": "Run reproducible replicate comparison checks with pinned runtimes, sparse object integrity, artifacts and native evidence.",
+      "sha256": "5ec00c9acee6d3c0019b4890a24e82eadf9341b6c6b20ea33c7d0a969797f23f",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "single-cell-qc-execution",
+      "name": "single-cell-qc-execution",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "execution/general-execution/transcriptomics/single-cell-qc-execution/SKILL.md",
+      "description": "Run reproducible intake qc checks with pinned runtimes, sparse object integrity, artifacts and native evidence.",
+      "sha256": "f844d4015e2389d5c69f1d45458281b9bdf3305c0f1ae5dfc2264edfdcb0605f",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "single-cell-representation-execution",
+      "name": "single-cell-representation-execution",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "execution/general-execution/transcriptomics/single-cell-representation-execution/SKILL.md",
+      "description": "Run reproducible representation annotation checks with pinned runtimes, sparse object integrity, artifacts and native evidence.",
+      "sha256": "ab971eb248b8f0832a95dce7356a4207f85a000ba76cbad6f87c75da5ce919cb",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "small-molecule-spectral-intake",
+      "name": "small-molecule-spectral-intake",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "chemical-analysis",
+      "family": "chemical-analysis",
+      "path": "execution/general-execution/chemical-analysis/small-molecule-spectral-intake/SKILL.md",
+      "description": "Inventory and normalize supplied small-molecule MS/MS or NMR files into traceable spectral metadata, peak and candidate tables without inventing missing analytical context.",
+      "sha256": "5f6ed0625a6dcdef9e80066831ef281617e177663f324176c8cba6811d8bcf12",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-revised"
+      }
+    },
+    {
+      "id": "solubility-evidence-intake",
+      "name": "solubility-evidence-intake",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "chemical-analysis",
+      "family": "chemical-analysis",
+      "path": "execution/general-execution/chemical-analysis/solubility-evidence-intake/SKILL.md",
+      "description": "Assemble a portable, traceable evidence table from supplied small-molecule solubility, phase and precipitation records while preserving endpoint definitions, chemical states, conditions, censoring and unresolved gaps.",
+      "sha256": "0956c9c4523b9f195b559da00346388e892865f9eba8bde66e7ff82bdd97a84d",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "stage-evidence-reconciliation",
+      "name": "stage-evidence-reconciliation",
+      "layer": "execution",
+      "subject": "shared",
+      "topic": "agent-workflows",
+      "family": "agent-workflows",
+      "path": "execution/shared/agent-workflows/stage-evidence-reconciliation/SKILL.md",
+      "description": "Reconcile attempt-specific plans, scheduler/process outcomes and scientific acceptance before releasing a workflow stage.",
+      "sha256": "d86b2476c2cf6a1bf94590923330bfa95b01193795a685f781a8b6f95ceb6285",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "structure-runtime-and-parameter-provenance",
+      "name": "structure-runtime-and-parameter-provenance",
+      "layer": "execution",
+      "subject": "shared",
+      "topic": "model-runtimes",
+      "family": "model-runtimes",
+      "path": "execution/shared/model-runtimes/structure-runtime-and-parameter-provenance/SKILL.md",
+      "description": "Check structure-model code, checkpoint, chemical dictionary, MSA/template assets and execution environment as a compatible release.",
+      "sha256": "8bad0076d0f92ed12be68be5cb6648f67440f6e843d507059165844dfdb25d43",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "synthesis-route-record-intake",
+      "name": "synthesis-route-record-intake",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "drug-discovery",
+      "family": "drug-discovery",
+      "path": "execution/general-execution/drug-discovery/synthesis-route-record-intake/SKILL.md",
+      "description": "Build a portable, provenance-preserving route and compound-sourcing handoff from recorded planner outputs without executing planners, suppliers or chemical transformations.",
+      "sha256": "6acf745b9f36d59f70fc39b6a3a1a722e68e2a44e928f4aea6a7747776765687",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-revised"
+      }
+    },
+    {
+      "id": "target-engagement-analysis-execution",
+      "name": "target-engagement-analysis-execution",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "scientific-analysis",
+      "family": "scientific-analysis",
+      "path": "execution/general-execution/scientific-analysis/target-engagement-analysis-execution/SKILL.md",
+      "description": "Reproduce bounded target-engagement analysis checks with explicit runtime, experimental design, source-version and native-execution scope.",
+      "sha256": "14b11dc8e11e4bd406cbc23505661de87645da1388e9708c2f3fb16431c4386b",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "ternary-complex-evidence-intake",
+      "name": "ternary-complex-evidence-intake",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "chemical-analysis",
+      "family": "chemical-analysis",
+      "path": "execution/general-execution/chemical-analysis/ternary-complex-evidence-intake/SKILL.md",
+      "description": "Assemble a portable, provenance-preserving evidence packet for PROTAC or molecular-glue ternary models, binding assays and degradation dose/time measurements from supplied artifacts.",
+      "sha256": "885389f5e94571fd0f5d21a89e45cab8464e79eb691892b1d2350fd9c743989f",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "typed-evidence-tool-review",
+      "name": "typed-evidence-tool-review",
+      "layer": "execution",
+      "subject": "shared",
+      "topic": "agent-workflows",
+      "family": "agent-workflows",
+      "path": "execution/shared/agent-workflows/typed-evidence-tool-review/SKILL.md",
+      "description": "Execute bounded read-only scientific reviews with typed requests, current-attempt evidence binding and validated final JSON.",
+      "sha256": "13d817dd0e3032d1065ca4c7d7129a18acf1429150fa050e04beb1d4ef79d238",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    },
+    {
+      "id": "variant-drug-evidence-intake",
+      "name": "variant-drug-evidence-intake",
+      "layer": "execution",
+      "subject": "general-execution",
+      "topic": "chemical-analysis",
+      "family": "chemical-analysis",
+      "path": "execution/general-execution/chemical-analysis/variant-drug-evidence-intake/SKILL.md",
+      "description": "Assemble a portable variant–compound evidence ledger with reference, background, assay, source-lineage and prediction provenance before drug-response interpretation.",
+      "sha256": "b6e4906072c534c42f47900ca4fd112528b7bc2b4f9003ac00128cb35fc120bf",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-11-29",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      }
+    }
+  ],
+  "material_source_review": {
+    "date": "2026-11-30",
+    "scope": "Relevant primary methods/manuals/APIs or explicitly authored mathematical/engineering/site-policy contracts. No universal runtime or biological validation.",
+    "ledger": "citations/refinement-review.json"
+  },
+  "navigation": {
+    "schema": 1,
+    "workflow_maps": "../WORKFLOWS.md",
+    "complete_tree": "TREE.md",
+    "qualification": "QUALIFICATION.md",
+    "shared_references": "references/README.md",
+    "skill_index": "navigation/skills.json",
+    "workflow_index": "navigation/workflows.json",
+    "qualification_index": "navigation/qualification.json",
+    "reference_index": "navigation/references.json",
+    "layer_indexes": {
+      "execution": "execution/README.md",
+      "palmetto": "sites/README.md"
+    },
+    "scope": "Execution and site guidance owned by CompBio Agent.",
+    "md_task_index": "../MD_TASK_INDEX.md"
+  }
+}

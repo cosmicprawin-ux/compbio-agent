@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "job_name": "protein-minimize",
+  "script": "/replace/with/approved/openmm_minimize.py",
+  "interpreter": "/replace/with/scientific/environment/bin/python",
+  "inputs": {"protein.pdb": "/replace/with/protein.pdb"},
+  "resources": {"cpus": 2, "memory_gb": 4, "minutes": 10},
+  "outputs": [
+    {"path": "result.json", "format": "json", "checks": [
+      {"field": "engine", "op": "eq", "value": "OpenMM"},
+      {"field": "energy_decrease_kj_mol", "op": "gt", "value": 0},
+      {"field": "final_kj_mol", "op": "finite", "value": null}
+    ]},
+    {"path": "minimized.pdb"},
+    {"path": "state.xml"},
+    {"path": "system.xml"}
+  ]
+}

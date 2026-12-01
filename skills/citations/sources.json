@@ -1,0 +1,1381 @@
+{
+  "schema_version": 1,
+  "scope": "Public reference metadata only. Associations are bibliography/context, not scientific claim verification or permission to reuse third-party material.",
+  "sources": [
+    {
+      "id": "ref-00ad490e6383a1ee68b4",
+      "url": "https://www.fda.gov/media/161199/download",
+      "title": "www.fda.gov — media/161199/download",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-0230952d9bdb04e7829c",
+      "url": "https://files.pythonhosted.org/packages/d8/47/3a24756b5019078151c878e0af48c347522cb22ff76a5fa030763170b2ac/ViennaRNA-2.7.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "title": "files.pythonhosted.org — packages/d8/47/3a24756b5019078151c878e0af48c347522cb22ff76a5fa030763170b2ac/ViennaRNA-2.7.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference",
+      "version": "2.7.0"
+    },
+    {
+      "id": "ref-079567840d512b6d0a1c",
+      "url": "https://ambermd.org/doc12/Amber26.pdf",
+      "title": "ambermd.org — doc12/Amber26.pdf",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-13921fa0d56b47e7c788",
+      "url": "https://github.com/immunogenomics/harmony/blob/7e21bd6629b628099735395f57a47d11f873b2ee/man/cell_lines.Rd",
+      "title": "github.com — immunogenomics/harmony/blob/7e21bd6629b628099735395f57a47d11f873b2ee/man/cell_lines.Rd",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-13c99c901f9b0c868c1f",
+      "url": "https://www.nature.com/articles/s41587-021-01033-z",
+      "title": "www.nature.com — articles/s41587-021-01033-z",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-144a42364a0e63790933",
+      "url": "https://slurm.schedmd.com/job_state_codes.html",
+      "title": "slurm.schedmd.com — job_state_codes.html",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-15e64c3a01053ebf2f55",
+      "url": "https://github.com/KULL-Centre/BME/blob/314d3b5bb8cd400c1a9eee984acdb903a03c3da4/BME_tools.py",
+      "title": "github.com — KULL-Centre/BME/blob/314d3b5bb8cd400c1a9eee984acdb903a03c3da4/BME_tools.py",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-18ce5349879716f9efc8",
+      "url": "https://github.com/emdann/milopy/blob/30646f538481151b6101b5e2f133858d2171000a/README.md",
+      "title": "github.com — emdann/milopy/blob/30646f538481151b6101b5e2f133858d2171000a/README.md",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-1a740d51994a0fe44855",
+      "url": "https://numpy.org/doc/2.0/numpy_2_0_migration_guide.html",
+      "title": "numpy.org — doc/2.0/numpy_2_0_migration_guide.html",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference",
+      "source_date": "2024-06-16"
+    },
+    {
+      "id": "ref-1b115980bc43b7be65e6",
+      "url": "https://pubs.acs.org/doi/10.1021/acschembio.7b00119",
+      "title": "pubs.acs.org — doi/10.1021/acschembio.7b00119",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-1b5ac25f89d197b69932",
+      "url": "https://arxiv.org/abs/2410.23326",
+      "title": "arxiv.org — abs/2410.23326",
+      "title_status": "public_resource_label",
+      "source_role": "preprint"
+    },
+    {
+      "id": "ref-1b7a10a00011cd51f6f2",
+      "url": "https://arxiv.org/abs/2604.09554",
+      "title": "arxiv.org — abs/2604.09554",
+      "title_status": "public_resource_label",
+      "source_role": "preprint"
+    },
+    {
+      "id": "ref-1d0eb6bd061e487a5251",
+      "url": "https://www.sc-best-practices.org/preprocessing-visualization/quality-control",
+      "title": "www.sc-best-practices.org — preprocessing-visualization/quality-control",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-1d2f3d566b3860bbc9de",
+      "url": "https://doi.org/10.1021/acs.jcim.2c01253",
+      "title": "ZINC-22—A Free Multi-Billion-Scale Database of Tangible Compounds for Ligand Discovery",
+      "title_status": "verified_publication_metadata",
+      "source_role": "scholarly-reference",
+      "doi": "10.1021/acs.jcim.2c01253",
+      "year": 2023,
+      "authors": [
+        "Benjamin I Tingle",
+        "Khanh G Tang",
+        "Mar Castanon",
+        "John J Gutierrez",
+        "Munkhzul Khurelbaatar",
+        "Chinzorig Dandarchuluun",
+        "Yurii S Moroz",
+        "John J Irwin"
+      ]
+    },
+    {
+      "id": "ref-1d4e2ebf15b141ade2a6",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12767616",
+      "title": "pmc.ncbi.nlm.nih.gov — articles/PMC12767616",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-1efaf4de8f61f4d865a6",
+      "url": "https://biopython.org/docs/1.85/api/Bio.SeqIO.html",
+      "title": "biopython.org — docs/1.85/api/Bio.SeqIO.html",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-1f8d6713dddee3dbd710",
+      "url": "https://www.wwpdb.org/news/news?year=2024",
+      "title": "www.wwpdb.org — news/news",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-2071d4175105f29b316d",
+      "url": "https://doi.org/10.5599/admet.835",
+      "title": "Three machine learning models for the 2019 Solubility Challenge",
+      "title_status": "verified_publication_metadata",
+      "source_role": "scholarly-reference",
+      "doi": "10.5599/admet.835",
+      "year": 2020,
+      "authors": [
+        "John B O Mitchell"
+      ]
+    },
+    {
+      "id": "ref-2357982450cde172bbc3",
+      "url": "https://doi.org/10.5599/admet.698",
+      "title": "Multi-lab intrinsic solubility measurement reproducibility in CheqSol and shake-flask methods",
+      "title_status": "verified_publication_metadata",
+      "source_role": "scholarly-reference",
+      "doi": "10.5599/admet.698",
+      "year": 2019,
+      "authors": [
+        "Alex Avdeef"
+      ]
+    },
+    {
+      "id": "ref-2378fb99b0697148dd1d",
+      "url": "https://bioconductor.posit.co/packages/3.21/bioc/src/contrib/PACKAGES.gz",
+      "title": "bioconductor.posit.co — packages/3.21/bioc/src/contrib/PACKAGES.gz",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-23e02e2e35b3106045ac",
+      "url": "https://www.nature.com/articles/s41467-023-39904-5",
+      "title": "www.nature.com — articles/s41467-023-39904-5",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-27b0af9c477944ede553",
+      "url": "https://chembl.blogspot.com/2026/05/chembl-37-is-here-bigger-cleaner-and.html",
+      "title": "chembl.blogspot.com — 2026/05/chembl-37-is-here-bigger-cleaner-and.html",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference",
+      "source_date": "2026-05-29"
+    },
+    {
+      "id": "ref-28e3a371aabd9d40990f",
+      "url": "https://bioconductor.org/packages/release/bioc/vignettes/muscat/inst/doc/analysis.html",
+      "title": "bioconductor.org — packages/release/bioc/vignettes/muscat/inst/doc/analysis.html",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-290baae8a80b0772b4e6",
+      "url": "https://cdn.ymaws.com/www.chemical-biology.org/resource/resmgr/PAINS_ACS_editorial.pdf",
+      "title": "cdn.ymaws.com — www.chemical-biology.org/resource/resmgr/PAINS_ACS_editorial.pdf",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-2b04affb5affc5e12917",
+      "url": "https://github.com/BenevolentAI/guacamol/blob/60ebe1f6a396f16e08b834dce448e9343d259feb/LICENSE",
+      "title": "github.com — BenevolentAI/guacamol/blob/60ebe1f6a396f16e08b834dce448e9343d259feb/LICENSE",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-2b6a578c164e35213cf3",
+      "url": "https://v6.docs.sirius-ms.io/methods-background",
+      "title": "v6.docs.sirius-ms.io — methods-background",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-2cacfb0f6d9e9b83260e",
+      "url": "https://github.com/pytorch/pytorch/blob/v2.2.0/torch/optim/optimizer.py",
+      "title": "github.com — pytorch/pytorch/blob/v2.2.0/torch/optim/optimizer.py",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-2d9ebf8844241b645d5b",
+      "url": "https://www.matrixscience.com/help/data_file_help.html",
+      "title": "www.matrixscience.com — help/data_file_help.html",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-2db812e19f07d9d2b2b5",
+      "url": "https://chembl.gitbook.io/chembl-interface-documentation/frequently-asked-questions/chembl-data-questions",
+      "title": "chembl.gitbook.io — chembl-interface-documentation/frequently-asked-questions/chembl-data-questions",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-2db8778b07bc3b1d6c94",
+      "url": "https://interproscan-docs.readthedocs.io/en/v5/OutputFormats.html",
+      "title": "interproscan-docs.readthedocs.io — en/v5/OutputFormats.html",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-31473b2953ecfda128bc",
+      "url": "https://github.com/EddyRivasLab/hmmer/blob/hmmer-3.4/documentation/userguide/copyright.tex.in",
+      "title": "github.com — EddyRivasLab/hmmer/blob/hmmer-3.4/documentation/userguide/copyright.tex.in",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-3215d3fd396fa43a3950",
+      "url": "https://github.com/LondonLab/PRosettaC/readme",
+      "title": "github.com — LondonLab/PRosettaC/readme",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-325f83b6584aa2452689",
+      "url": "https://scanpy.readthedocs.io/en/1.10.x/api/generated/scanpy.pp.scrublet.html",
+      "title": "scanpy.readthedocs.io — en/1.10.x/api/generated/scanpy.pp.scrublet.html",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-32e972a03a605c5cfd83",
+      "url": "https://arxiv.org/abs/2503.00096v1",
+      "title": "arxiv.org — abs/2503.00096v1",
+      "title_status": "public_resource_label",
+      "source_role": "preprint"
+    },
+    {
+      "id": "ref-34474cf965e14f052e84",
+      "url": "https://doi.org/10.1038/s41467-025-67127-3",
+      "title": "Benchmarking all-atom biomolecular structure prediction with FoldBench.",
+      "title_status": "verified_publication_metadata",
+      "source_role": "scholarly-reference",
+      "doi": "10.1038/s41467-025-67127-3",
+      "year": 2026,
+      "authors": [
+        "Sheng Xu",
+        "Qiantai Feng",
+        "Lifeng Qiao",
+        "Hao Wu",
+        "Tao Shen",
+        "Yu Cheng",
+        "Shuangjia Zheng",
+        "Siqi Sun"
+      ]
+    },
+    {
+      "id": "ref-3af99f0d9944e410370d",
+      "url": "https://johannesostner.github.io/files/best_practices.pdf",
+      "title": "johannesostner.github.io — files/best_practices.pdf",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-3c2a6b276b65d241b192",
+      "url": "https://arxiv.org/abs/2503.00096",
+      "title": "arxiv.org — abs/2503.00096",
+      "title_status": "public_resource_label",
+      "source_role": "preprint"
+    },
+    {
+      "id": "ref-3fc035322e264db0b561",
+      "url": "https://doi.org/10.1186/s13321-024-00860-x",
+      "title": "AiZynthFinder 4.0: developments based on learnings from 3 years of industrial application",
+      "title_status": "verified_publication_metadata",
+      "source_role": "scholarly-reference",
+      "doi": "10.1186/s13321-024-00860-x",
+      "year": 2024,
+      "authors": [
+        "Lakshidaa Saigiridharan",
+        "Alan Kai Hassen",
+        "Helen Lai",
+        "Paula Torren-Peraire",
+        "Ola Engkvist",
+        "Samuel Genheden"
+      ]
+    },
+    {
+      "id": "ref-3fd94f8d188635c379e9",
+      "url": "https://github.com/guanjq/targetdiff/blob/142f1eb7178480d435fe0b8cb95a99beb48997c7/LICIENCE",
+      "title": "github.com — guanjq/targetdiff/blob/142f1eb7178480d435fe0b8cb95a99beb48997c7/LICIENCE",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-3ffb0c943ca0cc007752",
+      "url": "https://github.com/pandas-dev/pandas/releases/tags/v3.0.0",
+      "title": "github.com — pandas-dev/pandas/releases/tags/v3.0.0",
+      "title_status": "public_resource_label",
+      "source_role": "software-release-notes"
+    },
+    {
+      "id": "ref-401bb00c432dd990c7b8",
+      "url": "https://milopy.readthedocs.io/en/stable",
+      "title": "milopy.readthedocs.io — en/stable",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-4046648c52d0aa85cc86",
+      "url": "https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html",
+      "title": "bioconductor.org — packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation",
+      "source_date": "2026-11-24"
+    },
+    {
+      "id": "ref-4066a1da20ef42fbfebd",
+      "url": "https://pubs.acs.org/doi/pdf/10.1021/acs.jcim.9b00975",
+      "title": "pubs.acs.org — doi/pdf/10.1021/acs.jcim.9b00975",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-4410805f6ddbdeb90250",
+      "url": "https://molecularai.github.io/aizynthfinder/stocks.html",
+      "title": "molecularai.github.io — aizynthfinder/stocks.html",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-4492d600cf7bb7e0faef",
+      "url": "https://files.pythonhosted.org/packages/0b/1d/7edd5a84a0790e503d773e9872d48323eb53a3f4df70efbc3ad2b413c7f5/rna_fm-0.2.2-py3-none-any.whl",
+      "title": "files.pythonhosted.org — packages/0b/1d/7edd5a84a0790e503d773e9872d48323eb53a3f4df70efbc3ad2b413c7f5/rna_fm-0.2.2-py3-none-any.whl",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference",
+      "version": "0.2.2"
+    },
+    {
+      "id": "ref-44efbffd4bfbb67f637d",
+      "url": "https://www.sc-best-practices.org/cellular-structure/integration",
+      "title": "www.sc-best-practices.org — cellular-structure/integration",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-4519383bc6346d9e3578",
+      "url": "https://nf-co.re/rnaseq/3.28.0/docs/usage",
+      "title": "nf-co.re — rnaseq/3.28.0/docs/usage",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation",
+      "version": "3.28.0"
+    },
+    {
+      "id": "ref-45cd2766ae8a4d00d1b5",
+      "url": "https://celltypist.cog.sanger.ac.uk/models/models.json",
+      "title": "celltypist.cog.sanger.ac.uk — models/models.json",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-461b58672234b96fe6f8",
+      "url": "https://arxiv.org/abs/2204.00300",
+      "title": "arxiv.org — abs/2204.00300",
+      "title_status": "public_resource_label",
+      "source_role": "preprint"
+    },
+    {
+      "id": "ref-46674b9ca2cabe80184c",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/7691484a7a35d5e2742279c1d926b778-Paper-Conference.pdf",
+      "title": "proceedings.neurips.cc — paper_files/paper/2023/file/7691484a7a35d5e2742279c1d926b778-Paper-Conference.pdf",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-473a1bc45e1f9098ec97",
+      "url": "https://molecularai.github.io/aizynthfinder/scoring.html",
+      "title": "molecularai.github.io — aizynthfinder/scoring.html",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-48771f23faae0393cc4b",
+      "url": "https://github.com/EddyRivasLab/hmmer/blob/hmmer-3.4/LICENSE",
+      "title": "github.com — EddyRivasLab/hmmer/blob/hmmer-3.4/LICENSE",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-487d5c9d1f5f45945bbc",
+      "url": "https://github.com/EddyRivasLab/hmmer/blob/hmmer-3.4/release-notes/RELEASE-3.4.md",
+      "title": "github.com — EddyRivasLab/hmmer/blob/hmmer-3.4/release-notes/RELEASE-3.4.md",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-4a4f9f71a20fb8fa9b2a",
+      "url": "https://doi.org/10.1039/d0sc00442a",
+      "title": "DP4-AI automated NMR data analysis: straight from spectrometer to structure†",
+      "title_status": "verified_publication_metadata",
+      "source_role": "scholarly-reference",
+      "doi": "10.1039/d0sc00442a",
+      "year": 2020,
+      "authors": [
+        "Alexander Howarth",
+        "Kristaps Ermanis",
+        "Jonathan M. Goodman"
+      ]
+    },
+    {
+      "id": "ref-4ac916f1ef9c825dc1e1",
+      "url": "https://github.com/LondonLab/PRosettaC",
+      "title": "github.com — LondonLab/PRosettaC",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-4df7cedbfaf6444665bc",
+      "url": "https://arxiv.org/abs/2505.09087",
+      "title": "arxiv.org — abs/2505.09087",
+      "title_status": "public_resource_label",
+      "source_role": "preprint"
+    },
+    {
+      "id": "ref-4f56b1d859ba6b17c2e2",
+      "url": "https://huggingface.co/cuhkaih/rnafm/raw/91d4a46d28d8054a7b429955e8fc0c253ba0afd6/README.md",
+      "title": "huggingface.co — cuhkaih/rnafm/raw/91d4a46d28d8054a7b429955e8fc0c253ba0afd6/README.md",
+      "title_status": "public_resource_label",
+      "source_role": "model-card"
+    },
+    {
+      "id": "ref-508456d453f08035fd4e",
+      "url": "https://manual.gromacs.org/documentation/2025.1/user-guide/mdp-options.html",
+      "title": "manual.gromacs.org — documentation/2025.1/user-guide/mdp-options.html",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation",
+      "version": "2025.1"
+    },
+    {
+      "id": "ref-5162347088c21a5022d1",
+      "url": "https://salmon.readthedocs.io/en/1.10.3/library_type.html",
+      "title": "salmon.readthedocs.io — en/1.10.3/library_type.html",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-51ec3a6b6ce60d3cd946",
+      "url": "https://doi.org/10.1021/acs.jcim.9b00975",
+      "title": "Scholarly reference: 10.1021/acs.jcim.9b00975",
+      "title_status": "public_resource_label",
+      "source_role": "scholarly-reference",
+      "doi": "10.1021/acs.jcim.9b00975"
+    },
+    {
+      "id": "ref-541684dd5b3a638f4c4f",
+      "url": "https://arxiv.org/abs/2310.10598",
+      "title": "arxiv.org — abs/2310.10598",
+      "title_status": "public_resource_label",
+      "source_role": "preprint"
+    },
+    {
+      "id": "ref-55616afea46ff18335f0",
+      "url": "https://milopy.readthedocs.io/en/stable/autoapi/milopy/core/index.html",
+      "title": "milopy.readthedocs.io — en/stable/autoapi/milopy/core/index.html",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation",
+      "version": "0.1.1"
+    },
+    {
+      "id": "ref-56a684c3c937d1970629",
+      "url": "https://constantamateur.r-universe.dev/SoupX/doc/pbmcTutorial.html",
+      "title": "constantamateur.r-universe.dev — SoupX/doc/pbmcTutorial.html",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation",
+      "version": "1.6.2"
+    },
+    {
+      "id": "ref-57c32395a94cecda2e05",
+      "url": "https://huggingface.co/Rostlab/prot_t5_xl_half_uniref50-enc/raw/main/README.md",
+      "title": "huggingface.co — Rostlab/prot_t5_xl_half_uniref50-enc/raw/main/README.md",
+      "title_status": "public_resource_label",
+      "source_role": "model-card"
+    },
+    {
+      "id": "ref-592946b64ed6a6f0c489",
+      "url": "https://github.com/nf-core/test-datasets/blob/9dd6d014f560e182047992834a8d267214fbccd1/README.md",
+      "title": "github.com — nf-core/test-datasets/blob/9dd6d014f560e182047992834a8d267214fbccd1/README.md",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-62212589f84a67524a9c",
+      "url": "https://www.sc-best-practices.org/conditions/compositional",
+      "title": "www.sc-best-practices.org — conditions/compositional",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-625daa115ace3dd3f051",
+      "url": "https://github.com/Valdes-Tresanco-MS/gmx_MMPBSA/blob/v1.6.3/docs/gmx_MMPBSA_command-line.md",
+      "title": "github.com — Valdes-Tresanco-MS/gmx_MMPBSA/blob/v1.6.3/docs/gmx_MMPBSA_command-line.md",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository",
+      "version": "v1.6.3"
+    },
+    {
+      "id": "ref-626566f625fc91cc186a",
+      "url": "https://www.cell.com/patterns/fulltext/S2666-3899(23)00159-9",
+      "title": "www.cell.com — patterns/fulltext/S2666-3899(23)00159-9",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-627e5f5798094e78f1e4",
+      "url": "https://github.com/constantAmateur/SoupX/blob/8d89492306a7e82a79a3c0588b806d5127f2003c/R/adjustCounts.R",
+      "title": "github.com — constantAmateur/SoupX/blob/8d89492306a7e82a79a3c0588b806d5127f2003c/R/adjustCounts.R",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-668d404dcf89d236079a",
+      "url": "https://deeptime-ml.github.io/latest/notebooks/transition-counting.html",
+      "title": "deeptime-ml.github.io — latest/notebooks/transition-counting.html",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-67ad42213c31f6736621",
+      "url": "https://github.com/emdann/milopy/blob/30646f538481151b6101b5e2f133858d2171000a/milopy/core.py",
+      "title": "github.com — emdann/milopy/blob/30646f538481151b6101b5e2f133858d2171000a/milopy/core.py",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-6819c33b7b9cd245df0a",
+      "url": "https://github.com/facebookresearch/esm/blob/v2.0.0/esm/pretrained.py",
+      "title": "github.com — facebookresearch/esm/blob/v2.0.0/esm/pretrained.py",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-6c8e05e31e202cb0ee84",
+      "url": "https://docs.civicdb.org/en/latest/curating/evidence.html",
+      "title": "docs.civicdb.org — en/latest/curating/evidence.html",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-6ce815a2b8e4ea521d0d",
+      "url": "https://viennarna.readthedocs.io/latest/usage/tutorial/RNAfold.html",
+      "title": "viennarna.readthedocs.io — latest/usage/tutorial/RNAfold.html",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-721f7f3d134a809ca97b",
+      "url": "https://decoupler.readthedocs.io/en/latest/api.html",
+      "title": "decoupler.readthedocs.io — en/latest/api.html",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-7319bba349a39a33f82d",
+      "url": "https://files.pythonhosted.org/packages/cc/cd/9479dd66e503af191edc016a302d2125c4f02ea777ebea1e48f6b944b073/harmonypy-0.0.10-py3-none-any.whl",
+      "title": "files.pythonhosted.org — packages/cc/cd/9479dd66e503af191edc016a302d2125c4f02ea777ebea1e48f6b944b073/harmonypy-0.0.10-py3-none-any.whl",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference",
+      "version": "0.0.10"
+    },
+    {
+      "id": "ref-73ce6987bbb0d7ca5dbd",
+      "url": "https://github.com/Valdes-Tresanco-MS/gmx_MMPBSA/blob/v1.6.3/LICENSE.txt",
+      "title": "github.com — Valdes-Tresanco-MS/gmx_MMPBSA/blob/v1.6.3/LICENSE.txt",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-74fec2dab7348e2b7033",
+      "url": "https://docs.civicdb.org/en/latest/model/evidence/significance.html",
+      "title": "docs.civicdb.org — en/latest/model/evidence/significance.html",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-7561568dfa3e6c5d42e7",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE60nnn/GSE60450/soft/GSE60450_family.soft.gz",
+      "title": "ftp.ncbi.nlm.nih.gov — geo/series/GSE60nnn/GSE60450/soft/GSE60450_family.soft.gz",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-7700262f58aae1a34e2e",
+      "url": "https://github.com/constantAmateur/SoupX/blob/8d89492306a7e82a79a3c0588b806d5127f2003c/R/data.R",
+      "title": "github.com — constantAmateur/SoupX/blob/8d89492306a7e82a79a3c0588b806d5127f2003c/R/data.R",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-77514907d31d12ad2923",
+      "url": "https://docs.rcd.clemson.edu/palmetto/acceptable_use_guidelines",
+      "title": "docs.rcd.clemson.edu — palmetto/acceptable_use_guidelines",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-7d3902673122a84cd762",
+      "url": "https://arxiv.org/abs/1910.03127",
+      "title": "arxiv.org — abs/1910.03127",
+      "title_status": "public_resource_label",
+      "source_role": "preprint"
+    },
+    {
+      "id": "ref-7dcc1dda683cda3c5500",
+      "url": "https://doi.org/10.1038/s41467-023-39904-5",
+      "title": "Scholarly reference: 10.1038/s41467-023-39904-5",
+      "title_status": "public_resource_label",
+      "source_role": "scholarly-reference",
+      "doi": "10.1038/s41467-023-39904-5"
+    },
+    {
+      "id": "ref-7e89b22274d4d88a75ca",
+      "url": "https://github.com/alexdobin/STAR/blob/2.7.10b/source/parametersDefault",
+      "title": "github.com — alexdobin/STAR/blob/2.7.10b/source/parametersDefault",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-7f560f10320fe9fca55f",
+      "url": "https://database.ich.org/sites/default/files/ICH_E14-S7B_TrainingMaterial_2022_0407.pdf",
+      "title": "database.ich.org — sites/default/files/ICH_E14-S7B_TrainingMaterial_2022_0407.pdf",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-7ff0dfeb38d92bb7951c",
+      "url": "https://www.sc-best-practices.org/conditions/differential-gene-expression",
+      "title": "www.sc-best-practices.org — conditions/differential-gene-expression",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-81c946c29c20171d11c0",
+      "url": "https://docs.rcd.clemson.edu/palmetto/connect/ssh",
+      "title": "docs.rcd.clemson.edu — palmetto/connect/ssh",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-84929e5a8fcf83c0f2ac",
+      "url": "https://doi.org/10.1039/d3sc04185a",
+      "title": "PoseBusters: AI-based docking methods fail to generate physically valid poses or generalise to novel sequences.",
+      "title_status": "verified_publication_metadata",
+      "source_role": "scholarly-reference",
+      "doi": "10.1039/d3sc04185a",
+      "year": 2024,
+      "authors": [
+        "Martin Buttenschoen",
+        "Garrett M. Morris",
+        "Charlotte M. Deane"
+      ]
+    },
+    {
+      "id": "ref-8707b35d862e878e8158",
+      "url": "https://celltypist.readthedocs.io/en/stable/notebook/celltypist_tutorial.html",
+      "title": "celltypist.readthedocs.io — en/stable/notebook/celltypist_tutorial.html",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-87084816bd4aa48e7b86",
+      "url": "https://doi.org/10.1021/acs.chemrev.4c00855",
+      "title": "Scholarly reference: 10.1021/acs.chemrev.4c00855",
+      "title_status": "public_resource_label",
+      "source_role": "scholarly-reference",
+      "doi": "10.1021/acs.chemrev.4c00855"
+    },
+    {
+      "id": "ref-8765fced9de66b07ae83",
+      "url": "https://github.com/LondonLab/PRosettaC/git/blobs/af9c2f502d90b10f38024ea5b4a640954f07865a",
+      "title": "github.com — LondonLab/PRosettaC/git/blobs/af9c2f502d90b10f38024ea5b4a640954f07865a",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-885119c60763bb6e688f",
+      "url": "https://doi.org/10.1039/d5cb90053k",
+      "title": "Scholarly reference: 10.1039/d5cb90053k",
+      "title_status": "public_resource_label",
+      "source_role": "scholarly-reference",
+      "doi": "10.1039/d5cb90053k"
+    },
+    {
+      "id": "ref-8a7c9383c7db845ef97e",
+      "url": "https://f1000research.com/articles/4-1521/v2",
+      "title": "f1000research.com — articles/4-1521/v2",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-8cac68bc2da8b5cba80d",
+      "url": "https://ambermd.org/Manuals.php",
+      "title": "ambermd.org — Manuals.php",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-8ee07597b3aa2699f4d8",
+      "url": "https://ena-docs.readthedocs.io/en/latest/submit/general-guide/metadata.html",
+      "title": "ena-docs.readthedocs.io — en/latest/submit/general-guide/metadata.html",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-90077473d7be287aedeb",
+      "url": "https://github.com/nf-core/test-datasets/blob/9dd6d014f560e182047992834a8d267214fbccd1/reference/genes.gtf",
+      "title": "github.com — nf-core/test-datasets/blob/9dd6d014f560e182047992834a8d267214fbccd1/reference/genes.gtf",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-9081c1ad81275fdbbf42",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6917914",
+      "title": "pmc.ncbi.nlm.nih.gov — articles/PMC6917914",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-916d7d89d8c892f98012",
+      "url": "https://github.com/ViennaRNA/ViennaRNA/blob/v2.7.0/src/ViennaRNA/io/file_formats.h",
+      "title": "github.com — ViennaRNA/ViennaRNA/blob/v2.7.0/src/ViennaRNA/io/file_formats.h",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-9296e90ccf7c98beb48d",
+      "url": "https://www.tbi.univie.ac.at/RNA/ViennaRNA/doc/html/api_python.html",
+      "title": "www.tbi.univie.ac.at — RNA/ViennaRNA/doc/html/api_python.html",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-92aee8169ff48f37d4bc",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6884693/fullTextXML",
+      "title": "www.ebi.ac.uk — europepmc/webservices/rest/PMC6884693/fullTextXML",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-939633926d5596ba8fe4",
+      "url": "https://github.com/BenevolentAI/guacamol/blob/60ebe1f6a396f16e08b834dce448e9343d259feb/README.md",
+      "title": "github.com — BenevolentAI/guacamol/blob/60ebe1f6a396f16e08b834dce448e9343d259feb/README.md",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-94c224df2f45e303ba40",
+      "url": "https://github.com/molecularsets/moses/blob/dd7ed6ab38e23afd3ef5371d67939a1760bd8599/README.md",
+      "title": "github.com — molecularsets/moses/blob/dd7ed6ab38e23afd3ef5371d67939a1760bd8599/README.md",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-968c970f05902ad1b7bf",
+      "url": "https://github.com/EddyRivasLab/hmmer/blob/hmmer-3.4/documentation/userguide/tutorial.tex",
+      "title": "github.com — EddyRivasLab/hmmer/blob/hmmer-3.4/documentation/userguide/tutorial.tex",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-9884efa295e418b90ff6",
+      "url": "https://www.celltypist.org/models",
+      "title": "www.celltypist.org — models",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-989f503fc5a792d69d16",
+      "url": "https://doi.org/10.1038/s41467-021-25960-2",
+      "title": "Confronting false discoveries in single-cell differential expression",
+      "title_status": "verified_publication_metadata",
+      "source_role": "scholarly-reference",
+      "doi": "10.1038/s41467-021-25960-2",
+      "year": 2021,
+      "authors": [
+        "Jordan W. Squair",
+        "Matthieu Gautier",
+        "Claudia Kathe",
+        "Mark A. Anderson",
+        "Nicholas D. James",
+        "Thomas H. Hutson",
+        "Rémi Hudelle",
+        "Taha Qaiser",
+        "Kaya J. E. Matson",
+        "Quentin Barraud",
+        "Ariel J. Levine",
+        "Gioele La Manno",
+        "Michael A. Skinnider",
+        "Grégoire Courtine"
+      ]
+    },
+    {
+      "id": "ref-99687b579546c88234c6",
+      "url": "https://github.com/ml4bio/RNA-FM/blob/main/README.md",
+      "title": "github.com — ml4bio/RNA-FM/blob/main/README.md",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-9a200c40ecdde39f2d9b",
+      "url": "https://eddylab.org/software/hmmer/CURRENT/Userguide.pdf",
+      "title": "eddylab.org — software/hmmer/CURRENT/Userguide.pdf",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-9cff2b002972c718c055",
+      "url": "https://github.com/HUPO-PSI/mzML/blob/master/schema/schema_1.1/mzML1.1.0.xsd",
+      "title": "github.com — HUPO-PSI/mzML/blob/master/schema/schema_1.1/mzML1.1.0.xsd",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-a2d1d2bf340ba4f574c8",
+      "url": "https://github.com/alexdobin/STAR/blob/2.7.10b/docs/STARsolo.md",
+      "title": "github.com — alexdobin/STAR/blob/2.7.10b/docs/STARsolo.md",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-a2dce7a562c25e48bf90",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/status.json",
+      "title": "www.ebi.ac.uk — chembl/api/data/status.json",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-a36dd778b4d94688bb4c",
+      "url": "https://doi.org/10.48550/arxiv.2604.09554",
+      "title": "Scholarly reference: 10.48550/arxiv.2604.09554",
+      "title_status": "public_resource_label",
+      "source_role": "scholarly-reference",
+      "doi": "10.48550/arxiv.2604.09554"
+    },
+    {
+      "id": "ref-a37e2cfccf308fca73ad",
+      "url": "https://doi.org/10.12688/f1000research.7563.2",
+      "title": "Differential analyses for RNA-seq: transcript-level estimates improve gene-level inferences",
+      "title_status": "verified_publication_metadata",
+      "source_role": "scholarly-reference",
+      "doi": "10.12688/f1000research.7563.2",
+      "year": 2016,
+      "authors": [
+        "Charlotte Soneson",
+        "Michael I Love",
+        "Mark D Robinson"
+      ]
+    },
+    {
+      "id": "ref-a5208f1343c054a2107e",
+      "url": "https://molecularai.github.io/aizynthfinder/cli.html",
+      "title": "molecularai.github.io — aizynthfinder/cli.html",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-a64a9acbf6a0b724be00",
+      "url": "https://doi.org/10.1021/acs.jcim.0c00589",
+      "title": "PRosettaC: Rosetta Based Modeling of PROTAC Mediated Ternary Complexes",
+      "title_status": "verified_publication_metadata",
+      "source_role": "scholarly-reference",
+      "doi": "10.1021/acs.jcim.0c00589",
+      "year": 2020,
+      "authors": [
+        "Daniel Zaidman",
+        "Jaime Prilusky",
+        "Nir London"
+      ]
+    },
+    {
+      "id": "ref-ab02e0708e8bd3586b24",
+      "url": "https://bioconductor.org/packages/release/bioc/vignettes/miloR/inst/doc/milo_demo.html",
+      "title": "bioconductor.org — packages/release/bioc/vignettes/miloR/inst/doc/milo_demo.html",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-ab8de1a9ebb5c112c611",
+      "url": "https://academic.oup.com/gigascience/article/9/12/giaa151/6049831",
+      "title": "academic.oup.com — gigascience/article/9/12/giaa151/6049831",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-ac50bbf32d5f1fe3b6f6",
+      "url": "https://github.com/thelovelab/tximport/blob/RELEASE_3_21/R/tximport.R",
+      "title": "github.com — thelovelab/tximport/blob/RELEASE_3_21/R/tximport.R",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-aefcd9a88181c4f72898",
+      "url": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP033351&result=read_run&fields=study_accession%2Csample_accession%2Cexperiment_accession%2Crun_accession%2Clibrary_name%2Clibrary_layout%2Clibrary_strategy%2Cscientific_name&format=tsv&limit=5",
+      "title": "www.ebi.ac.uk — ena/portal/api/filereport",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-b29ac07b8ca3c4491711",
+      "url": "https://www.sc-best-practices.org/cellular-structure/annotation",
+      "title": "www.sc-best-practices.org — cellular-structure/annotation",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-b31dd0aa27075fc340d4",
+      "url": "https://github.com/Valdes-Tresanco-MS/gmx_MMPBSA/blob/v1.6.3/docs/input_file.md",
+      "title": "github.com — Valdes-Tresanco-MS/gmx_MMPBSA/blob/v1.6.3/docs/input_file.md",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository",
+      "version": "v1.6.3"
+    },
+    {
+      "id": "ref-b4f8ee968b387d51319c",
+      "url": "https://docs.rcd.clemson.edu/palmetto/job_management/control",
+      "title": "docs.rcd.clemson.edu — palmetto/job_management/control",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-b5eaa143100d8a204aa6",
+      "url": "https://mace-docs.readthedocs.io/en/latest/guide/openmm.html",
+      "title": "mace-docs.readthedocs.io — en/latest/guide/openmm.html",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-b6d387979b0652157835",
+      "url": "https://github.com/pytorch/pytorch/blob/v2.2.0/torch/random.py",
+      "title": "github.com — pytorch/pytorch/blob/v2.2.0/torch/random.py",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-b7496d34ee56b87c0f44",
+      "url": "https://bioconductor.org/packages/3.21/bioc/vignettes/tximport/inst/doc/tximport.html",
+      "title": "bioconductor.org — packages/3.21/bioc/vignettes/tximport/inst/doc/tximport.html",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-b764e171ce64b7ea0708",
+      "url": "https://pure.strath.ac.uk/ws/portalfiles/portal/304294671/Fowles-etal-CR-2025-Physics-based-solubility-prediction-for-organic-molecules.pdf",
+      "title": "pure.strath.ac.uk — ws/portalfiles/portal/304294671/Fowles-etal-CR-2025-Physics-based-solubility-prediction-for-organic-molecules.pdf",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-b9dcb9476894a4306088",
+      "url": "https://github.com/immunogenomics/harmony/blob/7e21bd6629b628099735395f57a47d11f873b2ee/README.md",
+      "title": "github.com — immunogenomics/harmony/blob/7e21bd6629b628099735395f57a47d11f873b2ee/README.md",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-beab8a4d713f7d6de668",
+      "url": "https://github.com/EddyRivasLab/hmmer/blob/hmmer-3.4/documentation/man/hmmscan.man.in",
+      "title": "github.com — EddyRivasLab/hmmer/blob/hmmer-3.4/documentation/man/hmmscan.man.in",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-bf776b6b54779d990e60",
+      "url": "https://doi.org/10.1016/j.patter.2023.100804",
+      "title": "Leakage and the reproducibility crisis in machine-learning-based science",
+      "title_status": "verified_publication_metadata",
+      "source_role": "scholarly-reference",
+      "doi": "10.1016/j.patter.2023.100804",
+      "year": 2023,
+      "authors": [
+        "Sayash Kapoor",
+        "Arvind Narayanan"
+      ]
+    },
+    {
+      "id": "ref-c41078137b6da1294590",
+      "url": "https://github.com/molecularsets/moses/blob/dd7ed6ab38e23afd3ef5371d67939a1760bd8599/LICENSE",
+      "title": "github.com — molecularsets/moses/blob/dd7ed6ab38e23afd3ef5371d67939a1760bd8599/LICENSE",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-c48fa6319658e36cf834",
+      "url": "https://github.com/ViennaRNA/ViennaRNA/blob/v2.7.0/src/ViennaRNA/structures/dotbracket.h",
+      "title": "github.com — ViennaRNA/ViennaRNA/blob/v2.7.0/src/ViennaRNA/structures/dotbracket.h",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-c4ce3ac2f28621ba999d",
+      "url": "https://github.com/constantAmateur/SoupX/blob/8d89492306a7e82a79a3c0588b806d5127f2003c/R/classFunctions.R",
+      "title": "github.com — constantAmateur/SoupX/blob/8d89492306a7e82a79a3c0588b806d5127f2003c/R/classFunctions.R",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-c75ee957b68fdc00e134",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/7691484a7a35d5e2742279c1d926b778-Abstract-Conference.html",
+      "title": "proceedings.neurips.cc — paper_files/paper/2023/hash/7691484a7a35d5e2742279c1d926b778-Abstract-Conference.html",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-c97f4e0cb622d3a9627a",
+      "url": "https://doi.org/10.1371/journal.pcbi.1012639",
+      "title": "Benchmarking uncertainty quantification for protein engineering",
+      "title_status": "verified_publication_metadata",
+      "source_role": "scholarly-reference",
+      "doi": "10.1371/journal.pcbi.1012639",
+      "year": 2025,
+      "authors": [
+        "Kevin P Greenman",
+        "Ava P Amini",
+        "Kevin K Yang"
+      ]
+    },
+    {
+      "id": "ref-cae140a2c5e76d680684",
+      "url": "https://arxiv.org/abs/2106.09685",
+      "title": "arxiv.org — abs/2106.09685",
+      "title_status": "public_resource_label",
+      "source_role": "preprint"
+    },
+    {
+      "id": "ref-cb7a51175ab1f2f0ae1c",
+      "url": "https://github.com/numpy/numpy/releases/tags/v2.0.0",
+      "title": "github.com — numpy/numpy/releases/tags/v2.0.0",
+      "title_status": "public_resource_label",
+      "source_role": "software-release-notes"
+    },
+    {
+      "id": "ref-cceff0a29e466732e7ad",
+      "url": "https://www.nature.com/articles/s41467-026-78133-4",
+      "title": "www.nature.com — articles/s41467-026-78133-4",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-cd26f047cfdb771413ee",
+      "url": "https://github.com/alexdobin/STAR/blob/2.7.10b/LICENSE",
+      "title": "github.com — alexdobin/STAR/blob/2.7.10b/LICENSE",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-cd4da30f65670c207293",
+      "url": "https://github.com/Tsjerk/Insane/blob/master/README.md",
+      "title": "github.com — Tsjerk/Insane/blob/master/README.md",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-cef4e472e52b14a4cbca",
+      "url": "https://constantamateur.r-universe.dev/SoupX/doc/manual.html",
+      "title": "constantamateur.r-universe.dev — SoupX/doc/manual.html",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation",
+      "version": "1.6.2"
+    },
+    {
+      "id": "ref-d10a8ed797f2ba20173a",
+      "url": "https://github.com/molecularsets/moses/blob/dd7ed6ab38e23afd3ef5371d67939a1760bd8599/moses/metrics/metrics.py",
+      "title": "github.com — molecularsets/moses/blob/dd7ed6ab38e23afd3ef5371d67939a1760bd8599/moses/metrics/metrics.py",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-d28f0757dc35ad846d9f",
+      "url": "https://github.com/EddyRivasLab/hmmer/blob/hmmer-3.4/documentation/userguide/tabular.tex",
+      "title": "github.com — EddyRivasLab/hmmer/blob/hmmer-3.4/documentation/userguide/tabular.tex",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-d5ab70d06b219dac8018",
+      "url": "https://ftp.uniprot.org/pub/databases/uniprot/current_release/relnotes.txt",
+      "title": "ftp.uniprot.org — pub/databases/uniprot/current_release/relnotes.txt",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-d5db2e1abd2a9bb79635",
+      "url": "https://github.com/evolutionaryscale/esm/blob/main/README.md",
+      "title": "github.com — evolutionaryscale/esm/blob/main/README.md",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-d72f83d4df4673f02053",
+      "url": "https://biopython.org/docs/1.84/Tutorial/chapter_seq_objects.html",
+      "title": "biopython.org — docs/1.84/Tutorial/chapter_seq_objects.html",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation",
+      "version": "1.84"
+    },
+    {
+      "id": "ref-d7da5770c6f1706b1f54",
+      "url": "https://arxiv.org/abs/2405.14968v1",
+      "title": "arxiv.org — abs/2405.14968v1",
+      "title_status": "public_resource_label",
+      "source_role": "preprint"
+    },
+    {
+      "id": "ref-d7dd6dba51ac4ed4bced",
+      "url": "https://biopython.org/docs/1.84/Tutorial/chapter_pairwise.html",
+      "title": "biopython.org — docs/1.84/Tutorial/chapter_pairwise.html",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-da71c6d49d722d153bcf",
+      "url": "https://github.com/EddyRivasLab/hmmer/blob/hmmer-3.4/documentation/man/hmmsearch.man.in",
+      "title": "github.com — EddyRivasLab/hmmer/blob/hmmer-3.4/documentation/man/hmmsearch.man.in",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-df3fc3eb5501d96b58b8",
+      "url": "https://github.com/KULL-Centre/BME/blob/314d3b5bb8cd400c1a9eee984acdb903a03c3da4/BME.py",
+      "title": "github.com — KULL-Centre/BME/blob/314d3b5bb8cd400c1a9eee984acdb903a03c3da4/BME.py",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-df53b0d81102e5177695",
+      "url": "https://www.science.org/doi/10.1126/science.abl5197",
+      "title": "www.science.org — doi/10.1126/science.abl5197",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-e0cc10df48a603da4c4e",
+      "url": "https://github.com/KULL-Centre/BME/blob/314d3b5bb8cd400c1a9eee984acdb903a03c3da4/LICENSE.md",
+      "title": "github.com — KULL-Centre/BME/blob/314d3b5bb8cd400c1a9eee984acdb903a03c3da4/LICENSE.md",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-e17711d3a7187b349046",
+      "url": "https://github.com/constantAmateur/SoupX/blob/8d89492306a7e82a79a3c0588b806d5127f2003c/DESCRIPTION",
+      "title": "github.com — constantAmateur/SoupX/blob/8d89492306a7e82a79a3c0588b806d5127f2003c/DESCRIPTION",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-e284dd86757a6b78b651",
+      "url": "https://arxiv.org/abs/2604.09554v2",
+      "title": "arxiv.org — abs/2604.09554v2",
+      "title_status": "public_resource_label",
+      "source_role": "preprint"
+    },
+    {
+      "id": "ref-e372663cee052e6b3808",
+      "url": "https://doi.org/10.48550/arxiv.2503.00096",
+      "title": "Scholarly reference: 10.48550/arxiv.2503.00096",
+      "title_status": "public_resource_label",
+      "source_role": "scholarly-reference",
+      "doi": "10.48550/arxiv.2503.00096"
+    },
+    {
+      "id": "ref-e3bc251ccf1b9a2c8704",
+      "url": "https://doi.org/10.1038/s41589-019-0378-3",
+      "title": "Scholarly reference: 10.1038/s41589-019-0378-3",
+      "title_status": "public_resource_label",
+      "source_role": "scholarly-reference",
+      "doi": "10.1038/s41589-019-0378-3"
+    },
+    {
+      "id": "ref-e3e8002626c2f76d79b3",
+      "url": "https://biopython.org/docs/1.85/Tutorial/chapter_pdb.html",
+      "title": "biopython.org — docs/1.85/Tutorial/chapter_pdb.html",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-e479920726ad648ba2aa",
+      "url": "https://viennarna.readthedocs.io/latest/usage/man/RNAfold.html",
+      "title": "viennarna.readthedocs.io — latest/usage/man/RNAfold.html",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-e69ab15ceed77ff89812",
+      "url": "https://github.com/constantAmateur/SoupX/blob/8d89492306a7e82a79a3c0588b806d5127f2003c/R/autoEstCont.R",
+      "title": "github.com — constantAmateur/SoupX/blob/8d89492306a7e82a79a3c0588b806d5127f2003c/R/autoEstCont.R",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-e6c86482d804a5956d0f",
+      "url": "https://github.com/guanjq/targetdiff/blob/142f1eb7178480d435fe0b8cb95a99beb48997c7/README.md",
+      "title": "github.com — guanjq/targetdiff/blob/142f1eb7178480d435fe0b8cb95a99beb48997c7/README.md",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-e7ee53c373d57158b37b",
+      "url": "https://doi.org/10.1517/17460441.2015.1032936",
+      "title": "Scholarly reference: 10.1517/17460441.2015.1032936",
+      "title_status": "public_resource_label",
+      "source_role": "scholarly-reference",
+      "doi": "10.1517/17460441.2015.1032936"
+    },
+    {
+      "id": "ref-e92c9f8a5e0f74b024af",
+      "url": "https://openmm.github.io/openmm-ml/latest/userguide.html",
+      "title": "openmm.github.io — openmm-ml/latest/userguide.html",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-e9a0ff24f1cc261b50a8",
+      "url": "https://docs.pytorch.org/docs/2.6/notes/serialization.html",
+      "title": "docs.pytorch.org — docs/2.6/notes/serialization.html",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-eb4b7f650fa927c106bc",
+      "url": "https://doi.org/10.1038/s41467-026-73410-8",
+      "title": "Mapping the avoid-ome: a systematic open-science approach to predictive ADMET",
+      "title_status": "verified_publication_metadata",
+      "source_role": "scholarly-reference",
+      "doi": "10.1038/s41467-026-73410-8",
+      "year": 2026,
+      "authors": [
+        "James S. Fraser",
+        "Steven Edgar",
+        "L. Naomi Handly",
+        "Sriram Kosuri",
+        "John D. Chodera",
+        "Mark Murcko",
+        "W. Patrick Walters"
+      ]
+    },
+    {
+      "id": "ref-ebf9746fa34c5b5d2970",
+      "url": "https://doi.org/10.52202/075280-1641",
+      "title": "Scholarly reference: 10.52202/075280-1641",
+      "title_status": "public_resource_label",
+      "source_role": "scholarly-reference",
+      "doi": "10.52202/075280-1641"
+    },
+    {
+      "id": "ref-ecaf9787eaffd54e6ee0",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8190915",
+      "title": "pmc.ncbi.nlm.nih.gov — articles/PMC8190915",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-edaec0e9b0601e4e7130",
+      "url": "https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html",
+      "title": "docs.pytorch.org — tutorials/beginner/saving_loading_models.html",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-f006641521c80f049c13",
+      "url": "https://docs.rcd.clemson.edu/palmetto/job_management/submit",
+      "title": "docs.rcd.clemson.edu — palmetto/job_management/submit",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-f00a6852618dccf2e2ba",
+      "url": "https://anndata.scverse.org/en/stable/generated/anndata.AnnData.raw.html",
+      "title": "anndata.scverse.org — en/stable/generated/anndata.AnnData.raw.html",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-f11482f0daa5210e30f0",
+      "url": "https://github.com/pluskal-lab/MassSpecGym/blob/main/README.md",
+      "title": "github.com — pluskal-lab/MassSpecGym/blob/main/README.md",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-f32cd48d9f1b31ee3f66",
+      "url": "https://cartblanche22.docking.org/",
+      "title": "cartblanche22.docking.org — ",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-f64abcdc4dbf5bc29304",
+      "url": "https://bioconductor.org/packages/3.24/bioc/vignettes/DESeq2/inst/doc/DESeq2.html",
+      "title": "bioconductor.org — packages/3.24/bioc/vignettes/DESeq2/inst/doc/DESeq2.html",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-f7d1babf2d3d8deb6fb2",
+      "url": "https://github.com/pytorch/pytorch/blob/v2.2.0/torch/optim/lr_scheduler.py",
+      "title": "github.com — pytorch/pytorch/blob/v2.2.0/torch/optim/lr_scheduler.py",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-f801d8df99a84afeb5e5",
+      "url": "https://doi.org/10.3390/ijms19123808",
+      "title": "Mutations Utilize Dynamic Allostery to Confer Resistance in TEM-1 β-lactamase",
+      "title_status": "verified_publication_metadata",
+      "source_role": "scholarly-reference",
+      "doi": "10.3390/ijms19123808",
+      "year": 2018,
+      "authors": [
+        "Tushar Modi",
+        "S Banu Ozkan"
+      ]
+    },
+    {
+      "id": "ref-f8e6710e20df23e54470",
+      "url": "https://scanpy.readthedocs.io/en/1.10.x/tutorials/basics/clustering.html",
+      "title": "scanpy.readthedocs.io — en/1.10.x/tutorials/basics/clustering.html",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    },
+    {
+      "id": "ref-f96715791bea10e5aec6",
+      "url": "https://github.com/constantAmateur/SoupX/blob/8d89492306a7e82a79a3c0588b806d5127f2003c/R/estimateSoup.R",
+      "title": "github.com — constantAmateur/SoupX/blob/8d89492306a7e82a79a3c0588b806d5127f2003c/R/estimateSoup.R",
+      "title_status": "public_resource_label",
+      "source_role": "software-repository"
+    },
+    {
+      "id": "ref-fdcb42292213fd04bb99",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4487606",
+      "title": "pmc.ncbi.nlm.nih.gov — articles/PMC4487606",
+      "title_status": "public_resource_label",
+      "source_role": "public-reference"
+    },
+    {
+      "id": "ref-fde99e61387e9bebc1b8",
+      "url": "https://pytorch.org/docs/2.6/notes/serialization.html",
+      "title": "pytorch.org — docs/2.6/notes/serialization.html",
+      "title_status": "public_resource_label",
+      "source_role": "software-documentation"
+    }
+  ]
+}

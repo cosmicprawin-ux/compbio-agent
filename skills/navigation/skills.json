@@ -1,0 +1,2108 @@
+{
+  "schema": 1,
+  "scope": "Navigation metadata with stable catalog IDs and task-based molecular dynamics paths for the library.",
+  "skills": [
+    {
+      "id": "admet-liability-evidence-intake",
+      "display_name": "ADMET liability evidence intake",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "drug-discovery",
+      "family": "drug-discovery",
+      "path": "execution/general-execution/drug-discovery/admet-liability-evidence-intake/SKILL.md",
+      "description": "Assemble a portable endpoint-level evidence contract for metabolism and safety-liability review from supplied assay files, predictions and public records, preserving context and unresolved gaps.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Intake ADMET liability evidence",
+        "ADMET liability intake: endpoint-level evidence and readback"
+      ],
+      "workflow_ids": [
+        "review-assays-and-lead-evidence"
+      ],
+      "reference_notes": [
+        {
+          "path": "references/guide-9d934ba028271217.md",
+          "display_name": "ADMET liability intake: endpoint-level evidence and readback"
+        }
+      ],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/admet-liability-evidence-intake.md"
+    },
+    {
+      "id": "antibody-workflow-execution",
+      "display_name": "Antibody workflow execution",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "protein-models",
+      "family": "protein-models",
+      "path": "execution/general-execution/protein-models/antibody-workflow-execution/SKILL.md",
+      "description": "Reproduce isolated antibody workflow checks with explicit native versus synthetic scope.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Antibody workflow execution"
+      ],
+      "workflow_ids": [
+        "review-antibody-workflow"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/antibody-workflow-execution.md"
+    },
+    {
+      "id": "archived-scientific-result-reuse",
+      "display_name": "Archived scientific result reuse",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "shared",
+      "domain_label": "Cross-cutting methods",
+      "topic": "provenance",
+      "family": "provenance",
+      "path": "execution/shared/provenance/archived-scientific-result-reuse/SKILL.md",
+      "description": "Decide whether an existing scientific run or artifact can answer a new request before repeating work. Use for archive lookup, exact attempt selection, and reuse of completed or partially supported evidence.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Decide whether existing scientific results can be reused",
+        "Scope and reuse decisions"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/archived-scientific-result-reuse.md"
+    },
+    {
+      "id": "bulk-rnaseq-de-execution",
+      "display_name": "Bulk rnaseq de execution",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "execution/general-execution/transcriptomics/bulk-rnaseq-de-execution/SKILL.md",
+      "description": "Execute an isolated reproducible R/Bioconductor count-analysis workflow with staged dependencies, exact inputs, negative controls and preserved failures.",
+      "material_source_review": "source-verified-revised",
+      "search_aliases": [
+        "Reproducible R count analysis",
+        "Scope and reuse decisions"
+      ],
+      "workflow_ids": [
+        "bulk-rnaseq-handoff"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/bulk-rnaseq-de-execution.md"
+    },
+    {
+      "id": "bulk-rnaseq-design-audit-execution",
+      "display_name": "Bulk rnaseq design audit execution",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "execution/general-execution/transcriptomics/bulk-rnaseq-design-audit-execution/SKILL.md",
+      "description": "Run and record deterministic bulk RNA-seq identity, design-rank and archive-lineage checks with isolated outputs and reusable input hashes.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Writable layout before a rerun"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/bulk-rnaseq-design-audit-execution.md"
+    },
+    {
+      "id": "bulk-rnaseq-reproducible-execution",
+      "display_name": "Bulk rnaseq reproducible execution",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "execution/general-execution/transcriptomics/bulk-rnaseq-reproducible-execution/SKILL.md",
+      "description": "Stage, preflight, execute and audit isolated RNA-seq QC and quantification without conflating tool readiness, synthetic validation and biological evidence.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Reproducible bulk RNA-seq execution",
+        "Scope and reuse decisions"
+      ],
+      "workflow_ids": [
+        "bulk-rnaseq-handoff"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/bulk-rnaseq-reproducible-execution.md"
+    },
+    {
+      "id": "cellular-system-controls",
+      "display_name": "Cellular system controls",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "scientific-analysis",
+      "family": "scientific-analysis",
+      "path": "execution/general-execution/scientific-analysis/cellular-system-controls/SKILL.md",
+      "description": "Execute brief synthetic cellular and systems numerical controls with explicit native scope and reproducibility limits.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Portable numerical controls",
+        "Result acceptance"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/cellular-system-controls.md"
+    },
+    {
+      "id": "checked-scientific-handoff",
+      "display_name": "Checked scientific handoff",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "shared",
+      "domain_label": "Cross-cutting methods",
+      "topic": "agent-workflows",
+      "family": "agent-workflows",
+      "path": "execution/shared/agent-workflows/checked-scientific-handoff/SKILL.md",
+      "description": "Use typed scientific receipts to resolve an identity, verify a workflow handoff, and cite only matching archive evidence.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Checked scientific handoff",
+        "Scope and reuse decisions"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/checked-scientific-handoff.md"
+    },
+    {
+      "id": "complex-preparation-execution",
+      "display_name": "Complex preparation execution",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "molecular-dynamics",
+      "family": "molecular-dynamics",
+      "path": "execution/general-execution/molecular-dynamics/complex-preparation-execution/SKILL.md",
+      "description": "Reproduce and qualify isolated complex-preparation artifacts and failures.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Complete-complex preparation execution contract"
+      ],
+      "workflow_ids": [
+        "prepare-complete-md-system"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/complex-preparation-execution.md"
+    },
+    {
+      "id": "compound-priority-table-intake",
+      "display_name": "Compound priority table intake",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "drug-discovery",
+      "family": "drug-discovery",
+      "path": "execution/general-execution/drug-discovery/compound-priority-table-intake/SKILL.md",
+      "description": "Turn supplied compound and endpoint tables into a traceable lead-prioritization handoff with identity mappings, assay contexts, bounds, missingness and reconciliation receipts.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Intake a compound-priority table"
+      ],
+      "workflow_ids": [
+        "review-assays-and-lead-evidence"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/compound-priority-table-intake.md"
+    },
+    {
+      "id": "database-bounded-public-lookup",
+      "display_name": "Database bounded public lookup",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "provenance",
+      "family": "provenance",
+      "path": "execution/general-execution/provenance/database-bounded-public-lookup/SKILL.md",
+      "description": "Plan small public scientific database lookups or documentation collection with explicit access, rate, pagination and storage limits.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Bound public database lookups",
+        "Scope and reuse decisions",
+        "Release-sensitive applicability review (2026-11-29)"
+      ],
+      "workflow_ids": [
+        "collect-bounded-source-records"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/database-bounded-public-lookup.md"
+    },
+    {
+      "id": "database-provenance-packaging",
+      "display_name": "Database provenance packaging",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "provenance",
+      "family": "provenance",
+      "path": "execution/general-execution/provenance/database-provenance-packaging/SKILL.md",
+      "description": "Package source-grounded database documentation and evidence claims with versions, readable locators, rights and reproducible hashes.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Database measurement evidence procedure",
+        "Release-sensitive applicability review (2026-11-29)"
+      ],
+      "workflow_ids": [
+        "collect-bounded-source-records"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/database-provenance-packaging.md"
+    },
+    {
+      "id": "endpoint-binding-energy-execution",
+      "display_name": "Endpoint binding energy execution",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "scientific-workflows",
+      "domain_label": "Scientific workflow contracts",
+      "topic": "molecular-dynamics",
+      "family": "molecular-dynamics",
+      "path": "execution/scientific-workflows/molecular-dynamics/endpoint-binding-energy-execution/SKILL.md",
+      "description": "Prepare, run when authorized, and audit version-bound Amber MMPBSA.py or pinned gmx_MMPBSA endpoint workflows with explicit inputs, frame identity, generated writes and output semantics.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Execute or audit an endpoint binding-energy workflow"
+      ],
+      "workflow_ids": [
+        "audit-free-energy-data"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/endpoint-binding-energy-execution.md"
+    },
+    {
+      "id": "ensemble-numerical-controls",
+      "display_name": "Ensemble numerical controls",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "scientific-analysis",
+      "family": "scientific-analysis",
+      "path": "execution/general-execution/scientific-analysis/ensemble-numerical-controls/SKILL.md",
+      "description": "Run bounded overlap, data-role and thermodynamic-ledger controls alongside inherited ensemble numerics.",
+      "material_source_review": "source-verified-revised",
+      "search_aliases": [
+        "Numerical procedures and input contracts"
+      ],
+      "workflow_ids": [
+        "audit-free-energy-data"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/ensemble-numerical-controls.md"
+    },
+    {
+      "id": "enzyme-learning-and-inference-execution",
+      "display_name": "Enzyme learning and inference execution",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "protein-models",
+      "family": "protein-models",
+      "path": "execution/general-execution/protein-models/enzyme-learning-and-inference-execution/SKILL.md",
+      "description": "Reproduce bounded enzyme learning and kinetic inference controls with explicit package, numerical and model-execution qualification.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Enzyme learning and inference execution"
+      ],
+      "workflow_ids": [
+        "curate-or-model-enzyme-kinetics"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/enzyme-learning-and-inference-execution.md"
+    },
+    {
+      "id": "execute-bulk-rnaseq-transcript-aware-import",
+      "display_name": "Execute bulk rnaseq transcript aware import",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "execution/general-execution/transcriptomics/execute-bulk-rnaseq-transcript-aware-import/SKILL.md",
+      "description": "Execute and verify the bulk-import RNA handoff in a compatible isolated CPU runtime.",
+      "material_source_review": "source-verified-revised",
+      "search_aliases": [
+        "Transcript-aware bulk import procedure"
+      ],
+      "workflow_ids": [
+        "bulk-rnaseq-handoff"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/execute-bulk-rnaseq-transcript-aware-import.md"
+    },
+    {
+      "id": "execute-celltypist-external-annotation",
+      "display_name": "Execute celltypist external annotation",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "execution/general-execution/transcriptomics/execute-celltypist-external-annotation/SKILL.md",
+      "description": "Run a reproducible isolated fixed external atlas annotation check with pinned runtimes, immutable inputs, native artifact readback and honest scope.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Fixed external atlas annotation",
+        "Freeze inputs and runtime",
+        "Native recipe",
+        "Qualification and handoff",
+        "Typed IO and artifact state"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/execute-celltypist-external-annotation.md"
+    },
+    {
+      "id": "execute-milo-neighborhood-abundance",
+      "display_name": "Execute milo neighborhood abundance",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "execution/general-execution/transcriptomics/execute-milo-neighborhood-abundance/SKILL.md",
+      "description": "Run a reproducible isolated milo donor-aware neighborhood abundance check with pinned runtimes, immutable inputs, native artifact readback and honest scope.",
+      "material_source_review": "source-verified-revised",
+      "search_aliases": [
+        "Milo donor-aware neighborhood abundance",
+        "Freeze inputs and runtime",
+        "Native recipe",
+        "Qualification and handoff",
+        "Typed IO and artifact state"
+      ],
+      "workflow_ids": [
+        "single-cell-replicate-comparison"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/execute-milo-neighborhood-abundance.md"
+    },
+    {
+      "id": "execute-native-plm-resume-check",
+      "display_name": "execute native PLM resume check",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "shared",
+      "domain_label": "Cross-cutting methods",
+      "topic": "model-runtimes",
+      "family": "model-runtimes",
+      "path": "execution/shared/model-runtimes/execute-native-plm-resume-check/SKILL.md",
+      "description": "Run and inspect the bounded native fair-esm CPU checkpoint-continuation in its existing runtime, preserving controls, hashes and raw failures.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Controlled checkpoint continuation procedure"
+      ],
+      "workflow_ids": [
+        "adapt-or-resume-protein-model"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/execute-native-plm-resume-check.md"
+    },
+    {
+      "id": "execute-rna-alignment-coordinate-maps",
+      "display_name": "execute RNA alignment coordinate maps",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "rna-computation",
+      "family": "rna-computation",
+      "path": "execution/general-execution/rna-computation/execute-rna-alignment-coordinate-maps/SKILL.md",
+      "description": "Run reproducible rna alignment and coordinate maps checks with isolated runtime, frozen inputs and native artifact readback.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Portable execution"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/execute-rna-alignment-coordinate-maps.md"
+    },
+    {
+      "id": "execute-rna-foundation-formats",
+      "display_name": "execute RNA foundation formats",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "rna-computation",
+      "family": "rna-computation",
+      "path": "execution/general-execution/rna-computation/execute-rna-foundation-formats/SKILL.md",
+      "description": "Execute isolated rna representations and file integrity checks with pinned inputs, runtimes, native artifact readback and explicit limits.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "RNA representation readback procedure"
+      ],
+      "workflow_ids": [
+        "rna-format-structure-or-embedding"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/execute-rna-foundation-formats.md"
+    },
+    {
+      "id": "execute-rna-secondary-structure-ensemble",
+      "display_name": "execute RNA secondary structure ensemble",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "rna-computation",
+      "family": "rna-computation",
+      "path": "execution/general-execution/rna-computation/execute-rna-secondary-structure-ensemble/SKILL.md",
+      "description": "Run reproducible rna secondary structure and ensembles checks with isolated runtime, frozen inputs and native artifact readback.",
+      "material_source_review": "source-verified-revised",
+      "search_aliases": [
+        "Portable execution",
+        "Typed IO and artifact state"
+      ],
+      "workflow_ids": [
+        "rna-format-structure-or-embedding"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/execute-rna-secondary-structure-ensemble.md"
+    },
+    {
+      "id": "execute-rnafm-sequence-embeddings",
+      "display_name": "Execute rnafm sequence embeddings",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "rna-computation",
+      "family": "rna-computation",
+      "path": "execution/general-execution/rna-computation/execute-rnafm-sequence-embeddings/SKILL.md",
+      "description": "Run reproducible rna-fm sequence embeddings checks with isolated runtime, frozen inputs and native artifact readback.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Portable execution",
+        "Typed IO and artifact state"
+      ],
+      "workflow_ids": [
+        "rna-format-structure-or-embedding"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/execute-rnafm-sequence-embeddings.md"
+    },
+    {
+      "id": "execute-rnaseq-native-pathway-tf-activity",
+      "display_name": "Execute rnaseq native pathway tf activity",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "execution/general-execution/transcriptomics/execute-rnaseq-native-pathway-tf-activity/SKILL.md",
+      "description": "Execute isolated native pathway and tf activity checks with pinned inputs, runtimes, native artifact readback and explicit limits.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Portable execution",
+        "Typed IO and artifact state"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/execute-rnaseq-native-pathway-tf-activity.md"
+    },
+    {
+      "id": "execute-rnaseq-real-read-quantification",
+      "display_name": "Execute rnaseq real read quantification",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "execution/general-execution/transcriptomics/execute-rnaseq-real-read-quantification/SKILL.md",
+      "description": "Execute isolated experimental rna-seq read quantification checks with pinned inputs, runtimes, native artifact readback and explicit limits.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Portable execution"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/execute-rnaseq-real-read-quantification.md"
+    },
+    {
+      "id": "execute-single-cell-raw-read-count-handoff",
+      "display_name": "Execute single cell raw read count handoff",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "execution/general-execution/transcriptomics/execute-single-cell-raw-read-count-handoff/SKILL.md",
+      "description": "Execute and verify the single-cell RNA handoff in a compatible isolated CPU runtime.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Single-cell read-to-count handoff procedure"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/execute-single-cell-raw-read-count-handoff.md"
+    },
+    {
+      "id": "execute-single-cell-real-batch-integration",
+      "display_name": "Execute single cell real batch integration",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "execution/general-execution/transcriptomics/execute-single-cell-real-batch-integration/SKILL.md",
+      "description": "Execute isolated real-data batch integration review checks with pinned inputs, runtimes, native artifact readback and explicit limits.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Portable execution",
+        "Typed IO and artifact state"
+      ],
+      "workflow_ids": [
+        "single-cell-input-and-representation"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/execute-single-cell-real-batch-integration.md"
+    },
+    {
+      "id": "execute-soupx-ambient-correction",
+      "display_name": "Execute soupx ambient correction",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "execution/general-execution/transcriptomics/execute-soupx-ambient-correction/SKILL.md",
+      "description": "Run a reproducible isolated soupx ambient rna correction check with pinned runtimes, immutable inputs, native artifact readback and honest scope.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "SoupX ambient RNA correction",
+        "Freeze inputs and runtime",
+        "Native recipe",
+        "Qualification and handoff"
+      ],
+      "workflow_ids": [
+        "single-cell-input-and-representation"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/execute-soupx-ambient-correction.md"
+    },
+    {
+      "id": "frozen-label-role-guard",
+      "display_name": "Frozen label role guard",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "shared",
+      "domain_label": "Cross-cutting methods",
+      "topic": "provenance",
+      "family": "provenance",
+      "path": "execution/shared/provenance/frozen-label-role-guard/SKILL.md",
+      "description": "Validate frozen mutation records with a registry loaded from a pinned authoritative source, complete mutation identity and protected role checks. Use to reject caller relabeling and coherent alternate substitutions before archival evaluation.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Source-bound mutation and role guard",
+        "Scope and reuse decisions"
+      ],
+      "workflow_ids": [
+        "adapt-or-resume-protein-model"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/frozen-label-role-guard.md"
+    },
+    {
+      "id": "generated-ligand-artifact-intake",
+      "display_name": "Generated ligand artifact intake",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "drug-discovery",
+      "family": "drug-discovery",
+      "path": "execution/general-execution/drug-discovery/generated-ligand-artifact-intake/SKILL.md",
+      "description": "Inspect and bind existing generated-ligand files to exact chemistry, model/conditioning provenance, coordinate frames, stage IDs and complete attempt counts before downstream scientific review.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Intake generated-ligand artifacts",
+        "Generated-ligand intake: chemistry, coordinates and stage evidence"
+      ],
+      "workflow_ids": [
+        "review-docking-artifacts"
+      ],
+      "reference_notes": [
+        {
+          "path": "references/guide-ab7b42e42ac17405.md",
+          "display_name": "Generated-ligand intake: chemistry, coordinates and stage evidence"
+        }
+      ],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/generated-ligand-artifact-intake.md"
+    },
+    {
+      "id": "manifest-task-binding",
+      "display_name": "Manifest task binding",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "shared",
+      "domain_label": "Cross-cutting methods",
+      "topic": "agent-workflows",
+      "family": "agent-workflows",
+      "path": "execution/shared/agent-workflows/manifest-task-binding/SKILL.md",
+      "description": "Bind immutable task IDs to array indexes or strided shards before running a scientific batch.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Bind manifests to arrays and shards",
+        "Helper and output",
+        "Related methods and tested scope",
+        "Scope and reuse decisions"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/manifest-task-binding.md"
+    },
+    {
+      "id": "membrane-protein-preparation-execution",
+      "display_name": "Membrane protein preparation execution",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "molecular-dynamics",
+      "family": "molecular-dynamics",
+      "path": "execution/general-execution/molecular-dynamics/membrane-protein-preparation-execution/SKILL.md",
+      "description": "Reproduce bounded membrane preparation and readback checks with pinned builders, force-field files and explicit CPU/runtime scope.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Membrane preparation execution contract"
+      ],
+      "workflow_ids": [
+        "prepare-complete-md-system"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/membrane-protein-preparation-execution.md"
+    },
+    {
+      "id": "native-bme-execution",
+      "display_name": "native BME execution",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "scientific-analysis",
+      "family": "scientific-analysis",
+      "path": "execution/general-execution/scientific-analysis/native-bme-execution/SKILL.md",
+      "description": "Run the pinned BME source on a controlled noisy-mean with an isolated dependency overlay and recorded execution scope.",
+      "material_source_review": "source-verified-revised",
+      "search_aliases": [
+        "BME execution and readback procedure"
+      ],
+      "workflow_ids": [
+        "fit-observables-or-refine-ensemble"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/native-bme-execution.md"
+    },
+    {
+      "id": "observable-fit-review-execution",
+      "display_name": "Observable fit review execution",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "scientific-workflows",
+      "domain_label": "Scientific workflow contracts",
+      "topic": "scientific-analysis",
+      "family": "scientific-analysis",
+      "path": "execution/scientific-workflows/scientific-analysis/observable-fit-review-execution/SKILL.md",
+      "description": "Reproduce supplied binding or SAXS evidence reviews with pinned arrays, explicit units and isolated outputs; keep scientific fit interpretation in its method skill.",
+      "material_source_review": "source-verified-revised",
+      "search_aliases": [
+        "Execute an observable evidence review"
+      ],
+      "workflow_ids": [
+        "fit-observables-or-refine-ensemble"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/observable-fit-review-execution.md"
+    },
+    {
+      "id": "palmetto-allostery-analysis",
+      "display_name": "Palmetto allostery analysis",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "molecular-dynamics",
+      "family": "molecular-dynamics",
+      "path": "sites/palmetto/palmetto/molecular-dynamics/palmetto-allostery-analysis/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for allostery analysis.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Allostery Analysis",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [
+        "review-trajectory-or-network"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-allostery-analysis.md"
+    },
+    {
+      "id": "palmetto-antibody-workflow",
+      "display_name": "Palmetto antibody workflow",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "protein-models",
+      "family": "protein-models",
+      "path": "sites/palmetto/palmetto/protein-models/palmetto-antibody-workflow/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for antibody workflow.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Antibody Workflow",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [
+        "review-antibody-workflow"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-antibody-workflow.md"
+    },
+    {
+      "id": "palmetto-bulk-rnaseq-cpu",
+      "display_name": "Palmetto bulk rnaseq cpu",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-bulk-rnaseq-cpu/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for bulk rnaseq cpu.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Bulk Rnaseq Cpu",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [
+        "bulk-rnaseq-handoff"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-bulk-rnaseq-cpu.md"
+    },
+    {
+      "id": "palmetto-bulk-rnaseq-de",
+      "display_name": "Palmetto bulk rnaseq de",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-bulk-rnaseq-de/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for bulk rnaseq de.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Bulk Rnaseq De",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [
+        "bulk-rnaseq-handoff"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-bulk-rnaseq-de.md"
+    },
+    {
+      "id": "palmetto-bulk-rnaseq-design-audit",
+      "display_name": "Palmetto bulk rnaseq design audit",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-bulk-rnaseq-design-audit/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for bulk rnaseq design audit.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Bulk Rnaseq Design Audit",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-bulk-rnaseq-design-audit.md"
+    },
+    {
+      "id": "palmetto-bulk-rnaseq-transcript-aware-import",
+      "display_name": "Palmetto bulk rnaseq transcript aware import",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-bulk-rnaseq-transcript-aware-import/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for bulk rnaseq transcript aware import.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Bulk Rnaseq Transcript Aware Import",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [
+        "bulk-rnaseq-handoff"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-bulk-rnaseq-transcript-aware-import.md"
+    },
+    {
+      "id": "palmetto-celltypist-external-annotation",
+      "display_name": "Palmetto celltypist external annotation",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-celltypist-external-annotation/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for celltypist external annotation.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Celltypist External Annotation",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-celltypist-external-annotation.md"
+    },
+    {
+      "id": "palmetto-cellular-controls",
+      "display_name": "Palmetto cellular controls",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "scientific-analysis",
+      "family": "scientific-analysis",
+      "path": "sites/palmetto/palmetto/scientific-analysis/palmetto-cellular-controls/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for cellular controls.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Cellular Controls",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-cellular-controls.md"
+    },
+    {
+      "id": "palmetto-complex-preparation",
+      "display_name": "Palmetto complex preparation",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "molecular-dynamics",
+      "family": "molecular-dynamics",
+      "path": "sites/palmetto/palmetto/molecular-dynamics/palmetto-complex-preparation/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for complex preparation.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Complex Preparation",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [
+        "prepare-complete-md-system"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-complex-preparation.md"
+    },
+    {
+      "id": "palmetto-database-documentation",
+      "display_name": "Palmetto database documentation",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "provenance",
+      "family": "provenance",
+      "path": "sites/palmetto/palmetto/provenance/palmetto-database-documentation/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for database documentation.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Database Documentation",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [
+        "collect-bounded-source-records"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-database-documentation.md"
+    },
+    {
+      "id": "palmetto-ensemble-controls",
+      "display_name": "Palmetto ensemble controls",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "scientific-analysis",
+      "family": "scientific-analysis",
+      "path": "sites/palmetto/palmetto/scientific-analysis/palmetto-ensemble-controls/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for ensemble controls.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Ensemble Controls",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [
+        "audit-free-energy-data",
+        "fit-observables-or-refine-ensemble"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-ensemble-controls.md"
+    },
+    {
+      "id": "palmetto-enzyme-learning-profile",
+      "display_name": "Palmetto enzyme learning profile",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "protein-models",
+      "family": "protein-models",
+      "path": "sites/palmetto/palmetto/protein-models/palmetto-enzyme-learning-profile/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for enzyme learning profile.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Enzyme Learning Profile",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [
+        "curate-or-model-enzyme-kinetics"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-enzyme-learning-profile.md"
+    },
+    {
+      "id": "palmetto-membrane-preparation-profile",
+      "display_name": "Palmetto membrane preparation profile",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "molecular-dynamics",
+      "family": "molecular-dynamics",
+      "path": "sites/palmetto/palmetto/molecular-dynamics/palmetto-membrane-preparation-profile/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for membrane preparation profile.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Membrane Preparation Profile",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [
+        "prepare-complete-md-system"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-membrane-preparation-profile.md"
+    },
+    {
+      "id": "palmetto-milo-neighborhood-abundance",
+      "display_name": "Palmetto milo neighborhood abundance",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-milo-neighborhood-abundance/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for milo neighborhood abundance.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Milo Neighborhood Abundance",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [
+        "single-cell-replicate-comparison"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-milo-neighborhood-abundance.md"
+    },
+    {
+      "id": "palmetto-protein-active-learning",
+      "display_name": "Palmetto protein active learning",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "protein-models",
+      "family": "protein-models",
+      "path": "sites/palmetto/palmetto/protein-models/palmetto-protein-active-learning/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for protein active learning.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Protein Active Learning",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-protein-active-learning.md"
+    },
+    {
+      "id": "palmetto-result-handoff",
+      "display_name": "Palmetto result handoff",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "sites",
+      "domain_label": "Site policy",
+      "topic": "results",
+      "family": "results",
+      "path": "sites/palmetto/sites/results/palmetto-result-handoff/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for result handoff.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Result Handoff",
+        "Result handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-result-handoff.md"
+    },
+    {
+      "id": "palmetto-rna-alignment-coordinate-maps",
+      "display_name": "palmetto RNA alignment coordinate maps",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "rna-computation",
+      "family": "rna-computation",
+      "path": "sites/palmetto/palmetto/rna-computation/palmetto-rna-alignment-coordinate-maps/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for rna alignment coordinate maps.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Rna Alignment Coordinate Maps",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-rna-alignment-coordinate-maps.md"
+    },
+    {
+      "id": "palmetto-rna-foundation-formats",
+      "display_name": "palmetto RNA foundation formats",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "rna-computation",
+      "family": "rna-computation",
+      "path": "sites/palmetto/palmetto/rna-computation/palmetto-rna-foundation-formats/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for rna foundation formats.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Rna Foundation Formats",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [
+        "rna-format-structure-or-embedding"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-rna-foundation-formats.md"
+    },
+    {
+      "id": "palmetto-rna-secondary-structure-ensemble",
+      "display_name": "palmetto RNA secondary structure ensemble",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "rna-computation",
+      "family": "rna-computation",
+      "path": "sites/palmetto/palmetto/rna-computation/palmetto-rna-secondary-structure-ensemble/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for rna secondary structure ensemble.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Rna Secondary Structure Ensemble",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [
+        "rna-format-structure-or-embedding"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-rna-secondary-structure-ensemble.md"
+    },
+    {
+      "id": "palmetto-rnafm-sequence-embeddings",
+      "display_name": "Palmetto rnafm sequence embeddings",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "rna-computation",
+      "family": "rna-computation",
+      "path": "sites/palmetto/palmetto/rna-computation/palmetto-rnafm-sequence-embeddings/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for rnafm sequence embeddings.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Rnafm Sequence Embeddings",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [
+        "rna-format-structure-or-embedding"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-rnafm-sequence-embeddings.md"
+    },
+    {
+      "id": "palmetto-rnaseq-native-pathway-tf-activity",
+      "display_name": "Palmetto rnaseq native pathway tf activity",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-rnaseq-native-pathway-tf-activity/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for rnaseq native pathway tf activity.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Rnaseq Native Pathway Tf Activity",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-rnaseq-native-pathway-tf-activity.md"
+    },
+    {
+      "id": "palmetto-rnaseq-real-read-quantification",
+      "display_name": "Palmetto rnaseq real read quantification",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-rnaseq-real-read-quantification/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for rnaseq real read quantification.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Rnaseq Real Read Quantification",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-rnaseq-real-read-quantification.md"
+    },
+    {
+      "id": "palmetto-session-access",
+      "display_name": "Palmetto session access",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "sites",
+      "domain_label": "Site policy",
+      "topic": "access",
+      "family": "access",
+      "path": "sites/palmetto/sites/access/palmetto-session-access/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for session access.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Session Access",
+        "Existing-session access",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [
+        "md-stage-or-restart"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-session-access.md"
+    },
+    {
+      "id": "palmetto-single-cell-pseudobulk",
+      "display_name": "Palmetto single cell pseudobulk",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-single-cell-pseudobulk/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for single cell pseudobulk.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Single Cell Pseudobulk",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [
+        "single-cell-replicate-comparison"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-single-cell-pseudobulk.md"
+    },
+    {
+      "id": "palmetto-single-cell-qc",
+      "display_name": "palmetto single cell QC",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-single-cell-qc/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for single cell qc.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Single Cell Qc",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [
+        "single-cell-input-and-representation"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-single-cell-qc.md"
+    },
+    {
+      "id": "palmetto-single-cell-raw-read-count-handoff",
+      "display_name": "Palmetto single cell raw read count handoff",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-single-cell-raw-read-count-handoff/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for single cell raw read count handoff.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Single Cell Raw Read Count Handoff",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-single-cell-raw-read-count-handoff.md"
+    },
+    {
+      "id": "palmetto-single-cell-real-batch-integration",
+      "display_name": "Palmetto single cell real batch integration",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-single-cell-real-batch-integration/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for single cell real batch integration.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Single Cell Real Batch Integration",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [
+        "single-cell-input-and-representation"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-single-cell-real-batch-integration.md"
+    },
+    {
+      "id": "palmetto-single-cell-representation",
+      "display_name": "Palmetto single cell representation",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-single-cell-representation/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for single cell representation.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Single Cell Representation",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [
+        "single-cell-input-and-representation"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-single-cell-representation.md"
+    },
+    {
+      "id": "palmetto-slurm-jobs",
+      "display_name": "Palmetto slurm jobs",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "sites",
+      "domain_label": "Site policy",
+      "topic": "jobs",
+      "family": "jobs",
+      "path": "sites/palmetto/sites/jobs/palmetto-slurm-jobs/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for slurm jobs.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Slurm Jobs",
+        "Job lifecycle and resource contract",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [
+        "md-stage-or-restart"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-slurm-jobs.md"
+    },
+    {
+      "id": "palmetto-soupx-ambient-correction",
+      "display_name": "Palmetto soupx ambient correction",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "sites/palmetto/palmetto/transcriptomics/palmetto-soupx-ambient-correction/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for soupx ambient correction.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Soupx Ambient Correction",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [
+        "single-cell-input-and-representation"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-soupx-ambient-correction.md"
+    },
+    {
+      "id": "palmetto-target-engagement-profile",
+      "display_name": "Palmetto target engagement profile",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "scientific-analysis",
+      "family": "scientific-analysis",
+      "path": "sites/palmetto/palmetto/scientific-analysis/palmetto-target-engagement-profile/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for target engagement profile.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Palmetto Target Engagement Profile",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [
+        "review-target-engagement-or-proximity"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/palmetto-target-engagement-profile.md"
+    },
+    {
+      "id": "peptide-method-execution",
+      "display_name": "Peptide method execution",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "scientific-analysis",
+      "family": "scientific-analysis",
+      "path": "execution/general-execution/scientific-analysis/peptide-method-execution/SKILL.md",
+      "description": "Execute isolated peptide and quantum-method evidence controls while separating artifact arithmetic, native readiness and scientific accuracy.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Execute peptide and quantum-method evidence controls",
+        "Typed IO and artifact state"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/peptide-method-execution.md"
+    },
+    {
+      "id": "peptide-palmetto-profile",
+      "display_name": "Peptide palmetto profile",
+      "layer": "palmetto",
+      "layer_label": "Optional Palmetto profiles",
+      "domain": "palmetto",
+      "domain_label": "Palmetto",
+      "topic": "scientific-analysis",
+      "family": "scientific-analysis",
+      "path": "sites/palmetto/palmetto/scientific-analysis/peptide-palmetto-profile/SKILL.md",
+      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for peptide profile.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Peptide Palmetto Profile",
+        "Domain handoff",
+        "Configurable execution boundary"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#palmetto",
+      "reference_metadata": "citations/by-skill/peptide-palmetto-profile.md"
+    },
+    {
+      "id": "plm-offline-runtime-reuse",
+      "display_name": "PLM offline runtime reuse",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "shared",
+      "domain_label": "Cross-cutting methods",
+      "topic": "model-runtimes",
+      "family": "model-runtimes",
+      "path": "execution/shared/model-runtimes/plm-offline-runtime-reuse/SKILL.md",
+      "description": "Reuse cached protein model assets in a compatible environment with explicit offline loading, package versions and bounded smoke tests.",
+      "material_source_review": "source-verified-revised",
+      "search_aliases": [
+        "Offline runtime reuse",
+        "Scope and reuse decisions",
+        "Protein language models: family and output selection guide"
+      ],
+      "workflow_ids": [
+        "extract-protein-model-features"
+      ],
+      "reference_notes": [
+        {
+          "path": "references/guide-57e12f75ff7309b6.md",
+          "display_name": "Protein language models: family and output selection guide"
+        }
+      ],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/plm-offline-runtime-reuse.md"
+    },
+    {
+      "id": "profile-search-result-intake",
+      "display_name": "Profile search result intake",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "scientific-workflows",
+      "domain_label": "Scientific workflow contracts",
+      "topic": "sequence-analysis",
+      "family": "sequence-analysis",
+      "path": "execution/scientific-workflows/sequence-analysis/profile-search-result-intake/SKILL.md",
+      "description": "Intake existing HMMER 3.4 protein tblout and domtblout results with explicit program direction, typed field contracts, coordinate and database provenance, completion evidence and safe output/runtime boundaries.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Intake existing protein profile-search results",
+        "HMMER/InterProScan: version-bound protein output fields"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [
+        {
+          "path": "references/guide-70f6655979977d27.md",
+          "display_name": "HMMER/InterProScan: version-bound protein output fields"
+        }
+      ],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/profile-search-result-intake.md"
+    },
+    {
+      "id": "protein-active-learning-execution",
+      "display_name": "Protein active learning execution",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "protein-models",
+      "family": "protein-models",
+      "path": "execution/general-execution/protein-models/protein-active-learning-execution/SKILL.md",
+      "description": "Reproduce the isolated CPU active-learning controls with pinned BoTorch dependencies and explicit oracle, budget and native-scope boundaries.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Protein active-learning execution",
+        "Existing paper-derived artifact checks",
+        "Corrected same-source locator"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/protein-active-learning-execution.md"
+    },
+    {
+      "id": "residue-network-analysis-execution",
+      "display_name": "Residue network analysis execution",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "molecular-dynamics",
+      "family": "molecular-dynamics",
+      "path": "execution/general-execution/molecular-dynamics/residue-network-analysis-execution/SKILL.md",
+      "description": "Reproduce mapped residue-network CPU checks while separating native trajectory processing, numerical algorithms and biological interpretation.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Residue-network analysis execution"
+      ],
+      "workflow_ids": [
+        "review-trajectory-or-network"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/residue-network-analysis-execution.md"
+    },
+    {
+      "id": "scientific-agent-tool-contracts",
+      "display_name": "Scientific agent tool contracts",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "shared",
+      "domain_label": "Cross-cutting methods",
+      "topic": "agent-workflows",
+      "family": "agent-workflows",
+      "path": "execution/shared/agent-workflows/scientific-agent-tool-contracts/SKILL.md",
+      "description": "Execute and assess scientific tool-use tasks with exact artifact contracts, evidence statuses and matched retrieval/input modes.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Tool-call and evidence procedure"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/scientific-agent-tool-contracts.md"
+    },
+    {
+      "id": "scientific-job-lifecycle",
+      "display_name": "Scientific job lifecycle",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "shared",
+      "domain_label": "Cross-cutting methods",
+      "topic": "jobs",
+      "family": "jobs",
+      "path": "execution/shared/jobs/scientific-job-lifecycle/SKILL.md",
+      "description": "Coordinate a scientific job from method selection and preflight through an authorized submission, monitoring, validation and result handoff on a selected compute site.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Scientific job lifecycle",
+        "Runtime selection",
+        "Scope and reuse decisions"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/scientific-job-lifecycle.md"
+    },
+    {
+      "id": "scientific-job-recovery-receipts",
+      "display_name": "Scientific job recovery receipts",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "shared",
+      "domain_label": "Cross-cutting methods",
+      "topic": "jobs",
+      "family": "jobs",
+      "path": "execution/shared/jobs/scientific-job-recovery-receipts/SKILL.md",
+      "description": "Use to review authorized plan identities, attempt transitions and checkpoint compatibility before execution or recovery.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Validate scientific job recovery receipts",
+        "Decision procedure",
+        "Required output",
+        "Evidence and sources",
+        "Scope and reuse decisions"
+      ],
+      "workflow_ids": [
+        "md-stage-or-restart"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/scientific-job-recovery-receipts.md"
+    },
+    {
+      "id": "scientific-run-receipts",
+      "display_name": "Scientific run receipts",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "shared",
+      "domain_label": "Cross-cutting methods",
+      "topic": "provenance",
+      "family": "provenance",
+      "path": "execution/shared/provenance/scientific-run-receipts/SKILL.md",
+      "description": "Preserve reproducible scientific and agent-evaluation receipts with dependency lineage, matched case definitions and complete attempt outcomes.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Reopenable run receipt procedure"
+      ],
+      "workflow_ids": [
+        "review-trajectory-or-network"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/scientific-run-receipts.md"
+    },
+    {
+      "id": "scientific-runtime-capability-contracts",
+      "display_name": "Scientific runtime capability contracts",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "shared",
+      "domain_label": "Cross-cutting methods",
+      "topic": "environments",
+      "family": "environments",
+      "path": "execution/shared/environments/scientific-runtime-capability-contracts/SKILL.md",
+      "description": "Establish operation-specific scientific runtime capability with native smoke output, host/backend identity and separate scientific-validity limits.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Runtime capability procedure"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/scientific-runtime-capability-contracts.md"
+    },
+    {
+      "id": "scientific-runtime-readiness",
+      "display_name": "Scientific runtime readiness",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "shared",
+      "domain_label": "Cross-cutting methods",
+      "topic": "environments",
+      "family": "environments",
+      "path": "execution/shared/environments/scientific-runtime-readiness/SKILL.md",
+      "description": "Check scientific runtime compatibility before execution, including Python, engine versions, libraries, hardware, model caches and isolated write locations.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Scientific runtime readiness",
+        "Scope and reuse decisions",
+        "Release-sensitive applicability review (2026-11-29)"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/scientific-runtime-readiness.md"
+    },
+    {
+      "id": "scientific-skill-artifact-evaluation",
+      "display_name": "Scientific skill artifact evaluation",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "shared",
+      "domain_label": "Cross-cutting methods",
+      "topic": "validation",
+      "family": "validation",
+      "path": "execution/shared/validation/scientific-skill-artifact-evaluation/SKILL.md",
+      "description": "Compare scientific skill revisions through bounded model-selected tool tasks, independent artifact checks and matched runtime settings without conflating execution with scientific acceptance.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Evaluate a scientific skill through artifacts",
+        "Scope and reuse decisions",
+        "Scientific skill evaluation: artifact and grading contract"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [
+        {
+          "path": "references/guide-2269ba75d8a2af43.md",
+          "display_name": "Scientific skill evaluation: artifact and grading contract"
+        }
+      ],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/scientific-skill-artifact-evaluation.md"
+    },
+    {
+      "id": "single-cell-pseudobulk-execution",
+      "display_name": "Single cell pseudobulk execution",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "execution/general-execution/transcriptomics/single-cell-pseudobulk-execution/SKILL.md",
+      "description": "Run reproducible replicate comparison checks with pinned runtimes, sparse object integrity, artifacts and native evidence.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Single cell pseudobulk execution",
+        "Scope and reuse decisions"
+      ],
+      "workflow_ids": [
+        "single-cell-replicate-comparison"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/single-cell-pseudobulk-execution.md"
+    },
+    {
+      "id": "single-cell-qc-execution",
+      "display_name": "single cell QC execution",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "execution/general-execution/transcriptomics/single-cell-qc-execution/SKILL.md",
+      "description": "Run reproducible intake qc checks with pinned runtimes, sparse object integrity, artifacts and native evidence.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Single cell qc execution",
+        "Scope and reuse decisions"
+      ],
+      "workflow_ids": [
+        "single-cell-input-and-representation"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/single-cell-qc-execution.md"
+    },
+    {
+      "id": "single-cell-representation-execution",
+      "display_name": "Single cell representation execution",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "transcriptomics",
+      "family": "transcriptomics",
+      "path": "execution/general-execution/transcriptomics/single-cell-representation-execution/SKILL.md",
+      "description": "Run reproducible representation annotation checks with pinned runtimes, sparse object integrity, artifacts and native evidence.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Single cell representation execution",
+        "Typed IO and artifact state"
+      ],
+      "workflow_ids": [
+        "single-cell-input-and-representation"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/single-cell-representation-execution.md"
+    },
+    {
+      "id": "small-molecule-spectral-intake",
+      "display_name": "Small molecule spectral intake",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "chemical-analysis",
+      "family": "chemical-analysis",
+      "path": "execution/general-execution/chemical-analysis/small-molecule-spectral-intake/SKILL.md",
+      "description": "Inventory and normalize supplied small-molecule MS/MS or NMR files into traceable spectral metadata, peak and candidate tables without inventing missing analytical context.",
+      "material_source_review": "source-verified-revised",
+      "search_aliases": [
+        "Intake supplied small-molecule spectral evidence",
+        "Small-molecule spectra: intake schema and source formats"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [
+        {
+          "path": "references/guide-02951e243aade910.md",
+          "display_name": "Small-molecule spectra: intake schema and source formats"
+        }
+      ],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/small-molecule-spectral-intake.md"
+    },
+    {
+      "id": "solubility-evidence-intake",
+      "display_name": "Solubility evidence intake",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "chemical-analysis",
+      "family": "chemical-analysis",
+      "path": "execution/general-execution/chemical-analysis/solubility-evidence-intake/SKILL.md",
+      "description": "Assemble a portable, traceable evidence table from supplied small-molecule solubility, phase and precipitation records while preserving endpoint definitions, chemical states, conditions, censoring and unresolved gaps.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Intake solubility and physical-state evidence",
+        "Solubility intake: chemical state, conditions and measurement fields"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [
+        {
+          "path": "references/guide-c8ba2f152312bc76.md",
+          "display_name": "Solubility intake: chemical state, conditions and measurement fields"
+        }
+      ],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/solubility-evidence-intake.md"
+    },
+    {
+      "id": "stage-evidence-reconciliation",
+      "display_name": "Stage evidence reconciliation",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "shared",
+      "domain_label": "Cross-cutting methods",
+      "topic": "agent-workflows",
+      "family": "agent-workflows",
+      "path": "execution/shared/agent-workflows/stage-evidence-reconciliation/SKILL.md",
+      "description": "Reconcile attempt-specific plans, scheduler/process outcomes and scientific acceptance before releasing a workflow stage.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Reconcile attempt evidence and scientific stage gates",
+        "Helper and output",
+        "Related methods and tested scope",
+        "Scope and reuse decisions"
+      ],
+      "workflow_ids": [
+        "md-stage-or-restart"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/stage-evidence-reconciliation.md"
+    },
+    {
+      "id": "structure-runtime-and-parameter-provenance",
+      "display_name": "Structure runtime and parameter provenance",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "shared",
+      "domain_label": "Cross-cutting methods",
+      "topic": "model-runtimes",
+      "family": "model-runtimes",
+      "path": "execution/shared/model-runtimes/structure-runtime-and-parameter-provenance/SKILL.md",
+      "description": "Check structure-model code, checkpoint, chemical dictionary, MSA/template assets and execution environment as a compatible release.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Model and runtime details",
+        "Portable contract checker",
+        "Scope and reuse decisions"
+      ],
+      "workflow_ids": [
+        "predict-or-review-structure",
+        "design-backbone-and-sequence"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/structure-runtime-and-parameter-provenance.md"
+    },
+    {
+      "id": "synthesis-route-record-intake",
+      "display_name": "Synthesis route record intake",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "drug-discovery",
+      "family": "drug-discovery",
+      "path": "execution/general-execution/drug-discovery/synthesis-route-record-intake/SKILL.md",
+      "description": "Build a portable, provenance-preserving route and compound-sourcing handoff from recorded planner outputs without executing planners, suppliers or chemical transformations.",
+      "material_source_review": "source-verified-revised",
+      "search_aliases": [
+        "Intake route and sourcing records",
+        "Synthesis-route intake: native ranks, Pareto sets and sourcing records"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [
+        {
+          "path": "references/guide-6548c4ed128a9394.md",
+          "display_name": "Synthesis-route intake: native ranks, Pareto sets and sourcing records"
+        }
+      ],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/synthesis-route-record-intake.md"
+    },
+    {
+      "id": "target-engagement-analysis-execution",
+      "display_name": "Target engagement analysis execution",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "scientific-analysis",
+      "family": "scientific-analysis",
+      "path": "execution/general-execution/scientific-analysis/target-engagement-analysis-execution/SKILL.md",
+      "description": "Reproduce bounded target-engagement analysis checks with explicit runtime, experimental design, source-version and native-execution scope.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Target-engagement execution"
+      ],
+      "workflow_ids": [
+        "review-target-engagement-or-proximity"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/target-engagement-analysis-execution.md"
+    },
+    {
+      "id": "ternary-complex-evidence-intake",
+      "display_name": "Ternary complex evidence intake",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "chemical-analysis",
+      "family": "chemical-analysis",
+      "path": "execution/general-execution/chemical-analysis/ternary-complex-evidence-intake/SKILL.md",
+      "description": "Assemble a portable, provenance-preserving evidence packet for PROTAC or molecular-glue ternary models, binding assays and degradation dose/time measurements from supplied artifacts.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Intake ternary-complex evidence",
+        "Ternary-complex intake: identities, binding and degradation fields",
+        "Ternary-complex artifacts: model, kinetics and degradation triage"
+      ],
+      "workflow_ids": [
+        "review-target-engagement-or-proximity"
+      ],
+      "reference_notes": [
+        {
+          "path": "references/guide-701835799e80080f.md",
+          "display_name": "Ternary-complex intake: identities, binding and degradation fields"
+        },
+        {
+          "path": "references/guide-f22bb261916bcff6.md",
+          "display_name": "Ternary-complex artifacts: model, kinetics and degradation triage"
+        }
+      ],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/ternary-complex-evidence-intake.md"
+    },
+    {
+      "id": "typed-evidence-tool-review",
+      "display_name": "Typed evidence tool review",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "shared",
+      "domain_label": "Cross-cutting methods",
+      "topic": "agent-workflows",
+      "family": "agent-workflows",
+      "path": "execution/shared/agent-workflows/typed-evidence-tool-review/SKILL.md",
+      "description": "Execute bounded read-only scientific reviews with typed requests, current-attempt evidence binding and validated final JSON.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Typed evidence tool review",
+        "Postreview hardening",
+        "Preserve the request that actually ran",
+        "Scope and reuse decisions",
+        "Typed tool calls: scientific evidence and authorization boundaries"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [
+        {
+          "path": "references/guide-4bfe8e282c9a83e7.md",
+          "display_name": "Typed tool calls: scientific evidence and authorization boundaries"
+        }
+      ],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/typed-evidence-tool-review.md"
+    },
+    {
+      "id": "variant-drug-evidence-intake",
+      "display_name": "Variant drug evidence intake",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "general-execution",
+      "domain_label": "General execution",
+      "topic": "chemical-analysis",
+      "family": "chemical-analysis",
+      "path": "execution/general-execution/chemical-analysis/variant-drug-evidence-intake/SKILL.md",
+      "description": "Assemble a portable variant–compound evidence ledger with reference, background, assay, source-lineage and prediction provenance before drug-response interpretation.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Intake variant–drug evidence",
+        "Variant–drug intake: local interchange fields and missingness"
+      ],
+      "workflow_ids": [],
+      "reference_notes": [
+        {
+          "path": "references/guide-64ef614c506862dc.md",
+          "display_name": "Variant–drug intake: local interchange fields and missingness"
+        }
+      ],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/variant-drug-evidence-intake.md"
+    }
+  ]
+}

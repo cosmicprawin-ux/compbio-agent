@@ -1,0 +1,857 @@
+{
+  "schema": 1,
+  "kind": "curated-navigation-routes",
+  "scope": "Selected many-to-many task routes over stable catalog IDs. Skill lists are choices with conditional branches, not ordered mandatory pipelines. No new scientific, runtime or validation qualification is established.",
+  "workflows": [
+    {
+      "id": "review-existing-evidence",
+      "title": "Review existing papers or scientific evidence",
+      "when_to_use": "The deliverable is an evidence review or a checked interpretation of supplied material.",
+      "scientific_skill_ids": [
+        "scientific-citation-lookup",
+        "citation-relevance",
+        "database-evidence-integration"
+      ],
+      "execution_skill_ids": [],
+      "palmetto_skill_ids": [],
+      "branches": [
+        {
+          "when": "Locate and verify a supplied source passage",
+          "skill_ids": [
+            "scientific-citation-lookup",
+            "citation-relevance"
+          ]
+        },
+        {
+          "when": "Reconcile observations across existing records",
+          "skill_ids": [
+            "database-evidence-integration"
+          ]
+        }
+      ],
+      "handoff_evidence": [
+        "Exact source edition and inspected passage/row",
+        "Claim supported, qualified or unsupported, with unresolved context"
+      ],
+      "scope": "Scientific-only route. It can end with a reviewed interpretation; no execution or cluster step is needed."
+    },
+    {
+      "id": "md-stage-or-restart",
+      "title": "Identify an MD stage or recover a continuation",
+      "when_to_use": "Existing MD files/logs must be assigned to the right engine, stage or restart.",
+      "scientific_skill_ids": [
+        "md-stage-intake",
+        "gromacs-continuation",
+        "amber-restart",
+        "namd-restart"
+      ],
+      "execution_skill_ids": [
+        "scientific-job-recovery-receipts",
+        "stage-evidence-reconciliation"
+      ],
+      "palmetto_skill_ids": [
+        "palmetto-session-access",
+        "palmetto-slurm-jobs"
+      ],
+      "branches": [
+        {
+          "when": "GROMACS checkpoint continuation",
+          "skill_ids": [
+            "gromacs-continuation"
+          ]
+        },
+        {
+          "when": "Amber restart",
+          "skill_ids": [
+            "amber-restart"
+          ]
+        },
+        {
+          "when": "NAMD restart",
+          "skill_ids": [
+            "namd-restart"
+          ]
+        }
+      ],
+      "handoff_evidence": [
+        "Producing topology/run identity and requested stage",
+        "Matched state/checkpoint/log artifacts and preserved failed attempts"
+      ],
+      "scope": "Choose one engine branch. Receipt reconciliation is not a native continuation; Palmetto access/job policy is optional and supplies no launch authorization."
+    },
+    {
+      "id": "prepare-complete-md-system",
+      "title": "Prepare a complete complex or membrane system",
+      "when_to_use": "A composition/parameter handoff is needed before native construction or relaxation.",
+      "scientific_skill_ids": [
+        "complete-complex-parameter-compatibility",
+        "complex-preparation-native-handoff",
+        "membrane-protein-orientation-intake",
+        "membrane-protein-bilayer-construction"
+      ],
+      "execution_skill_ids": [
+        "complex-preparation-execution",
+        "membrane-protein-preparation-execution"
+      ],
+      "palmetto_skill_ids": [
+        "palmetto-complex-preparation",
+        "palmetto-membrane-preparation-profile"
+      ],
+      "branches": [
+        {
+          "when": "Complete soluble complex",
+          "skill_ids": [
+            "complete-complex-parameter-compatibility",
+            "complex-preparation-native-handoff",
+            "complex-preparation-execution",
+            "palmetto-complex-preparation"
+          ]
+        },
+        {
+          "when": "Membrane orientation and construction",
+          "skill_ids": [
+            "membrane-protein-orientation-intake",
+            "membrane-protein-bilayer-construction",
+            "membrane-protein-preparation-execution",
+            "palmetto-membrane-preparation-profile"
+          ]
+        }
+      ],
+      "handoff_evidence": [
+        "Retained components, chemical states, atom/residue maps and parameter versions",
+        "Stage-bound topology/coordinates, box, counts, charge and unresolved assignments"
+      ],
+      "scope": "Soluble-complex and membrane paths are alternatives with possible shared inputs, not an instruction to construct every system twice."
+    },
+    {
+      "id": "review-trajectory-or-network",
+      "title": "Review trajectories, replicas or residue networks",
+      "when_to_use": "Supplied topology/trajectory artifacts need physical-identity and observable review.",
+      "scientific_skill_ids": [
+        "trajectory-analysis",
+        "md-replica-uncertainty",
+        "residue-network-construction",
+        "allosteric-network-comparison"
+      ],
+      "execution_skill_ids": [
+        "scientific-run-receipts",
+        "residue-network-analysis-execution"
+      ],
+      "palmetto_skill_ids": [
+        "palmetto-allostery-analysis"
+      ],
+      "branches": [
+        {
+          "when": "Trajectory identity and observable uncertainty",
+          "skill_ids": [
+            "trajectory-analysis",
+            "md-replica-uncertainty",
+            "scientific-run-receipts"
+          ]
+        },
+        {
+          "when": "Residue network comparison requested",
+          "skill_ids": [
+            "residue-network-construction",
+            "allosteric-network-comparison",
+            "residue-network-analysis-execution",
+            "palmetto-allostery-analysis"
+          ]
+        }
+      ],
+      "handoff_evidence": [
+        "Topology/atom order, frame/segment/time identities and actual observable settings",
+        "Replica/selection provenance and checked outputs, with unperformed scientific checks"
+      ],
+      "scope": "The network executor/site profile applies to the network branch, not every trajectory analysis; network change is not automatically an allosteric mechanism."
+    },
+    {
+      "id": "audit-free-energy-data",
+      "title": "Audit alchemical, BAR/MBAR or endpoint-binding evidence",
+      "when_to_use": "Existing energy/work/window artifacts need estimator, sign, support and cycle review.",
+      "scientific_skill_ids": [
+        "alchemical-free-energy-setup",
+        "free-energy-bar-audit",
+        "relative-binding-cycle-validation",
+        "endpoint-mmpbsa-mmgbsa-review"
+      ],
+      "execution_skill_ids": [
+        "ensemble-numerical-controls",
+        "endpoint-binding-energy-execution"
+      ],
+      "palmetto_skill_ids": [
+        "palmetto-ensemble-controls"
+      ],
+      "branches": [
+        {
+          "when": "Set up or audit chemical-state/cycle identities",
+          "skill_ids": [
+            "alchemical-free-energy-setup",
+            "relative-binding-cycle-validation"
+          ]
+        },
+        {
+          "when": "Inspect estimator inputs and diagnostics",
+          "skill_ids": [
+            "free-energy-bar-audit"
+          ]
+        },
+        {
+          "when": "The requested operation is an MM/PBSA or MM/GBSA endpoint calculation/review",
+          "skill_ids": [
+            "endpoint-mmpbsa-mmgbsa-review",
+            "endpoint-binding-energy-execution"
+          ]
+        }
+      ],
+      "handoff_evidence": [
+        "State/leg/repeat roles, Hamiltonians, units, temperature and retained sample indices",
+        "Signed estimates, uncertainties, missing data and separate arithmetic/sampling decisions"
+      ],
+      "scope": "Choose the estimator/protocol branch before execution. Ensemble execution/site entries support bounded controls; the endpoint executor has its own version-bound native contract. None is a bundled engine launcher."
+    },
+    {
+      "id": "fit-observables-or-refine-ensemble",
+      "title": "Review observables or refine a sampled ensemble",
+      "when_to_use": "Experimental observables and model/ensemble predictions must be paired before interpretation or reweighting.",
+      "scientific_skill_ids": [
+        "experimental-ensemble-backcalculation",
+        "saxs-fit-review",
+        "bayesian-ensemble-refinement"
+      ],
+      "execution_skill_ids": [
+        "observable-fit-review-execution",
+        "native-bme-execution"
+      ],
+      "palmetto_skill_ids": [
+        "palmetto-ensemble-controls"
+      ],
+      "branches": [
+        {
+          "when": "Review a supplied SAXS fit",
+          "skill_ids": [
+            "saxs-fit-review",
+            "observable-fit-review-execution"
+          ]
+        },
+        {
+          "when": "Refine existing ensemble weights after forward-model pairing",
+          "skill_ids": [
+            "experimental-ensemble-backcalculation",
+            "bayesian-ensemble-refinement",
+            "native-bme-execution"
+          ]
+        }
+      ],
+      "handoff_evidence": [
+        "Observation/sample/frame identity, units, uncertainties, forward model and prior",
+        "Fit versus validation roles, paired arrays and model/weight diagnostics"
+      ],
+      "scope": "SAXS supplied-fit review and BME optimization are different operations. The Palmetto profile covers bounded ensemble controls and does not qualify an optimizer or experimental model."
+    },
+    {
+      "id": "predict-or-review-structure",
+      "title": "Choose and review a structure-prediction task",
+      "when_to_use": "A structure request needs task selection, input identity and sample-matched confidence review.",
+      "scientific_skill_ids": [
+        "structure-generation-task-intake",
+        "alphafold3-input-review",
+        "alphafold3-prediction-workflow",
+        "structure-confidence-pairing"
+      ],
+      "execution_skill_ids": [
+        "structure-runtime-and-parameter-provenance"
+      ],
+      "palmetto_skill_ids": [],
+      "branches": [
+        {
+          "when": "Identify the requested object and generation stage first",
+          "skill_ids": [
+            "structure-generation-task-intake"
+          ]
+        },
+        {
+          "when": "AlphaFold3 is the selected compatible predictor",
+          "skill_ids": [
+            "alphafold3-input-review",
+            "alphafold3-prediction-workflow"
+          ]
+        },
+        {
+          "when": "Review existing predicted samples",
+          "skill_ids": [
+            "structure-confidence-pairing"
+          ]
+        }
+      ],
+      "handoff_evidence": [
+        "Sequence/composition/chemistry and requested output",
+        "Compatible source/checkpoint/input assets and same-sample coordinate/confidence pairing"
+      ],
+      "scope": "AlphaFold3 is an example selected branch, not a default for every input. Use the full catalog for other predictors; no dedicated predictor site profile is implied."
+    },
+    {
+      "id": "design-backbone-and-sequence",
+      "title": "Carry a protein design through its identity handoffs",
+      "when_to_use": "A new backbone or sequence is requested with fixed motifs/scaffold/context.",
+      "scientific_skill_ids": [
+        "backbone-sequence-design-handoff",
+        "rfdiffusion-backbone-design",
+        "ligandmpnn-sequence-design",
+        "backbone-sequence-constraint-validation"
+      ],
+      "execution_skill_ids": [
+        "structure-runtime-and-parameter-provenance"
+      ],
+      "palmetto_skill_ids": [],
+      "branches": [
+        {
+          "when": "Generate a backbone when required by the task",
+          "skill_ids": [
+            "rfdiffusion-backbone-design"
+          ]
+        },
+        {
+          "when": "Choose LigandMPNN only for its compatible context/model branch",
+          "skill_ids": [
+            "ligandmpnn-sequence-design"
+          ]
+        },
+        {
+          "when": "Validate retained identities and constraints",
+          "skill_ids": [
+            "backbone-sequence-design-handoff",
+            "backbone-sequence-constraint-validation"
+          ]
+        }
+      ],
+      "handoff_evidence": [
+        "Fixed-site/motif, residue/atom and chemical-context mappings",
+        "Backbone/sequence identities, stage selection and independent validation requirements"
+      ],
+      "scope": "Composition of existing design contracts, not a qualified end-to-end runtime. Constraint satisfaction and refolding are not experimental function."
+    },
+    {
+      "id": "review-docking-artifacts",
+      "title": "Prepare or review docking evidence",
+      "when_to_use": "The question concerns a supplied receptor/ligand pose, docking result or screening comparison.",
+      "scientific_skill_ids": [
+        "docking-evidence-review",
+        "vina-receptor-intake",
+        "small-molecule-pose-qa",
+        "virtual-screening-benchmark"
+      ],
+      "execution_skill_ids": [
+        "generated-ligand-artifact-intake"
+      ],
+      "palmetto_skill_ids": [],
+      "branches": [
+        {
+          "when": "Receptor intake for a compatible Vina task",
+          "skill_ids": [
+            "vina-receptor-intake"
+          ]
+        },
+        {
+          "when": "Existing pose identity/frame review",
+          "skill_ids": [
+            "small-molecule-pose-qa",
+            "generated-ligand-artifact-intake"
+          ]
+        },
+        {
+          "when": "A labeled screening comparison is actually requested",
+          "skill_ids": [
+            "virtual-screening-benchmark"
+          ]
+        }
+      ],
+      "handoff_evidence": [
+        "Chemical graph/stereochemistry, receptor state, atom map and coordinate frame",
+        "Raw/processed stage and rank identity, comparison labels and failure denominator"
+      ],
+      "scope": "Generated-artifact intake organizes supplied artifacts; it is not a docking executor. Pose, screening and affinity questions remain distinct."
+    },
+    {
+      "id": "review-antibody-workflow",
+      "title": "Map antibody domains and review structural evidence",
+      "when_to_use": "Antibody/nanobody sequences, numbering and structures require domain/chain mapping.",
+      "scientific_skill_ids": [
+        "antibody-numbering-domain-mapping",
+        "antibody-structure-uncertainty-review",
+        "antibody-antigen-interface-audit"
+      ],
+      "execution_skill_ids": [
+        "antibody-workflow-execution"
+      ],
+      "palmetto_skill_ids": [
+        "palmetto-antibody-workflow"
+      ],
+      "branches": [
+        {
+          "when": "Resolve numbering/domain and query boundaries",
+          "skill_ids": [
+            "antibody-numbering-domain-mapping"
+          ]
+        },
+        {
+          "when": "Inspect structure uncertainty or a claimed interface",
+          "skill_ids": [
+            "antibody-structure-uncertainty-review",
+            "antibody-antigen-interface-audit"
+          ]
+        }
+      ],
+      "handoff_evidence": [
+        "Original sequence, domain/chain pairing and numbering scheme",
+        "Observed residue maps, selected structural artifacts and qualified checks"
+      ],
+      "scope": "The execution contract distinguishes native parsing from synthetic numbering controls; it does not bundle or qualify numbering/inference engines."
+    },
+    {
+      "id": "extract-protein-model-features",
+      "title": "Select and audit protein-model representations",
+      "when_to_use": "Embeddings or residue features are requested from a compatible cached protein model.",
+      "scientific_skill_ids": [
+        "protein-model-selection",
+        "plm-representation-contracts",
+        "residue-embedding-handoff"
+      ],
+      "execution_skill_ids": [
+        "plm-offline-runtime-reuse"
+      ],
+      "palmetto_skill_ids": [],
+      "branches": [
+        {
+          "when": "Choose model/objective and output representation",
+          "skill_ids": [
+            "protein-model-selection",
+            "plm-representation-contracts"
+          ]
+        },
+        {
+          "when": "Hand residue features to another task",
+          "skill_ids": [
+            "residue-embedding-handoff"
+          ]
+        }
+      ],
+      "handoff_evidence": [
+        "Checkpoint/tokenizer/code/input/layer/pooling identity",
+        "Special-token/residue maps, saved arrays and independent output readback"
+      ],
+      "scope": "Offline asset reuse is conditional on actual compatible cached assets; it grants no new download and does not establish biological accuracy."
+    },
+    {
+      "id": "adapt-or-resume-protein-model",
+      "title": "Adapt or check continuation of a protein model",
+      "when_to_use": "The request concerns a task head/adapter, protected evaluation roles or continuation state.",
+      "scientific_skill_ids": [
+        "plm-adaptation-design",
+        "protein-benchmark-split-audit",
+        "native-plm-training-resume",
+        "plm-task-head-checkpoint-resume"
+      ],
+      "execution_skill_ids": [
+        "execute-native-plm-resume-check",
+        "frozen-label-role-guard"
+      ],
+      "palmetto_skill_ids": [],
+      "branches": [
+        {
+          "when": "Specify adaptation and evaluation roles before fitting",
+          "skill_ids": [
+            "plm-adaptation-design",
+            "protein-benchmark-split-audit",
+            "frozen-label-role-guard"
+          ]
+        },
+        {
+          "when": "Check a matched continuation boundary",
+          "skill_ids": [
+            "native-plm-training-resume",
+            "plm-task-head-checkpoint-resume",
+            "execute-native-plm-resume-check"
+          ]
+        }
+      ],
+      "handoff_evidence": [
+        "Task/label/split definition and ordered input identities",
+        "Model/optimizer/scheduler/scaler/RNG state, boundary steps and matched comparison outputs"
+      ],
+      "scope": "Continuation controls qualify the named state contract, not a new trained model or protected-test performance; no training driver or weights are bundled."
+    },
+    {
+      "id": "curate-or-model-enzyme-kinetics",
+      "title": "Curate kinetic evidence or review enzyme prediction",
+      "when_to_use": "Enzyme measurements, progress curves or learned kinetic predictors need a matched endpoint/construct contract.",
+      "scientific_skill_ids": [
+        "curate-enzyme-kinetic-parameters",
+        "enzyme-kinetics-review",
+        "kinetic-parameter-inference-identifiability",
+        "enzyme-substrate-prediction-benchmark"
+      ],
+      "execution_skill_ids": [
+        "enzyme-learning-and-inference-execution"
+      ],
+      "palmetto_skill_ids": [
+        "palmetto-enzyme-learning-profile"
+      ],
+      "branches": [
+        {
+          "when": "Measurement/rate-model review",
+          "skill_ids": [
+            "curate-enzyme-kinetic-parameters",
+            "enzyme-kinetics-review",
+            "kinetic-parameter-inference-identifiability"
+          ]
+        },
+        {
+          "when": "A learned parameter predictor is requested",
+          "skill_ids": [
+            "enzyme-substrate-prediction-benchmark"
+          ]
+        }
+      ],
+      "handoff_evidence": [
+        "Assayed and predictor-input constructs, substrate, endpoint, units and conditions",
+        "Raw observations/fit or prediction identity, identifiability limits and evaluation roles"
+      ],
+      "scope": "Measured kinetic inference and learned predictions are separate branches; synthetic/ODE/runtime controls are not experimental or model validation."
+    },
+    {
+      "id": "bulk-rnaseq-handoff",
+      "title": "Carry bulk RNA-seq from input audit to a declared comparison",
+      "when_to_use": "Bulk read/count/quantification inputs must be connected to a defensible design and selected downstream fit.",
+      "scientific_skill_ids": [
+        "bulk-rnaseq-identity-model-intake",
+        "bulk-rnaseq-reference-compatibility",
+        "bulk-rnaseq-transcript-aware-import",
+        "bulk-rnaseq-differential-expression"
+      ],
+      "execution_skill_ids": [
+        "bulk-rnaseq-reproducible-execution",
+        "execute-bulk-rnaseq-transcript-aware-import",
+        "bulk-rnaseq-de-execution"
+      ],
+      "palmetto_skill_ids": [
+        "palmetto-bulk-rnaseq-cpu",
+        "palmetto-bulk-rnaseq-transcript-aware-import",
+        "palmetto-bulk-rnaseq-de"
+      ],
+      "branches": [
+        {
+          "when": "Starting from reads/reference preparation",
+          "skill_ids": [
+            "bulk-rnaseq-reference-compatibility",
+            "bulk-rnaseq-reproducible-execution",
+            "palmetto-bulk-rnaseq-cpu"
+          ]
+        },
+        {
+          "when": "Starting from compatible transcript quantifications",
+          "skill_ids": [
+            "bulk-rnaseq-transcript-aware-import",
+            "execute-bulk-rnaseq-transcript-aware-import",
+            "palmetto-bulk-rnaseq-transcript-aware-import"
+          ]
+        },
+        {
+          "when": "Starting from an eligible count/design handoff",
+          "skill_ids": [
+            "bulk-rnaseq-identity-model-intake",
+            "bulk-rnaseq-differential-expression",
+            "bulk-rnaseq-de-execution",
+            "palmetto-bulk-rnaseq-de"
+          ]
+        }
+      ],
+      "handoff_evidence": [
+        "Sample/library/reference and feature identities; count/abundance/offset representation",
+        "Frozen design/contrast, native output identities, missingness and actual checks"
+      ],
+      "scope": "Enter at the stage matching supplied artifacts; do not rerun quantification to audit existing counts. Listed site profiles retain their own native/tool boundaries."
+    },
+    {
+      "id": "single-cell-input-and-representation",
+      "title": "Audit single-cell counts, correction and representations",
+      "when_to_use": "Single-cell inputs need capture/feature/donor identity and a representation appropriate to the next question.",
+      "scientific_skill_ids": [
+        "single-cell-intake-provenance",
+        "single-cell-cell-calling-qc",
+        "single-cell-soupx-ambient-correction",
+        "single-cell-normalization-clustering",
+        "single-cell-real-batch-integration"
+      ],
+      "execution_skill_ids": [
+        "single-cell-qc-execution",
+        "execute-soupx-ambient-correction",
+        "single-cell-representation-execution",
+        "execute-single-cell-real-batch-integration"
+      ],
+      "palmetto_skill_ids": [
+        "palmetto-single-cell-qc",
+        "palmetto-soupx-ambient-correction",
+        "palmetto-single-cell-representation",
+        "palmetto-single-cell-real-batch-integration"
+      ],
+      "branches": [
+        {
+          "when": "QC and representation without optional correction",
+          "skill_ids": [
+            "single-cell-intake-provenance",
+            "single-cell-cell-calling-qc",
+            "single-cell-normalization-clustering",
+            "single-cell-qc-execution",
+            "single-cell-representation-execution"
+          ]
+        },
+        {
+          "when": "Ambient correction is justified and suitable raw droplets exist",
+          "skill_ids": [
+            "single-cell-soupx-ambient-correction",
+            "execute-soupx-ambient-correction",
+            "palmetto-soupx-ambient-correction"
+          ]
+        },
+        {
+          "when": "Batch integration is justified",
+          "skill_ids": [
+            "single-cell-real-batch-integration",
+            "execute-single-cell-real-batch-integration",
+            "palmetto-single-cell-real-batch-integration"
+          ]
+        }
+      ],
+      "handoff_evidence": [
+        "Capture/sample/donor/barcode/feature keys and original count matrix",
+        "Preserved raw/corrected/normalized objects, exclusion flags, source-row maps and correction assumptions"
+      ],
+      "scope": "Correction/integration are optional scientific decisions, not universal preprocessing. A corrected representation cannot silently replace raw counts."
+    },
+    {
+      "id": "single-cell-replicate-comparison",
+      "title": "Choose a donor-aware single-cell comparison",
+      "when_to_use": "The question is within-cell-type expression or graph-neighborhood abundance across independent samples.",
+      "scientific_skill_ids": [
+        "single-cell-pseudobulk-construction",
+        "single-cell-differential-state",
+        "single-cell-milo-neighborhood-abundance"
+      ],
+      "execution_skill_ids": [
+        "single-cell-pseudobulk-execution",
+        "execute-milo-neighborhood-abundance"
+      ],
+      "palmetto_skill_ids": [
+        "palmetto-single-cell-pseudobulk",
+        "palmetto-milo-neighborhood-abundance"
+      ],
+      "branches": [
+        {
+          "when": "Within-cell-type expression comparison",
+          "skill_ids": [
+            "single-cell-pseudobulk-construction",
+            "single-cell-differential-state",
+            "single-cell-pseudobulk-execution",
+            "palmetto-single-cell-pseudobulk"
+          ]
+        },
+        {
+          "when": "Graph-neighborhood abundance comparison",
+          "skill_ids": [
+            "single-cell-milo-neighborhood-abundance",
+            "execute-milo-neighborhood-abundance",
+            "palmetto-milo-neighborhood-abundance"
+          ]
+        }
+      ],
+      "handoff_evidence": [
+        "Independent sample/donor identities, design/contrast and count representation",
+        "Keyed aggregate/neighborhood matrices, actual exposure definitions and fit/diagnostic identities"
+      ],
+      "scope": "Pseudobulk expression and neighborhood abundance answer different questions; choose the branch before its fitting/exposure contract."
+    },
+    {
+      "id": "rna-format-structure-or-embedding",
+      "title": "Choose RNA format, secondary-structure or embedding work",
+      "when_to_use": "The task concerns supplied RNA representations, a thermodynamic ensemble or RNA-FM features.",
+      "scientific_skill_ids": [
+        "rna-omics-file-interoperability",
+        "rna-structural-format-curation",
+        "rna-secondary-structure-ensemble-computation",
+        "rnafm-sequence-embeddings"
+      ],
+      "execution_skill_ids": [
+        "execute-rna-foundation-formats",
+        "execute-rna-secondary-structure-ensemble",
+        "execute-rnafm-sequence-embeddings"
+      ],
+      "palmetto_skill_ids": [
+        "palmetto-rna-foundation-formats",
+        "palmetto-rna-secondary-structure-ensemble",
+        "palmetto-rnafm-sequence-embeddings"
+      ],
+      "branches": [
+        {
+          "when": "Inspect supplied formats and biological identity",
+          "skill_ids": [
+            "rna-omics-file-interoperability",
+            "rna-structural-format-curation",
+            "execute-rna-foundation-formats",
+            "palmetto-rna-foundation-formats"
+          ]
+        },
+        {
+          "when": "Compute a selected thermodynamic ensemble",
+          "skill_ids": [
+            "rna-secondary-structure-ensemble-computation",
+            "execute-rna-secondary-structure-ensemble",
+            "palmetto-rna-secondary-structure-ensemble"
+          ]
+        },
+        {
+          "when": "Export RNA-FM features",
+          "skill_ids": [
+            "rnafm-sequence-embeddings",
+            "execute-rnafm-sequence-embeddings",
+            "palmetto-rnafm-sequence-embeddings"
+          ]
+        }
+      ],
+      "handoff_evidence": [
+        "Sequence/polymer/format/axis identity and selected model/parameter settings",
+        "Native arrays with units/indexing, saved-object readback and represented residue map"
+      ],
+      "scope": "These are alternative task branches. An embedding is not a thermodynamic secondary-structure calculation; site profiles remain optional."
+    },
+    {
+      "id": "review-assays-and-lead-evidence",
+      "title": "Assemble assay and ADMET evidence for a research decision",
+      "when_to_use": "Compound-level observations need comparable endpoints, identities and transparent missingness.",
+      "scientific_skill_ids": [
+        "bioactivity-record-curation",
+        "concentration-response-fit",
+        "selectivity-panel-review",
+        "metabolism-and-safety-triage",
+        "lead-series-prioritization"
+      ],
+      "execution_skill_ids": [
+        "compound-priority-table-intake",
+        "admet-liability-evidence-intake"
+      ],
+      "palmetto_skill_ids": [],
+      "branches": [
+        {
+          "when": "Potency/selectivity evidence is supplied",
+          "skill_ids": [
+            "bioactivity-record-curation",
+            "concentration-response-fit",
+            "selectivity-panel-review",
+            "compound-priority-table-intake"
+          ]
+        },
+        {
+          "when": "Metabolism/safety endpoints are supplied",
+          "skill_ids": [
+            "metabolism-and-safety-triage",
+            "admet-liability-evidence-intake"
+          ]
+        },
+        {
+          "when": "A lead-series comparison is requested after context checks",
+          "skill_ids": [
+            "lead-series-prioritization"
+          ]
+        }
+      ],
+      "handoff_evidence": [
+        "Chemical-state/sample identity, assay conditions, endpoint/relation/value/unit and lineage",
+        "Long-form observations, conflict/missingness tables and supported comparison criteria"
+      ],
+      "scope": "Intake does not fit a predictor or rank compounds automatically; scientific comparisons require the selected endpoint/context contract."
+    },
+    {
+      "id": "review-target-engagement-or-proximity",
+      "title": "Review target engagement and induced proximity",
+      "when_to_use": "Thermal/chemoproteomic measurements or ternary/degradation artifacts need endpoint-specific interpretation.",
+      "scientific_skill_ids": [
+        "thermal-proteome-target-engagement",
+        "competitive-chemoproteomics-analysis",
+        "induced-proximity-evidence-review"
+      ],
+      "execution_skill_ids": [
+        "target-engagement-analysis-execution",
+        "ternary-complex-evidence-intake"
+      ],
+      "palmetto_skill_ids": [
+        "palmetto-target-engagement-profile"
+      ],
+      "branches": [
+        {
+          "when": "Thermal or chemoproteomic analysis requested",
+          "skill_ids": [
+            "thermal-proteome-target-engagement",
+            "competitive-chemoproteomics-analysis",
+            "target-engagement-analysis-execution",
+            "palmetto-target-engagement-profile"
+          ]
+        },
+        {
+          "when": "Ternary model/binding/degradation evidence supplied",
+          "skill_ids": [
+            "induced-proximity-evidence-review",
+            "ternary-complex-evidence-intake"
+          ]
+        }
+      ],
+      "handoff_evidence": [
+        "Construct/partner/compound and sample/channel identity",
+        "Raw-versus-fitted/modeled evidence, source/version, dose/time and control provenance"
+      ],
+      "scope": "The Palmetto profile is for target-engagement analysis, not a generic PROTAC simulation profile. Mapping or packet checks do not establish native proteomics fitting or mechanism."
+    },
+    {
+      "id": "collect-bounded-source-records",
+      "title": "Collect a bounded set of scientific source records",
+      "when_to_use": "Missing documentation or a few public records are explicitly requested before evidence curation.",
+      "scientific_skill_ids": [
+        "database-evidence-integration",
+        "compound-identity-crosswalk",
+        "disease-variant-assertion-curation"
+      ],
+      "execution_skill_ids": [
+        "database-bounded-public-lookup",
+        "database-provenance-packaging"
+      ],
+      "palmetto_skill_ids": [
+        "palmetto-database-documentation"
+      ],
+      "branches": [
+        {
+          "when": "Chemical identifiers/records are the requested subject",
+          "skill_ids": [
+            "compound-identity-crosswalk"
+          ]
+        },
+        {
+          "when": "Condition-specific disease/variant assertions are requested",
+          "skill_ids": [
+            "disease-variant-assertion-curation"
+          ]
+        },
+        {
+          "when": "Existing database evidence needs reconciliation",
+          "skill_ids": [
+            "database-evidence-integration"
+          ]
+        }
+      ],
+      "handoff_evidence": [
+        "Declared source/query/page/byte/rate budget and actual release/retrieval dates",
+        "Source rights, exact record/passage identities, raw/normalized fields and failed/blocked receipts"
+      ],
+      "scope": "Documentation/few-record collection is not database mirroring. The optional Palmetto profile is documentation collection only; it does not broaden provider or user permissions."
+    }
+  ],
+  "external_catalog": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/catalog.json"
+}

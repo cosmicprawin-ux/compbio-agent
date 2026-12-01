@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "demo-rmsd",
+      "name": "Synthetic RMSD checklist",
+      "description": "Inspect alignment and reference selection before comparing RMSD traces.",
+      "layer": "scientific",
+      "path": "scientific/demo/demo-rmsd/SKILL.md",
+      "sha256": "c8582f05e38e631d5cb4f527ed6a76ede219446da3268e7adee1e8ec0d0efe25"
+    }
+  ]
+}

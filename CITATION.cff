@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: If you use this software, please cite the release version and the underlying tools or methods used.
+title: CompBio Agent
+version: 0.3.1
+type: software
+authors:
+  - name: CompBio contributors
+license: MIT

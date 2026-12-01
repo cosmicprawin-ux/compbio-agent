@@ -1,0 +1,271 @@
+{
+  "schema": 1,
+  "purpose": "Index the shared support notes by their stable guide IDs and paths, with link targets in the library.",
+  "scope": "Titles, roles and topics are navigation descriptors, not new method qualification. Direct links are explicit SKILL.md Markdown links; indirect links follow only explicit guide-to-guide links, without inferring relevance from text mentions or chaining through other skills.",
+  "qualification": "Read the selected skill, USAGE.md and the note itself for actual applicability and evidence limits. Presence here does not imply a bundled tool or completed native check.",
+  "entries": [
+    {
+      "guide_id": "guide-02951e243aade910",
+      "path": "references/guide-02951e243aade910.md",
+      "display_name": "Small-molecule spectra: intake schema and source formats",
+      "summary": "Task-specific identity, field, numerical or evaluation checks with explicit scope boundaries.",
+      "role": "artifact-and-evaluation-contract",
+      "topics": [
+        "general-execution"
+      ],
+      "descriptor_basis": "Authored navigation metadata derived from guide content and actual linking-skill catalog context; not a new scientific claim or validation label.",
+      "sha256": "7bd00a0e288e249853185c83b2be2d867e13907f6aa67ace8bf33e4ac396fa6f",
+      "skill_ids": [
+        "small-molecule-spectral-intake"
+      ],
+      "indirect_skill_ids": [],
+      "links_to_guide_ids": [],
+      "referenced_by_guide_ids": [],
+      "link_status": "direct-skill-links"
+    },
+    {
+      "guide_id": "guide-2269ba75d8a2af43",
+      "path": "references/guide-2269ba75d8a2af43.md",
+      "display_name": "Scientific skill evaluation: artifact and grading contract",
+      "summary": "Task-specific identity, field, numerical or evaluation checks with explicit scope boundaries.",
+      "role": "artifact-and-evaluation-contract",
+      "topics": [
+        "shared"
+      ],
+      "descriptor_basis": "Authored navigation metadata derived from guide content and actual linking-skill catalog context; not a new scientific claim or validation label.",
+      "sha256": "f64e064b0a2d3e5abf25c2bfc57c742d801bc8c109b064e3bebf980bd84fe0af",
+      "skill_ids": [
+        "scientific-skill-artifact-evaluation"
+      ],
+      "indirect_skill_ids": [],
+      "links_to_guide_ids": [],
+      "referenced_by_guide_ids": [],
+      "link_status": "direct-skill-links"
+    },
+    {
+      "guide_id": "guide-4bfe8e282c9a83e7",
+      "path": "references/guide-4bfe8e282c9a83e7.md",
+      "display_name": "Typed tool calls: scientific evidence and authorization boundaries",
+      "summary": "Task-specific identity, field, numerical or evaluation checks with explicit scope boundaries.",
+      "role": "artifact-and-evaluation-contract",
+      "topics": [
+        "shared"
+      ],
+      "descriptor_basis": "Authored navigation metadata derived from guide content and actual linking-skill catalog context; not a new scientific claim or validation label.",
+      "sha256": "6316eabb906f18d2894a460b3f347c3b4ef351bf44a447b7c69ce15119ac2615",
+      "skill_ids": [
+        "typed-evidence-tool-review"
+      ],
+      "indirect_skill_ids": [],
+      "links_to_guide_ids": [],
+      "referenced_by_guide_ids": [],
+      "link_status": "direct-skill-links"
+    },
+    {
+      "guide_id": "guide-57e12f75ff7309b6",
+      "path": "references/guide-57e12f75ff7309b6.md",
+      "display_name": "Protein language models: family and output selection guide",
+      "summary": "Supporting workflow choices and handoff checks for the linked task.",
+      "role": "workflow-support",
+      "topics": [
+        "protein-language-models",
+        "shared"
+      ],
+      "descriptor_basis": "Authored navigation metadata derived from guide content and actual linking-skill catalog context; not a new scientific claim or validation label.",
+      "sha256": "005009bd1e586970a4442b2fcc2f9fbef925a1de191995f0e5a1f43b8a551259",
+      "skill_ids": [
+        "plm-offline-runtime-reuse"
+      ],
+      "indirect_skill_ids": [],
+      "links_to_guide_ids": [],
+      "referenced_by_guide_ids": [],
+      "link_status": "direct-skill-links"
+    },
+    {
+      "guide_id": "guide-5b73b02de72ae23b",
+      "path": "references/guide-5b73b02de72ae23b.md",
+      "display_name": "Manifest identity, indexing and deterministic shards",
+      "summary": "Task-specific identity, field, numerical or evaluation checks with explicit scope boundaries.",
+      "role": "artifact-and-evaluation-contract",
+      "topics": [
+        "general-execution"
+      ],
+      "descriptor_basis": "Authored navigation metadata derived from guide content and actual linking-skill catalog context; not a new scientific claim or validation label.",
+      "sha256": "2a53b0e19e98532e869fa65f299276aa978c0627563a666e0e4a94d4537504ca",
+      "skill_ids": [],
+      "indirect_skill_ids": [],
+      "links_to_guide_ids": [],
+      "referenced_by_guide_ids": [],
+      "link_status": "retained-unlinked-note"
+    },
+    {
+      "guide_id": "guide-64ef614c506862dc",
+      "path": "references/guide-64ef614c506862dc.md",
+      "display_name": "Variant–drug intake: local interchange fields and missingness",
+      "summary": "Task-specific identity, field, numerical or evaluation checks with explicit scope boundaries.",
+      "role": "artifact-and-evaluation-contract",
+      "topics": [
+        "general-execution"
+      ],
+      "descriptor_basis": "Authored navigation metadata derived from guide content and actual linking-skill catalog context; not a new scientific claim or validation label.",
+      "sha256": "19d68389096408a33c5ecf2801f2d7e43bd813a3f6ffe7ce5bc40f2f237b3d1a",
+      "skill_ids": [
+        "variant-drug-evidence-intake"
+      ],
+      "indirect_skill_ids": [],
+      "links_to_guide_ids": [],
+      "referenced_by_guide_ids": [],
+      "link_status": "direct-skill-links"
+    },
+    {
+      "guide_id": "guide-6548c4ed128a9394",
+      "path": "references/guide-6548c4ed128a9394.md",
+      "display_name": "Synthesis-route intake: native ranks, Pareto sets and sourcing records",
+      "summary": "Task-specific identity, field, numerical or evaluation checks with explicit scope boundaries.",
+      "role": "artifact-and-evaluation-contract",
+      "topics": [
+        "general-execution"
+      ],
+      "descriptor_basis": "Authored navigation metadata derived from guide content and actual linking-skill catalog context; not a new scientific claim or validation label.",
+      "sha256": "f5ed27ff3e7436ef5da0955ef825bf67e90056fd93e6ab69414d690c71abeb81",
+      "skill_ids": [
+        "synthesis-route-record-intake"
+      ],
+      "indirect_skill_ids": [],
+      "links_to_guide_ids": [],
+      "referenced_by_guide_ids": [],
+      "link_status": "direct-skill-links"
+    },
+    {
+      "guide_id": "guide-701835799e80080f",
+      "path": "references/guide-701835799e80080f.md",
+      "display_name": "Ternary-complex intake: identities, binding and degradation fields",
+      "summary": "Task-specific identity, field, numerical or evaluation checks with explicit scope boundaries.",
+      "role": "artifact-and-evaluation-contract",
+      "topics": [
+        "general-execution"
+      ],
+      "descriptor_basis": "Authored navigation metadata derived from guide content and actual linking-skill catalog context; not a new scientific claim or validation label.",
+      "sha256": "ad3eb014c4e7c37b3a900b07c5c7cab167a84801e4e71e8bb5ce7f05182cee5f",
+      "skill_ids": [
+        "ternary-complex-evidence-intake"
+      ],
+      "indirect_skill_ids": [],
+      "links_to_guide_ids": [],
+      "referenced_by_guide_ids": [],
+      "link_status": "direct-skill-links"
+    },
+    {
+      "guide_id": "guide-70f6655979977d27",
+      "path": "references/guide-70f6655979977d27.md",
+      "display_name": "HMMER/InterProScan: version-bound protein output fields",
+      "summary": "Task-specific identity, field, numerical or evaluation checks with explicit scope boundaries.",
+      "role": "artifact-and-evaluation-contract",
+      "topics": [
+        "scientific-workflows"
+      ],
+      "descriptor_basis": "Authored navigation metadata derived from guide content and actual linking-skill catalog context; not a new scientific claim or validation label.",
+      "sha256": "3ba6521b4bc37d8682e6fb16360b84c7a909a9dbde3ae9c8934ab9b04f44269e",
+      "skill_ids": [
+        "profile-search-result-intake"
+      ],
+      "indirect_skill_ids": [],
+      "links_to_guide_ids": [],
+      "referenced_by_guide_ids": [],
+      "link_status": "direct-skill-links"
+    },
+    {
+      "guide_id": "guide-9d934ba028271217",
+      "path": "references/guide-9d934ba028271217.md",
+      "display_name": "ADMET liability intake: endpoint-level evidence and readback",
+      "summary": "Task-specific identity, field, numerical or evaluation checks with explicit scope boundaries.",
+      "role": "artifact-and-evaluation-contract",
+      "topics": [
+        "general-execution"
+      ],
+      "descriptor_basis": "Authored navigation metadata derived from guide content and actual linking-skill catalog context; not a new scientific claim or validation label.",
+      "sha256": "d56372b16f7c7b5320b652ebbdfbfed8e980b8102c30e2cae3de094dfef43a9b",
+      "skill_ids": [
+        "admet-liability-evidence-intake"
+      ],
+      "indirect_skill_ids": [],
+      "links_to_guide_ids": [],
+      "referenced_by_guide_ids": [],
+      "link_status": "direct-skill-links"
+    },
+    {
+      "guide_id": "guide-ab7b42e42ac17405",
+      "path": "references/guide-ab7b42e42ac17405.md",
+      "display_name": "Generated-ligand intake: chemistry, coordinates and stage evidence",
+      "summary": "Task-specific identity, field, numerical or evaluation checks with explicit scope boundaries.",
+      "role": "artifact-and-evaluation-contract",
+      "topics": [
+        "general-execution"
+      ],
+      "descriptor_basis": "Authored navigation metadata derived from guide content and actual linking-skill catalog context; not a new scientific claim or validation label.",
+      "sha256": "4c14268ed9ba14ac04bb3a9a210f93151e9d0caa29ec119c2ea6e6fa50e1e879",
+      "skill_ids": [
+        "generated-ligand-artifact-intake"
+      ],
+      "indirect_skill_ids": [],
+      "links_to_guide_ids": [],
+      "referenced_by_guide_ids": [],
+      "link_status": "direct-skill-links"
+    },
+    {
+      "guide_id": "guide-c8ba2f152312bc76",
+      "path": "references/guide-c8ba2f152312bc76.md",
+      "display_name": "Solubility intake: chemical state, conditions and measurement fields",
+      "summary": "Task-specific identity, field, numerical or evaluation checks with explicit scope boundaries.",
+      "role": "artifact-and-evaluation-contract",
+      "topics": [
+        "general-execution"
+      ],
+      "descriptor_basis": "Authored navigation metadata derived from guide content and actual linking-skill catalog context; not a new scientific claim or validation label.",
+      "sha256": "04de96d8f06e84dcfd5b61e8d788292b7011f47fcf11ed157f170c4d9997d315",
+      "skill_ids": [
+        "solubility-evidence-intake"
+      ],
+      "indirect_skill_ids": [],
+      "links_to_guide_ids": [],
+      "referenced_by_guide_ids": [],
+      "link_status": "direct-skill-links"
+    },
+    {
+      "guide_id": "guide-d7dd24e8bed0e911",
+      "path": "references/guide-d7dd24e8bed0e911.md",
+      "display_name": "Windowed features: coverage, overlap and cache identity",
+      "summary": "Bounded interpretation decisions and source context for the named scientific task.",
+      "role": "scientific-decision-notes",
+      "topics": [
+        "shared"
+      ],
+      "descriptor_basis": "Authored navigation metadata derived from guide content and actual linking-skill catalog context; not a new scientific claim or validation label.",
+      "sha256": "bf7185ed453915bcf4d189ebdecdfa0c30a4c4bc580674cc300093290ed63e8e",
+      "skill_ids": [],
+      "indirect_skill_ids": [],
+      "links_to_guide_ids": [],
+      "referenced_by_guide_ids": [],
+      "link_status": "retained-unlinked-note"
+    },
+    {
+      "guide_id": "guide-f22bb261916bcff6",
+      "path": "references/guide-f22bb261916bcff6.md",
+      "display_name": "Ternary-complex artifacts: model, kinetics and degradation triage",
+      "summary": "Task-specific identity, field, numerical or evaluation checks with explicit scope boundaries.",
+      "role": "artifact-and-evaluation-contract",
+      "topics": [
+        "general-execution"
+      ],
+      "descriptor_basis": "Authored navigation metadata derived from guide content and actual linking-skill catalog context; not a new scientific claim or validation label.",
+      "sha256": "13c2832b52027d7344686d09662a87b2422854ddb256f82848ca6503b676b539",
+      "skill_ids": [
+        "ternary-complex-evidence-intake"
+      ],
+      "indirect_skill_ids": [],
+      "links_to_guide_ids": [],
+      "referenced_by_guide_ids": [],
+      "link_status": "direct-skill-links"
+    }
+  ]
+}
