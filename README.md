@@ -1,6 +1,6 @@
 # CompBio Agent
 
-**A local-first LangGraph research assistant for computational biology, biophysics, and bioinformatics, powered by stock Gemma 4 31B Instruct.**
+**A local-first research assistant for computational biology, biophysics, and bioinformatics, powered by Gemma 4 31B.**
 
 [![CI](https://github.com/cosmicprawin-ux/compbio-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/cosmicprawin-ux/compbio-agent/actions/workflows/ci.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab?style=flat-square)
@@ -12,7 +12,7 @@ Work through scientific questions in a clean local terminal, retrieve SHA-256-ve
 
 CompBio Agent cleanly separates three layers so scientific methods stay portable while cluster operations remain explicit and auditable:
 
-1. **Scientific methods ([CompBio Skills](docs/skills.md)):** `372` pinned scientific skills across `16` branches and `35` workflows in the companion repository.
+1. **Scientific methods ([CompBio Skills](docs/skills.md)):** `372` verified scientific skills across `16` domains and `35` workflows in the companion repository.
 2. **General execution skills ([`skills/execution/`](skills/execution/README.md)):** `58` portable skills for artifact inspection, job receipts, environment checks, and reproducible execution.
 3. **Clemson Palmetto skills ([`skills/sites/palmetto/`](skills/sites/palmetto/INDEX.md)):** `32` opt-in site skills for Palmetto Slurm partitions, GPU tiers (`A100`, `H100`, `H200`), and cluster hygiene.
 
@@ -30,18 +30,18 @@ CompBio Agent cleanly separates three layers so scientific methods stay portable
 
 ![CompBio Agent architecture overview](docs/assets/architecture.svg)
 
-1. **Retrieve:** Rank scientific, execution, and optional Palmetto skills via BM25/IDF scoring and session context while keeping the base system prompt byte-identical for `llama.cpp` KV-cache reuse.
-2. **Act & observe:** Gemma calls bounded workspace, biophysics, and cluster tools, or stages a reviewed `prepare_job` / `prepare_recipe` plan without direct submission authority.
-3. **Save & resume:** Persist dialogue, receipts, active engine hints, and a rolling `Project Brief` in atomic local session snapshots so long research sessions stay coherent.
+1. **Retrieve:** Finds relevant scientific, execution, and optional cluster skills (verifying each file's checksum) while keeping the prompt layout cache-friendly for fast local inference.
+2. **Act & observe:** Gemma inspects local structures, logs, and optional bio databases, writes workspace scripts, or stages a sealed Slurm job plan without ever submitting jobs on its own.
+3. **Save & resume:** Saves dialogue, tool outputs, and a rolling `Project Brief` locally so multi-day sessions pick up cleanly where you left off.
 
-See [docs/architecture.md](docs/architecture.md) for context budgets, KV-cache layout, and security invariants.
+See [docs/architecture.md](docs/architecture.md) for BM25 retrieval scoring, KV-cache layout, and security invariants.
 
 ## Features & Toolbelt
 
-- **Verified RAG & workflow routing:** Searches `462` SHA-256-pinned skills (`372` scientific + `90` operational) with follow-up query expansion and curated workflow routes (`find_workflows`).
-- **Interactive terminal UX:** Live SSE token streaming, colored `You ›` / `CompBio` output (`--no-color`/`NO_COLOR` supported), automatic plain-Unicode math formatting, and zero-LLM REPL commands (`/help`, `/status`, `/plans`, `/approve`, `/job`, `/compact`, `/think`, `/quit`).
-- **Local biophysics parsers & sandboxed math:** Read PDB/mmCIF structures, MD logs, tables, and FASTA files locally alongside an AST-sandboxed scientific calculator (`calc`).
-- **Opt-in public bio APIs (off by default):** Optional exact-URL [documentation reading](docs/browsing.md) and `fetch_bio_record` across 14 hardcoded public bio-database hosts over IP-pinned TLS.
+- **Verified skill search & workflow routing:** Searches `462` checksum-verified skills (`372` scientific + `90` operational) and recommends curated multi-step workflows (`find_workflows`).
+- **Interactive terminal UX:** Live streamed answers, colored `You ›` / `CompBio` output (`--no-color`/`NO_COLOR` supported), clean Unicode math formatting, and instant local commands (`/help`, `/status`, `/plans`, `/approve`, `/job`, `/compact`, `/think`, `/quit`).
+- **Local biophysics parsers & workspace tools:** Inspect PDB/mmCIF structures, MD logs, tables, and FASTA files locally, create project folders and scripts inside your workspace (`--workdir`), and run sandboxed unit and math calculations (`calc`).
+- **Opt-in public bio databases (off by default):** Query 14 public bio databases (`fetch_bio_record`), download structures and ligands directly into your workspace (`download_bio_file`), or read exact documentation URLs (`read_public_doc`) over allowlisted connections.
 
 | Category | Tools | Safety Boundary |
 | --- | --- | --- |
@@ -84,9 +84,9 @@ With native Slurm enabled, the model stages reviewed single-node scripts, job ar
 - **From CLI:** `compbio-agent approve --config CONFIG.json --session SESSION --plan-id <id> --authorize-plan <id>`
 
 Key safeguards (see [docs/slurm.md](docs/slurm.md)):
-- **Reproducible staging:** Single-pass streaming SHA-256 input verification, multi-step `after_plan_id` / `inputs_from_plan` chaining, and optional `clean_env` isolation.
-- **Native Slurm controls:** Validated `--dependency=afterok`, `--array`, `--qos`, `--signal`, `log_checks`, and NFS readback retry/backoff.
-- **GPU idle protection:** Descendant-PID `/proc` SM telemetry watchdog compatible across `A100` (baseline), `H100`, and `H200` tiers.
+- **Reproducible staging & chaining:** Verifies input checksums before staging, chains multi-step jobs via `after_plan_id` / `inputs_from_plan`, and supports clean-environment runs.
+- **Native Slurm controls:** Supports job dependencies (`--dependency=afterok`), job arrays, QoS, signals, output log checks, and filesystem readback retries.
+- **GPU idle protection:** Monitors live GPU utilization across `A100`, `H100`, and `H200` nodes to catch stalled jobs before cluster idle timeouts.
 
 ## Verification
 
