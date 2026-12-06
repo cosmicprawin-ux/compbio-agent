@@ -1,20 +1,23 @@
 ---
 name: peptide-palmetto-profile
-description: "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for peptide profile."
+description: "Palmetto CPU/GPU profile for peptide-protein docking, cyclic/modified peptide preparation, and short explicit-solvent stability checks."
 ---
 
 # Peptide Palmetto Profile
 
-## Domain handoff
+## Palmetto Resource Profile
 
-Use this site profile for the following task boundary: Apply the Palmetto site profile for the isolated peptide and quantum-potential documentary method workflow.
+- **Compute tier:** CPU-only (`work1`) for prep/docking scoring; `A100` (`work1`, `--constraint=cpu_gen_icelake`) for MD/structure refinement
+- **Typical sizing:** Prep/docking: 4–8 CPUs, 8–32 GiB RAM, 1–4 h; GPU refinement: 1× `A100`, 4 CPUs, 16 GiB RAM, 1–4 h chained via `--dependency=afterok`
+- **Staging & isolation:** Verify non-canonical residues, terminal caps (`ACE`/`NME`), disulfide/cyclic bonds, and force-field patches during CPU prep before allocating GPU time.
 
-First apply the matching scientific interpretation skill and portable execution contract. Declare exact input identities/representations and the native operations actually needed. For a readback-only request, inspect existing supplied artifacts instead of launching a new end-to-end computation. Check current package/API/format versions and CPU instruction/device compatibility; an environment failure is not an invalid scientific input. Keep scientific objects and source data immutable and write only new attempt outputs.
+## Output Verification & Stop Conditions
 
-## Configurable execution boundary
+- **Required checks:** Check peptide topology/charge parity, receptor-frame interface RMSD, buried surface area, and positive GPU activity for MD/deep-learning stages.
+- **Stop / reject:** Stop if cyclic bonds or terminal caps are silently dropped or if unparameterized modified residues trigger force-field fallback.
 
-This optional profile contains site-use instructions only. Supply host, reusable-session settings, account, partition/QOS, executable/container, read roots, output root, caches, thread limits and resources through explicit current configuration. No user/account/host paths, historical results, native wrapper or credentials are bundled. Check the current site documentation and host policy before use.
+## Site Playbooks
 
-Stage in a new authorized attempt directory; direct temporary files, package/JIT/plotting caches and container state there. Do not modify shared runtimes, scientific source inputs or a skills release. Run compute only inside an authorized allocation. Record input/output hashes, exact settings and actual warnings/errors. Check process exit, expected native artifacts, keyed identity/values and scientific scope independently. No install, paid service, weight download, new login, job submission or cancellation is authorized merely by reading this profile.
+Apply [Palmetto Slurm Jobs](../../../sites/jobs/palmetto-slurm-jobs/SKILL.md) for `#SBATCH` preflight, CPU-before-GPU dependency chaining, and the 1,200 s GPU watchdog, and [Palmetto Result Handoff](../../../sites/results/palmetto-result-handoff/SKILL.md) for `sacct`, SHA-256 digests, and NFS readback handling.
 
 [Usage and qualification](../../../../../USAGE.md) · [Sources and attribution](../../../../../citations/by-skill/peptide-palmetto-profile.md)

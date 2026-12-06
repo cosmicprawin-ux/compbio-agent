@@ -1,28 +1,41 @@
 ---
 name: scientific-runtime-readiness
-description: "Check scientific runtime compatibility before execution, including Python, engine versions, libraries, hardware, model caches and isolated write locations."
+description: "Check scientific environment compatibility before execution, including interpreter ABI, NumPy 1.x/2.x migration, multi-arch CUDA builds on CPU nodes, proxy/cache isolation, and offline asset readiness."
 ---
 
-# Scientific runtime readiness
+# Scientific Runtime Readiness
 
-1. Read the chosen scientific skill's input/output contracts and its linked tested profile. List the actual executable or interpreter, engine/library versions, force field or checkpoint revision, data formats and required CPU/GPU features.
-2. Use an existing compatible environment where possible. Import checks and a tiny representative forward pass are different evidence levels: record which was actually checked. Python package names alone do not establish runtime readiness.
-3. Check Python ABI, compiled dependencies, CUDA/driver compatibility where relevant, dtype, CPU instruction requirements, memory and storage. Set cache, temporary and bytecode destinations inside the authorized write root or disable writes when checking.
-4. Retain separate environments for incompatible tools. Never upgrade a shared environment as an incidental repair. An isolated install still needs authorization where the current workflow does not already cover it.
-5. Pin the environment and model/data revisions in the runtime profile. Keep access credentials outside receipts, retain upstream licenses and gate/terms requirements, and distinguish a cached checkpoint from an available paid hosted service.
-6. Stage downloads, index construction and file conversion as CPU preparation. Allocate a GPU only when model execution is ready. Do not infer GPU work from allocated memory.
-7. Record a bounded readiness result with known limits. Recheck compatibility when the interpreter, binary, hardware, model weights or scientific settings change.
+## Pre-Execution Readiness Probe
 
-New source-backed guidance from the existing offline-PLM and structure-runtime provenance skills and the user's isolation/compute policies. It supplies a checklist and no claim of universal tool compatibility.
+Run read-only environment verification with caches redirected locally and proxy/Python leaks cleared so shared environments and loopback services remain isolated:
 
-## Scope and reuse decisions
+```sh
+unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY ALL_PROXY all_proxy
+export PYTHONDONTWRITEBYTECODE=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export XDG_CACHE_HOME="${TMPDIR:-/tmp}/cache-check" MPLCONFIGDIR="${TMPDIR:-/tmp}/mpl-check"
 
-For an inventory or status-only request, report declared availability and what has actually been checked; do not launch a forward pass, download or install merely to turn an unknown capability into a pass. A later authorized smoke should match the specific operation and intended host, using an isolated writable attempt.
+python -c "
+import sys, numpy
+print('python:', sys.version.split()[0], 'exe:', sys.executable)
+print('numpy:', numpy.__version__)
+"
+```
 
-## Release-sensitive applicability review (2026-11-29)
+## Readiness Matrix and Isolation Rules
 
-When porting a NumPy1.x profile to2.x, check compiled-extension ABI compatibility separately from successful Python package discovery. An ABI import error is an environment failure, not evidence that the scientific input is invalid. NumPy2 also changes scalar/type-promotion and copy=False behavior; declare intended dtypes and compare representative numerical outputs and serialized artifacts before reusing old tolerances or feature caches. Retain the validated1.x environment for its original profile when appropriate; do not repair a shared environment by an incidental upgrade.
+| Check | Requirement | Failure / Gate Policy |
+| --- | --- | --- |
+| Interpreter identity | Invoke explicit env path (`<env>/bin/python`), never system `python3` | Stop if path resolves to wrong base Python or broken symlink |
+| Compiled ABI (NumPy 1.x vs 2.x) | Test compiled C/Cython imports (`scipy`, `mdanalysis`, `rdkit`, `xgboost`) | Treat ABI error as environment gate; keep separate envs instead of upgrading in place |
+| Multi-arch CUDA builds | Compile `CMAKE_CUDA_ARCHITECTURES="80;90"` in a **CPU-only** build job | Never hold a GPU allocation during long CMake/`nvcc` compilation (idle-kill risk) |
+| Loopback & proxy hygiene | Clear `HTTP_PROXY`/`HTTPS_PROXY` before starting or querying local `127.0.0.1` servers | Inherited login-node proxy breaks local model-server health/inference calls |
+| Offline caches & licenses | Verify local weights/DBs exist and respect upstream terms | Prevent silent Hub downloads on compute nodes; never embed credentials in receipts |
 
-Sources: [official source 1](https://numpy.org/doc/2.0/numpy_2_0_migration_guide.html) · [official source 2](https://api.github.com/repos/numpy/numpy/releases/tags/v2.0.0)
+## Release-Sensitive Applicability Review (2026-11-29)
+
+When porting a NumPy 1.x profile to 2.x, test compiled-extension ABI compatibility separately from package discovery. NumPy 2 also alters scalar type promotion and `copy=False` semantics; verify explicit dtypes and numerical agreement against reference outputs before reusing feature caches or tolerances. Retain validated 1.x environments for legacy tools rather than mutating shared installations.
+
+Sources: [NumPy 2.0 Migration Guide](https://numpy.org/doc/2.0/numpy_2_0_migration_guide.html) · [NumPy v2.0.0 Release Notes](https://api.github.com/repos/numpy/numpy/releases/tags/v2.0.0)
 
 [Usage and qualification](../../../../USAGE.md) · [Sources and attribution](../../../../citations/by-skill/scientific-runtime-readiness.md)

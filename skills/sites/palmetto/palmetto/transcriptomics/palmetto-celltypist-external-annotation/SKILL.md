@@ -1,20 +1,23 @@
 ---
 name: palmetto-celltypist-external-annotation
-description: "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for celltypist external annotation."
+description: "Palmetto CPU inference profile for offline `CellTypist` cell-type transfer using pinned local `.pkl` models and log1p-10k normalized expression."
 ---
 
-# Palmetto Celltypist External Annotation
+# Palmetto CellTypist External Annotation
 
-## Domain handoff
+## Palmetto Resource Profile
 
-Use this site profile for the following task boundary: Submit and inspect an isolated CPU fixed external atlas annotation on Palmetto while preserving configured workspace boundaries and source inputs.
+- **Compute tier:** CPU-only (`work1`)
+- **Typical sizing:** 4–8 CPUs, 16–64 GiB RAM, 15–60 min walltime (0 GPUs)
+- **Staging & isolation:** Stage pinned `.pkl` CellTypist model files read-only (`CELLTYPIST_FOLDER` pointed to local read-only cache) so compute nodes never attempt live downloads.
 
-First apply the matching scientific interpretation skill and portable execution contract. Declare exact input identities/representations and the native operations actually needed. For a readback-only request, inspect existing supplied artifacts instead of launching a new end-to-end computation. Check current package/API/format versions and CPU instruction/device compatibility; an environment failure is not an invalid scientific input. Keep scientific objects and source data immutable and write only new attempt outputs.
+## Output Verification & Stop Conditions
 
-## Configurable execution boundary
+- **Required checks:** Verify required `log1p(CP10K)` input normalization, gene-symbol overlap with model features, predicted label + confidence probability columns, and majority-voting settings.
+- **Stop / reject:** Reject predictions run on raw counts or z-scored matrices, or when <50% of model genes match query gene symbols.
 
-This optional profile contains site-use instructions only. Supply host, reusable-session settings, account, partition/QOS, executable/container, read roots, output root, caches, thread limits and resources through explicit current configuration. No user/account/host paths, historical results, native wrapper or credentials are bundled. Check the current site documentation and host policy before use.
+## Site Playbooks
 
-Stage in a new authorized attempt directory; direct temporary files, package/JIT/plotting caches and container state there. Do not modify shared runtimes, scientific source inputs or a skills release. Run compute only inside an authorized allocation. Record input/output hashes, exact settings and actual warnings/errors. Check process exit, expected native artifacts, keyed identity/values and scientific scope independently. No install, paid service, weight download, new login, job submission or cancellation is authorized merely by reading this profile.
+Apply [Palmetto Slurm Jobs](../../../sites/jobs/palmetto-slurm-jobs/SKILL.md) for `#SBATCH` preflight, CPU-before-GPU dependency chaining, and the 1,200 s GPU watchdog, and [Palmetto Result Handoff](../../../sites/results/palmetto-result-handoff/SKILL.md) for `sacct`, SHA-256 digests, and NFS readback handling.
 
 [Usage and qualification](../../../../../USAGE.md) · [Sources and attribution](../../../../../citations/by-skill/palmetto-celltypist-external-annotation.md)

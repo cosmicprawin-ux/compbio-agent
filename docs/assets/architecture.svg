@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 305" width="920" height="305" role="img" aria-label="CompBio Agent high-level architecture: Terminal UI connects to the LangGraph controller and pinned skill catalogs, driving local Gemma 4 31B with bounded bio tools, opt-in public APIs, and host-approved Slurm execution.">
+  <defs>
+    <style>
+      .canvas { fill: #0d1117; stroke: #30363d; stroke-width: 1.2; }
+      .card { fill: #161b22; stroke: #30363d; stroke-width: 1.2; }
+      .card-accent { fill: #13221c; stroke: #2ea043; stroke-width: 1.4; }
+      .card-cyan { fill: #111f29; stroke: #39c5cf; stroke-width: 1.4; }
+      .card-amber { fill: #241e12; stroke: #d29922; stroke-width: 1.4; }
+      .pill { fill: #161b22; stroke: #388bfd; stroke-width: 1.2; }
+      .sans-b { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #f0f6fc; }
+      .sans-sm { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; fill: #9ca6b2; }
+      .tag-g { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 700; fill: #3fb950; letter-spacing: 0.4px; }
+      .tag-c { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 700; fill: #58d1eb; letter-spacing: 0.4px; }
+      .tag-a { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 700; fill: #e3b341; letter-spacing: 0.4px; }
+      .tag-b { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 700; fill: #79c0ff; letter-spacing: 0.4px; }
+      .arrow { fill: none; stroke: #6e7681; stroke-width: 1.6; }
+      .arrow-a { fill: none; stroke: #d29922; stroke-width: 1.6; stroke-dasharray: 4 3; }
+      .arrow-b { fill: none; stroke: #388bfd; stroke-width: 1.5; }
+    </style>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#6e7681"/>
+    </marker>
+    <marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#d29922"/>
+    </marker>
+    <marker id="ah-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#388bfd"/>
+    </marker>
+  </defs>
+
+  <!-- Outer container -->
+  <rect x="1" y="1" width="918" height="303" rx="12" ry="12" class="canvas"/>
+
+  <!-- Column 1: Terminal UI -->
+  <rect x="22" y="24" width="176" height="152" rx="9" ry="9" class="card-cyan"/>
+  <text x="36" y="46" class="tag-c">USER INTERFACE</text>
+  <text x="36" y="69" class="sans-b">Terminal CLI</text>
+  <text x="36" y="92" class="sans-sm">• Colored You › / CompBio</text>
+  <text x="36" y="111" class="sans-sm">• Live token streaming</text>
+  <text x="36" y="130" class="sans-sm">• Slash commands (/help, /job)</text>
+  <text x="36" y="149" class="sans-sm">• Host-only /approve</text>
+
+  <!-- Column 2: LangGraph Controller -->
+  <rect x="234" y="24" width="206" height="152" rx="9" ry="9" class="card"/>
+  <text x="248" y="46" class="tag-b">ORCHESTRATION</text>
+  <text x="248" y="69" class="sans-b">LangGraph Controller</text>
+  <text x="248" y="92" class="sans-sm">• BM25 RAG + SHA-256 verify</text>
+  <text x="248" y="111" class="sans-sm">• KV-cache-stable prompts</text>
+  <text x="248" y="130" class="sans-sm">• Rolling Project Brief</text>
+  <text x="248" y="149" class="sans-sm">• Saved project sessions</text>
+
+  <!-- Column 3: Local Gemma 4 31B -->
+  <rect x="476" y="24" width="186" height="152" rx="9" ry="9" class="card-accent"/>
+  <text x="490" y="46" class="tag-g">LOCAL MODEL</text>
+  <text x="490" y="69" class="sans-b">Gemma 4 31B</text>
+  <text x="490" y="92" class="sans-sm">• Stock weights (127.0.0.1)</text>
+  <text x="490" y="111" class="sans-sm">• 16K–65K+ context window</text>
+  <text x="490" y="130" class="sans-sm">• Bounded ReAct tool loop</text>
+  <text x="490" y="149" class="sans-sm">• No direct job submit</text>
+
+  <!-- Column 4 Top: Workspace, Bio Tools & Opt-In APIs -->
+  <rect x="698" y="24" width="200" height="72" rx="9" ry="9" class="card"/>
+  <text x="712" y="44" class="tag-c">WORKSPACE &amp; BIO TOOLS</text>
+  <text x="712" y="63" class="sans-b">Files, Parsers &amp; Bio APIs</text>
+  <text x="712" y="81" class="sans-sm">Scripts, PDB/MD, calc, opt-in APIs</text>
+
+  <!-- Column 4 Bottom: Sealed Slurm Execution -->
+  <rect x="698" y="108" width="200" height="68" rx="9" ry="9" class="card-amber"/>
+  <text x="712" y="128" class="tag-a">HOST-APPROVED EXECUTION</text>
+  <text x="712" y="147" class="sans-b">Sealed Slurm Plans</text>
+  <text x="712" y="164" class="sans-sm">Plan Card → /approve → Slurm</text>
+
+  <!-- Bottom Row: Pinned Skill Catalogs (feeds Controller) -->
+  <rect x="22" y="214" width="556" height="70" rx="9" ry="9" class="pill"/>
+  <text x="38" y="235" class="tag-b">SHA-256-PINNED SKILL CATALOGS (462 VERIFIED SKILLS)</text>
+  <text x="38" y="255" class="sans-b">CompBio Skills (372)<tspan class="sans-sm"> · 16 branches · </tspan>Execution (58) + Palmetto (32)</text>
+  <text x="38" y="273" class="sans-sm">Portable scientific rubrics kept separate from execution &amp; HPC site guides</text>
+
+  <!-- Bottom Right: Hardware Compatibility Pill -->
+  <rect x="594" y="214" width="304" height="70" rx="9" ry="9" class="card"/>
+  <text x="610" y="235" class="tag-a">RUNTIME &amp; HPC TARGETS</text>
+  <text x="610" y="255" class="sans-b">A100 · H100 · H200 Ready</text>
+  <text x="610" y="273" class="sans-sm">Single-node, array &amp; recipe jobs · GPU monitor</text>
+
+  <!-- Clean Connecting Arrows -->
+  <line x1="202" y1="100" x2="230" y2="100" class="arrow" marker-end="url(#ah)" marker-start="url(#ah)"/>
+  <line x1="444" y1="100" x2="472" y2="100" class="arrow" marker-end="url(#ah)" marker-start="url(#ah)"/>
+  <path d="M 666 76 L 694 60" class="arrow" marker-end="url(#ah)" marker-start="url(#ah)"/>
+  <path d="M 666 124 L 694 140" class="arrow-a" marker-end="url(#ah-a)"/>
+  <line x1="337" y1="212" x2="337" y2="180" class="arrow-b" marker-end="url(#ah-b)"/>
+  <line x1="798" y1="178" x2="798" y2="210" class="arrow-a" marker-end="url(#ah-a)"/>
+</svg>

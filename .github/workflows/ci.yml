@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout compbio-agent
+        uses: actions/checkout@v4
+        with:
+          path: compbio-agent
+      - name: Checkout companion compbio-skills
+        uses: actions/checkout@v4
+        with:
+          repository: cosmicprawin-ux/compbio-skills
+          path: compbio-skills
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install package
+        working-directory: compbio-agent
+        run: python -m pip install --upgrade pip && python -m pip install .
+      - name: Verify pinned skill catalogs
+        working-directory: compbio-agent
+        run: compbio-agent verify-skills --skills-root ../compbio-skills
+      - name: Validate cross-repository links and ownership
+        working-directory: compbio-agent
+        run: python -B scripts/validate_skill_libraries.py --scientific-root ../compbio-skills
+      - name: Run unit test suite
+        working-directory: compbio-agent
+        env:
+          COMPBIO_TEST_SKILLS: ${{ github.workspace }}/compbio-skills
+        run: python -B -m unittest discover -s tests -v
+      - name: Run offline CLI demo
+        working-directory: compbio-agent
+        run: compbio-agent demo

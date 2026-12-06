@@ -1,20 +1,44 @@
 ---
 name: palmetto-session-access
-description: "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for session access."
+description: "Verify and reuse an existing authenticated SSH ControlMaster session for Clemson Palmetto without initiating unattended password or MFA logins."
 ---
 
 # Palmetto Session Access
 
-## Existing-session access
+## Noninteractive ControlMaster Check
 
-Obtain the configured SSH host alias and control-socket setting from the user or deployment configuration; this skill supplies neither. Before a remote command or transfer, perform a noninteractive local master check using those settings. Reuse only a verified existing authenticated master; disable password prompts and creation of a new master. If no reusable session exists, stop and ask the user to establish it locally. Never initiate a password or multifactor login from an unattended agent.
+Obtain the SSH host alias (`<host-alias>`) and control-socket path (`<control-socket>`) from explicit user or deployment configuration. Before every remote command or file transfer, verify that an authenticated SSH master is already running:
 
-A dead socket must not fall through to a fresh connection. Authentication, multifactor, permission, DNS and connection failures are stopping conditions, not invitations to retry repeatedly. Any sandbox-specific retry must reuse the existing session and follow the current host/user authorization policy. Resolve input/output paths and symlinks against explicitly configured roots; a path inside a permitted root grants no additional mutation authority.
+```sh
+# 1. Check preferred control socket (never prompt or open a new login)
+ssh -S <control-socket> -o BatchMode=yes -o NumberOfPasswordPrompts=0 -O check <host-alias>
 
-## Configurable execution boundary
+# 2. Read-only health check reusing the verified master (cannot fall through)
+ssh -S <control-socket> -o BatchMode=yes -o NumberOfPasswordPrompts=0 \
+  -o ControlMaster=no -o ProxyCommand=/usr/bin/false <host-alias> hostname
 
-This optional profile contains site-use instructions only. Supply host, reusable-session settings, account, partition/QOS, executable/container, read roots, output root, caches, thread limits and resources through explicit current configuration. No user/account/host paths, historical results, native wrapper or credentials are bundled. Check the current site documentation and host policy before use.
+# 3. Authorized SCP transfer reusing the same verified socket
+scp -o BatchMode=yes -o NumberOfPasswordPrompts=0 \
+  -o ControlMaster=no -o ProxyCommand=/usr/bin/false \
+  -o ControlPath=<control-socket> <local-file> <host-alias>:<remote-dest>
+```
 
-Stage in a new authorized attempt directory; direct temporary files, package/JIT/plotting caches and container state there. Do not modify shared runtimes, scientific source inputs or a skills release. Run compute only inside an authorized allocation. Record input/output hashes, exact settings and actual warnings/errors. Check process exit, expected native artifacts, keyed identity/values and scientific scope independently. No install, paid service, weight download, new login, job submission or cancellation is authorized merely by reading this profile.
+If a configured default socket is used instead of an explicit `-S` path, run the same `-O check` and reuse flags without `-S` / `ControlPath`.
+
+## Boundary and Stopping Rules
+
+| Observed condition | Required action |
+| --- | --- |
+| `Master running` | Proceed only with read-only checks or explicitly authorized actions |
+| Missing/inactive socket | Stop and ask the user to run `ssh <host-alias>` locally and complete Duo/MFA |
+| Sandbox `Control socket connect: Operation not permitted` | Retry once through the host's approved local-execution path if policy permits |
+| Auth, Duo, DNS, permission, or repeated socket failure | Stop immediately and report the exact error; never start a fresh login or ask for credentials |
+| Command timeout during submission/write | Do not blindly retry; inspect the remote intent/receipt and scheduler state first |
+
+## Path and Authorization Discipline
+
+- Resolve all remote input/output paths and symlinks against explicitly configured readable and writable roots; read access to a directory never implies write or deletion authority.
+- Keep long scientific or server processes inside Slurm allocations rather than tied to a blocking SSH command.
+- Keep read-only checks (`squeue`, `sacct`, log inspection) distinct from state-changing actions (`sbatch`, `scancel`, file edits, package installs), which require explicit authorization.
 
 [Usage and qualification](../../../../../USAGE.md) · [Sources and attribution](../../../../../citations/by-skill/palmetto-session-access.md)

@@ -1,28 +1,12 @@
 # Changelog
 
-## 0.3.1
+## 0.5.0
 
-- Bind optional Slurm node constraints into reviewed scientific plans for engine and hardware compatibility.
-- Require observed owned-process GPU work when verifying GPU jobs; retain unknown telemetry as unconfirmed.
+- **Retrieval & context architecture:** Zero-dependency field-weighted BM25/IDF ranking across `462` SHA-256-pinned skills (`372` scientific across `35` workflows + `90` operational), compound/hyphen normalization, `find_workflows` lookup, KV-cache-stable static system prompt, Markdown dynamic context sections, 65K+ context scaling (`max_prompt_chars=192000`, `max_tokens=8192`), and rolling `Project Brief` compaction.
+- **Interactive terminal UX:** Live SSE token streaming, distinct bold-cyan `You ›` / bold-green `CompBio` terminal styling with `--no-color`/`NO_COLOR` fallback, plain-Unicode math/LaTeX cleanup, human-readable Plan Summary Cards, and zero-LLM local REPL commands including host-only `/approve <id>` (with explicit `yes/no` confirmation) and `/job <job_id>`.
+- **Biophysics toolbelt, workspace files & opt-in public bio APIs:** Local read-only parsers (`inspect_structure`, `inspect_md_log`, `inspect_table`, `inspect_fasta`), AST-sandboxed scientific calculator (`calc`), isolated session workspace folder/script creation (`create_workspace_folder`, `write_workspace_file`) and inline `script_content` job staging, typed workflow recipes (`recipes_dir`, `list_recipes`, `prepare_recipe`), and default-off `fetch_bio_record` across 14 hardcoded public scientific database hosts over IP-pinned TLS.
+- **Slurm & GPU execution safeguards:** Single-pass streaming SHA-256 input staging, `inputs_from_plan` artifact chaining, opt-in `clean_env` isolation, `--dependency=afterok`, `--array`, `--qos`, `--signal`, `log_checks`, read-only `check_cluster_resources`/`preflight_check`, NFS readback retry/backoff, and `/proc` descendant-PID GPU SM telemetry compatible across `A100` (baseline), `H100`, and `H200` hardware.
 
-## 0.3.0
+## Initial Public Release
 
-- Submit reviewed scientific scripts to native Slurm with staged input hashes, configurable resources, and exact-plan approval.
-- Read plan-linked job logs and verify native completion receipts and declared output checks.
-- Add OpenMM minimization and state-readback examples, plus an owned-process GPU activity watchdog.
-
-## 0.2.1
-
-- Connect to the scientific library’s `skills/` layout and refresh both catalog pins.
-- Update scientific handoff links while retaining operational skills in `skills/` and Python code in `src/compbio_agent/`.
-
-## 0.2.0
-
-- Bundle 58 portable execution skills and 32 optional Clemson Palmetto profiles with their citations and supporting guides.
-- Retrieve scientific methods from the separate 353-entry CompBio Skills catalog.
-- Verify both catalog pins independently and resolve each skill within its owning repository.
-- Link scientific, execution, and site guidance through the task workflow maps.
-
-## 0.1.0
-
-Initial release with a LangGraph conversation controller, local Gemma transport, version-pinned skill retrieval, scoped text evidence, exact operator approval, mock and Slurm scheduler modes, and an offline example.
+- Establish the local-first LangGraph research assistant for stock Gemma 4 31B Instruct with version-pinned skill catalogs (`skills/execution/` and optional `skills/sites/palmetto/`), scoped read-only workspace inspection, sealed Slurm job planning with exact host-side approval, and an offline `compbio-agent demo` walkthrough.

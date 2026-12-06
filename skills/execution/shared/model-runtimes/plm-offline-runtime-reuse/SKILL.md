@@ -1,20 +1,35 @@
 ---
 name: plm-offline-runtime-reuse
-description: "Reuse cached protein model assets in a compatible environment with explicit offline loading, package versions and bounded smoke tests."
+description: "Reuse cached protein language model weights (ESM-2, ESM3, ProtT5, SaProt) offline with explicit namespace isolation, dtype pinning, and bounded forward-pass verification."
 ---
 
-# Offline runtime reuse
+# Offline Protein Language Model Runtime Reuse
 
-1. Inspect the documented loader, package namespace, CUDA requirements and weight format for the selected checkpoint.
-2. Use an isolated task output folder and offline loading when assets are cached. Record code paths, versions, dtype and required special dependencies.
-3. Start with a small input, verify output structure and preserve original cache metadata. Distinguish tokenizer readiness from full inference and from task accuracy.
+## Offline Environment Verification and Smoke Probe
 
-Inspect actual imported module origins for namespace shadowing, checkpoint/tokenizer identity and requested-mode compatibility before using an offline runtime. Process-local asset redirection or existing weights is not a general loader guarantee; source assets remain read-only. No previous forward or loader result is bundled.
+Prevent compute-node network calls by forcing offline cache mode, verifying the imported package origin (keeping `fair-esm` and newer `esm` SDK namespaces in separate environments), and running a tiny bounded forward pass:
 
-Read the [model guide](../../../../references/guide-57e12f75ff7309b6.md) to choose a matching objective and input contract.
+```sh
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TORCH_HOME="${SCRATCH:-/tmp}/torch-cache"
+python -c "
+import torch, transformers
+print('torch:', torch.__version__, 'cuda:', torch.cuda.is_available(), 'transformers:', transformers.__version__)
+"
+```
 
-## Scope and reuse decisions
+Read the [model guide](../../../../references/guide-57e12f75ff7309b6.md) to match model family, tokenization (e.g., SaProt structure-aware 3Di tokens vs sequence-only ESM-2/ProtT5), and objective.
 
-Keep fair-esm and the newer esm SDK namespaces separate in compatible environments. The historical ESM3 profile records process-local bindings of both pretrained-builder and tokenizer-side data roots to cached assets; this is a documented attempt, not a portable loader guarantee. Inspect the selected loader and tokenizer paths before use, and prevent a missing cache from silently triggering Hub acquisition. The historical SaProt profile records omitted contact-regression tensors. In the inspected Transformers4.52.4 EsmModel implementation, ordinary forward returns hidden states without calling the separate predict_contacts/contact head. This supports the limited hidden-state export scope; contact prediction needs its own compatible weights and validation.
+## Validation Matrix
+
+| Check | Requirement | Stop / Reject Trigger |
+| --- | --- | --- |
+| Namespace & origin | Print `mod.__file__` and version for `esm`/`transformers`/`torch` | `fair-esm` vs `esm` shadowing in same venv |
+| Offline cache binding | Local weight & tokenizer directories read-only; `local_files_only=True` | Silent HuggingFace Hub fetch attempt on compute node |
+| Output tensor sanity | Finite embeddings/logits (`torch.isfinite(out).all()`), expected `(B, L, D)` shape & dtype (`fp16`/`bf16`/`fp32`) | `NaN` activations, truncated sequence without warning, or missing contact-regression head treated as full contact prediction |
+| Device proof | Confirm actual GPU forward pass when GPU allocated | Treating weight load or VRAM allocation as completed inference |
+
+## Scope and Reuse Decisions
+
+Inspect omitted heads explicitly (for example, `EsmModel` hidden-state export does not invoke a separate contact head without compatible weights). Tokenizer readiness, forward-pass execution, and downstream predictive accuracy are distinct claims.
 
 [Usage and qualification](../../../../USAGE.md) · [Sources and attribution](../../../../citations/by-skill/plm-offline-runtime-reuse.md)

@@ -1,20 +1,23 @@
 ---
 name: palmetto-rna-secondary-structure-ensemble
-description: "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for rna secondary structure ensemble."
+description: "Palmetto CPU batch profile for thermodynamic RNA folding, partition-function base-pair probability matrices, and ensemble clustering."
 ---
 
-# Palmetto Rna Secondary Structure Ensemble
+# Palmetto RNA Secondary Structure Ensemble
 
-## Domain handoff
+## Palmetto Resource Profile
 
-Use this site profile for the following task boundary: Run authorized CPU rna secondary structure and ensembles pilots on Palmetto with configured workspace-only writes and protected workflows.
+- **Compute tier:** CPU-only (`work1`)
+- **Typical sizing:** 4–16 CPUs, 8–64 GiB RAM (partition-function matrices scale as $O(L^2)$–$O(L^3)$), 1–6 h; use `--array=0-(N-1)%10` for transcript panels
+- **Staging & isolation:** Pin thermodynamic parameter set (e.g., Turner 2004, temperature `37 °C`), ViennaRNA/LinearPartition binary version, and scratch workspace.
 
-First apply the matching scientific interpretation skill and portable execution contract. Declare exact input identities/representations and the native operations actually needed. For a readback-only request, inspect existing supplied artifacts instead of launching a new end-to-end computation. Check current package/API/format versions and CPU instruction/device compatibility; an environment failure is not an invalid scientific input. Keep scientific objects and source data immutable and write only new attempt outputs.
+## Output Verification & Stop Conditions
 
-## Configurable execution boundary
+- **Required checks:** Verify finite MFE and ensemble free energy (`kcal/mol`), symmetric base-pair probability matrix (`0 <= P_ij <= 1`, row sums `<= 1`), and exact sequence-length parity.
+- **Stop / reject:** Stop on `OOM` from unbounded long-RNA folding (`L > 3000` nt without windowing) or mismatched temperature/energy parameters.
 
-This optional profile contains site-use instructions only. Supply host, reusable-session settings, account, partition/QOS, executable/container, read roots, output root, caches, thread limits and resources through explicit current configuration. No user/account/host paths, historical results, native wrapper or credentials are bundled. Check the current site documentation and host policy before use.
+## Site Playbooks
 
-Stage in a new authorized attempt directory; direct temporary files, package/JIT/plotting caches and container state there. Do not modify shared runtimes, scientific source inputs or a skills release. Run compute only inside an authorized allocation. Record input/output hashes, exact settings and actual warnings/errors. Check process exit, expected native artifacts, keyed identity/values and scientific scope independently. No install, paid service, weight download, new login, job submission or cancellation is authorized merely by reading this profile.
+Apply [Palmetto Slurm Jobs](../../../sites/jobs/palmetto-slurm-jobs/SKILL.md) for `#SBATCH` preflight, CPU-before-GPU dependency chaining, and the 1,200 s GPU watchdog, and [Palmetto Result Handoff](../../../sites/results/palmetto-result-handoff/SKILL.md) for `sacct`, SHA-256 digests, and NFS readback handling.
 
 [Usage and qualification](../../../../../USAGE.md) · [Sources and attribution](../../../../../citations/by-skill/palmetto-rna-secondary-structure-ensemble.md)

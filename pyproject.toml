@@ -4,14 +4,23 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "compbio-agent"
-version = "0.3.1"
+version = "0.5.0"
 description = "A LangGraph assistant for computational biophysics and bioinformatics"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
-dependencies = ["langgraph==1.2.22", "langsmith>=0.16.3,<1"]
+dependencies = ["langgraph>=1.2,<2"]
 classifiers = ["Programming Language :: Python :: 3 :: Only", "Operating System :: POSIX"]
+
+[project.urls]
+Homepage = "https://github.com/cosmicprawin-ux/compbio-agent"
+Repository = "https://github.com/cosmicprawin-ux/compbio-agent"
+Documentation = "https://github.com/cosmicprawin-ux/compbio-agent/blob/main/docs/README.md"
+Issues = "https://github.com/cosmicprawin-ux/compbio-agent/issues"
+
+[project.optional-dependencies]
+tracing = ["langsmith>=0.14,<1"]
 
 [project.scripts]
 compbio-agent = "compbio_agent.cli:main"

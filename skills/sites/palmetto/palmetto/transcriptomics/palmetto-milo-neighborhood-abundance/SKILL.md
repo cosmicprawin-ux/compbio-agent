@@ -1,20 +1,23 @@
 ---
 name: palmetto-milo-neighborhood-abundance
-description: "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for milo neighborhood abundance."
+description: "Palmetto CPU profile for kNN graph neighborhood differential-abundance testing (`miloR`/`pertpy`) across biological replicates."
 ---
 
 # Palmetto Milo Neighborhood Abundance
 
-## Domain handoff
+## Palmetto Resource Profile
 
-Use this site profile for the following task boundary: Submit and inspect an isolated CPU milo donor-aware neighborhood abundance on Palmetto while preserving configured workspace boundaries and source inputs.
+- **Compute tier:** CPU-only (`work1`)
+- **Typical sizing:** 4–8 CPUs, 32–96 GiB RAM, 30–180 min walltime (0 GPUs)
+- **Staging & isolation:** Freeze the integrated kNN/PCA representation and biological-replicate metadata before constructing neighborhoods; isolate R/Python caches in scratch.
 
-First apply the matching scientific interpretation skill and portable execution contract. Declare exact input identities/representations and the native operations actually needed. For a readback-only request, inspect existing supplied artifacts instead of launching a new end-to-end computation. Check current package/API/format versions and CPU instruction/device compatibility; an environment failure is not an invalid scientific input. Keep scientific objects and source data immutable and write only new attempt outputs.
+## Output Verification & Stop Conditions
 
-## Configurable execution boundary
+- **Required checks:** Record graph parameters (`k`, `d`, `prop`), neighborhood-size distribution (target median `~5× N_samples`), SpatialFDR finiteness, and replicate-level design formula.
+- **Stop / reject:** Reject DA claims lacking biological replicate labels, SpatialFDR correction, or neighborhood-size diagnostic checks.
 
-This optional profile contains site-use instructions only. Supply host, reusable-session settings, account, partition/QOS, executable/container, read roots, output root, caches, thread limits and resources through explicit current configuration. No user/account/host paths, historical results, native wrapper or credentials are bundled. Check the current site documentation and host policy before use.
+## Site Playbooks
 
-Stage in a new authorized attempt directory; direct temporary files, package/JIT/plotting caches and container state there. Do not modify shared runtimes, scientific source inputs or a skills release. Run compute only inside an authorized allocation. Record input/output hashes, exact settings and actual warnings/errors. Check process exit, expected native artifacts, keyed identity/values and scientific scope independently. No install, paid service, weight download, new login, job submission or cancellation is authorized merely by reading this profile.
+Apply [Palmetto Slurm Jobs](../../../sites/jobs/palmetto-slurm-jobs/SKILL.md) for `#SBATCH` preflight, CPU-before-GPU dependency chaining, and the 1,200 s GPU watchdog, and [Palmetto Result Handoff](../../../sites/results/palmetto-result-handoff/SKILL.md) for `sacct`, SHA-256 digests, and NFS readback handling.
 
 [Usage and qualification](../../../../../USAGE.md) · [Sources and attribution](../../../../../citations/by-skill/palmetto-milo-neighborhood-abundance.md)

@@ -1,33 +1,40 @@
 ---
 name: structure-runtime-and-parameter-provenance
-description: "Check structure-model code, checkpoint, chemical dictionary, MSA/template assets and execution environment as a compatible release."
+description: "Audit structure-prediction and docking runtimes, checkpoints, chemical dictionaries, MSA/template provenance, and strict pose-recovery metrics."
 ---
 
-Installed environment and source revisions, model/checkpoint inventory, parameter terms, feature/data pipeline settings and resource plan.
+# Structure Runtime and Parameter Provenance
 
-1. Resolve the model family/version and compatible input/feature schema, then inspect exact runtime versions and parameter hashes.
-2. Separate CPU alignment, database/index preparation and feature conversion from GPU inference; reuse only caches bound to compatible sequence, chemistry and configuration.
-3. Confirm actual readiness levels independently: imports, weight loading, GPU placement, forward pass, export/readback and scientific endpoint validation.
-4. Preserve seeds, numerical/kernel settings, runtime receipts and original artifacts; check owned GPU work rather than treating allocated memory as computation.
+## Pre-Inference Audit and Pose-Recovery Check
 
-## Model and runtime details
+Separate CPU MSA/template/chemical-dictionary preparation from GPU inference. Freeze model commit/version, checkpoint SHA-256, template date cutoff, and random seeds before running:
 
-[public source metadata](../../../../citations/by-skill/structure-runtime-and-parameter-provenance.md) for architecture, release differences, examples and the tested boundary.
+```sh
+# 1. Record input & checkpoint identity (CPU stage)
+sha256sum input.json input.fasta > INPUTS.sha256
 
-The initial documentation wave did not establish a separate forward pass. The linked later receipts separately record CPU featurization/config audit and a reduced ten-residue ESMFold2 full-release H100 forward/PDB export (one loop, one diffusion sample,16steps). That engineering profile is not default-quality inference, accuracy validation or current-host readiness.
+# 2. Strict pose-recovery contract check (RMSD < cutoff; reject NaN/bool/negative)
+python -c "
+import json, math
+rec = json.load(open('pose_summary.json'))
+rmsd, cutoff = rec['rmsd_angstrom'], rec['cutoff_angstrom']
+assert not isinstance(rmsd, bool) and math.isfinite(rmsd) and rmsd >= 0.0
+assert not isinstance(cutoff, bool) and math.isfinite(cutoff) and cutoff > 0.0
+print('recovered:', rmsd < cutoff, 'rmsd_A:', rmsd, 'cutoff_A:', cutoff)
+"
+```
 
-Public code and model-weight terms may differ. Installation does not authorize new downloads, gated terms or paid services. Use existing local resources within the current task authorization.
+## Provenance and Acceptance Table
 
-### Portable contract checker
+| Dimension | Required Record | Stop / Reject Trigger |
+| --- | --- | --- |
+| Model & weights | Exact model family (`AF3`, `Boltz-2`, `Chai-1`, `ESMFold`, `Vina`, `HADDOCK3`), version, checkpoint hash | Unversioned weights or mismatched input JSON/YAML dialect |
+| Temporal cutoffs | Record training cutoff, template-date cutoff, and database snapshot separately | Treating a date-only split as proof of chemical/sequence novelty |
+| CPU vs GPU split | Run MSA/template search (MMseqs2/Jackhmmer/HHblits) on CPU; inference on GPU | Holding GPU allocation during >20 min CPU database searches |
+| Pose recovery | Strict `RMSD < cutoff` (e.g., `< 2.0 Å`), finite non-negative float, receptor-frame alignment | `RMSD == cutoff` counted as pass, boolean/NaN values, or ligand-only fit |
 
-Apply the identity, field-type, finiteness and output-schema checks with a separately selected compatible implementation. Metadata validation does not calculate molecular geometry, run a predictor, certify chemical identity or establish scientific accuracy. Missing manifest fields are incompatibilities to resolve.
+## Model and Runtime Details
 
-Pose summaries require finite, nonnegative RMSD values and a finite, positive caller-declared cutoff in angstroms; boolean values are invalid. Recovery uses the strict convention `RMSD < cutoff`: zero RMSD passes a positive cutoff, while an RMSD exactly at the cutoff does not. Invalid numeric inputs are rejected before ranked or oracle summaries.
-
-## Scope and reuse decisions
-
-Treat checkpoint training cutoff, query template cutoff and actual database snapshot as separate dates. Bind role/sample/input hashes, chemistry, checkpoint, search/template provenance and output schema before cache reuse. Preserve all ranked candidates and selection reason; absent identity fields are incompatibilities to resolve, not permission to invent metadata.
-
-When carrying a published comparison, retain its exact model release/commit and protein-plus-ligand similarity/task-subset definitions. A date-only holdout is not proof of chemical independence and an old benchmark rank is not a newer release's qualification. These are source-specific reproducibility details, not universal biological eligibility filters.
+See [public source metadata](../../../../citations/by-skill/structure-runtime-and-parameter-provenance.md) for architecture notes and upstream license boundaries. Preserve all ranked candidates and ranking criteria; missing manifest fields are incompatibilities to resolve, never metadata to invent.
 
 [Usage and qualification](../../../../USAGE.md) · [Sources and attribution](../../../../citations/by-skill/structure-runtime-and-parameter-provenance.md)

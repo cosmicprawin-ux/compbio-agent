@@ -1,19 +1,43 @@
 ---
 name: endpoint-binding-energy-execution
-description: "Prepare, run when authorized, and audit version-bound Amber MMPBSA.py or pinned gmx_MMPBSA endpoint workflows with explicit inputs, frame identity, generated writes and output semantics."
+description: "Prepare, execute when authorized, and audit version-bound Amber MMPBSA.py or gmx_MMPBSA endpoint binding-energy workflows with strict environment isolation and output verification."
 ---
 
-# Execute or audit an endpoint binding-energy workflow
+# Execute or Audit an Endpoint Binding-Energy Workflow
 
-Start by choosing the requested mode: read-only archive review; configuration generation; native serial calculation; or explicitly supported native parallel calculation. Inspect an existing result without re-running it. `-make-mdins` and output rewriting write files even when no native energy evaluation is requested.
+Require the [scientific endpoint decision receipt](https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/molecular-dynamics/04-estimate-thermodynamics-or-kinetics/endpoint-mmpbsa-mmgbsa-review/SKILL.md), frozen topology/trajectory hashes, and exact installed tool versions (`MMPBSA.py` vs `gmx_MMPBSA`) before running.
 
-Require the [scientific endpoint decision receipt](https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/molecular-dynamics/04-estimate-thermodynamics-or-kinetics/endpoint-mmpbsa-mmgbsa-review/SKILL.md), the input identities and the target program's version-specific interface before running. Amber 2026 manual semantics and gmx_MMPBSA v1.6.3 documentation are separate contracts. Reconcile the actual installed version rather than treating the archived Amber24 evidence as Amber2026 compatibility.
+## Environment Isolation and Execution Snippet
 
-1. Freeze a manifest containing topology/parameter and ordered trajectory hashes, species atom maps/masks, exact frame selection, solvent/entropy choices and intended output names. Record `AMBERHOME`, resolved tool versions and solver dependencies only when observed. Do not infer availability from source documentation.
-2. Work in a fresh writable run directory with immutable source inputs referenced or staged under an approved copy policy. Topology preparation, trajectory extraction, generated MDINs, logs, temporary trajectories and result rewriting all produce files. Read-only archives must stay read-only. Reserve space for retained intermediates, especially pairwise decomposition.
-3. Use the [public source metadata](../../../../citations/by-skill/endpoint-binding-energy-execution.md). Review generated native inputs and guessed masks before a full run. A configuration-only command is not a native smoke test. No engine was invoked to qualify this documentation.
-4. Collect command, environment/version evidence, exit status, stdout/stderr, final statistics, frame-energy CSV, generated inputs and warnings. An exit code or final file alone is insufficient: compare expected versus observed frames, component identities/units and chemical selections. Keep failed intermediates and the first failed native output.
-5. For an authorized MPI run, first establish serial correctness for the same inputs and verify the compatible MPI executable/runtime. Amber2026 documents `MMPBSA.py.MPI`; neither its installation nor Palmetto scaling has been demonstrated here. No gmx parallel command is prescribed from an unverified serial CLI source.
-6. Report the exact mode and evidence: archive arithmetic/configuration qualification/native completion/scientific interpretation are different outcomes. Return missing dependencies or incompatible flags as unresolved, preserving earlier results rather than overwriting them.
+Always isolate Amber's Python runtime from external virtual environments to avoid mixed-NumPy or `parmed` import failures:
+
+```sh
+# Required before loading Amber module for MMPBSA.py
+unset PYTHONPATH PYTHONHOME VIRTUAL_ENV
+export PYTHONNOUSERSITE=1
+
+# 1. Inspect installed version and verify atom-count parity first
+MMPBSA.py --version
+cpptraj -p complex.prmtop -y traj.nc -tl
+
+# 2. Authorized serial run inside fresh attempt directory (avoid -make-mdins unless editing inputs)
+MMPBSA.py -O -i mmpbsa.in \
+  -sp solvated.prmtop -cp complex.prmtop -rp receptor.prmtop -lp ligand.prmtop \
+  -y prod.nc -o FINAL_RESULTS_MMPBSA.dat -eo FINAL_RESULTS_MMPBSA.csv
+```
+
+## Sanity Checks and Contract Table
+
+| Check | Expected condition | Stop / Reject trigger |
+| --- | --- | --- |
+| Mode selection | Read-only archive audit vs `-make-mdins` vs serial/MPI run | Do not run `-make-mdins` on read-only review (writes files) |
+| Atom-count & mask parity | `N(complex) == N(receptor) + N(ligand)` with matching charge/radii (`PBRadii`) | Mismatched atom counts, wrong `igb`/radii pair, or stripped cofactors/ions |
+| Frame sampling | Subsampled independent frames (`interval` > correlation time), exact `startframe`/`endframe` | Single-frame or un-imaged broken-molecule trajectories |
+| Energetic sanity | Finite `DELTA TOTAL` (typically `-5` to `-60` kcal/mol for drug-like complexes), `Std. Dev.` reported | `NaN`, `***`, huge `+1000` kcal/mol clashes, or missing PB/GB convergence |
+
+## Scope and Reuse Decisions
+
+- Single-trajectory MM/PBSA or MM/GBSA estimates ignore large conformational reorganization unless three-trajectory or explicit entropy (`nmode`/`QH`/`IE`) terms are validated; do not equate endpoint scores with absolute experimental binding free energy.
+- Reconcile installed AmberTools/Amber versions explicitly (Amber 24 vs Amber 2026 vs `gmx_MMPBSA` v1.6.3 have distinct defaults and flags).
 
 [Usage and qualification](../../../../USAGE.md) · [Sources and attribution](../../../../citations/by-skill/endpoint-binding-energy-execution.md)

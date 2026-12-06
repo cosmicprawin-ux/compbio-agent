@@ -1,25 +1,43 @@
 ---
 name: generated-ligand-artifact-intake
-description: "Inspect and bind existing generated-ligand files to exact chemistry, model/conditioning provenance, coordinate frames, stage IDs and complete attempt counts before downstream scientific review."
+description: "Audit small-molecule ligand files (SDF, MOL2, PDBQT, SMILES) for chemical sanitization, protonation, stereochemistry, conformer geometry, and receptor-frame docking readback."
 ---
 
-# Intake generated-ligand artifacts
+# Generated Ligand Artifact Intake
 
-Use for an existing generation/design export, including graph-only molecules and pocket-conditioned 3D candidates. Produce an auditable intake receipt; this portable contract does not launch inference, install software, download weights or make a scientific selection.
+## Chemistry Sanitization and Docking-Prep Check
 
-Read [the evidence contract](../../../../references/guide-ab7b42e42ac17405.md) for fields and failure handling. Treat input files as immutable. Work only in a separately authorized output location using existing compatible readers; preserve raw bytes and record hashes before any conversion. Do not unpickle or execute untrusted model exports for inspection; use a safe documented export or flag the unsupported format.
+Preserve raw input bytes (`.sdf`, `.mol2`, quoted isomeric SMILES, or exact PubChem CID) alongside every prepared `.pdbqt` file. Verify sanitization, formal charge, stereocenters, and finite 3D coordinates before docking or pose comparison:
 
-1. Identify attempt/run/sample IDs, intended count, output paths/digests and record boundaries. Reconcile attempted, emitted, parsed, reconstructed, invalid, duplicate, filtered and selected records, allowing explicit unknown stages. Missing outputs or logs are missing evidence, not zero failures. Count molecular states, conformers/poses and runs separately.
-2. Bind generator/code revision, checkpoint identity when supplied, resolved parameters/seed, conditioning inputs and preprocessing, split/training/reference provenance and any oracle used during optimization. Record unknowns. Do not manufacture model provenance from a folder name or infer training independence from a dataset title.
-3. Read back exact chemical graph/state and coordinates when applicable. Record toolkit/version, parsing/sanitization outcomes, fragments, bond orders, formal charge, isotopes and stereo (defined, undefined, and coordinate-inferred where supported). Preserve the supplied graph and each standardized derivative with an explicit transformation ledger and parent ID. A PDB/coordinate-only export without authoritative bond orders is insufficient for exact graph acceptance.
-4. Bind target/receptor state, chains/residues, waters/cofactors/metals and pocket definition. Record coordinate units/frame, original-to-centered and other transforms with direction/convention, atom correspondence and supported conditioning selectors. Test finite coordinates and frame correspondence using declared mappings; if unresolved, hold spatial comparisons while preserving supported graph-only intake. A ligand-only alignment cannot certify a receptor-frame pose.
-5. Keep raw generated, reconstructed, minimized, rescored and redocked artifacts separate, with parent/child IDs and stage-specific scores. Bind score name, units, direction, software/model and endpoint, plus failures and rank-selection rule. A missing score is not zero and a Vina score is not a measured Kd. Keep native rank alongside any retrospective reference-based rank.
-6. Return accepted aspects, rejected records, quarantined/unsupported artifacts, unknown fields and downstream restrictions. `INTAKE COMPLETE` means provenance/readback sufficient for its declared use; it does not mean chemically plausible, independent, synthesizable or experimentally active. Provide separate `INCOMPLETE`/`UNSUPPORTED` reasons where evidence is missing. Keep files available for later scientific review rather than repairing them silently.
+```sh
+# RDKit chemistry & 3D geometry sanity audit (CPU-only)
+python -c "
+from rdkit import Chem
+import math
+mol = Chem.SDMolSupplier('ligand.sdf', removeHs=False)[0]
+assert mol is not None, 'RDKit sanitization failed'
+Chem.SanitizeMol(mol)
+conf = mol.GetConformer()
+coords = [conf.GetAtomPosition(i) for i in range(mol.GetNumAtoms())]
+assert all(math.isfinite(c.x) and math.isfinite(c.y) and math.isfinite(c.z) for c in coords)
+print('atoms:', mol.GetNumAtoms(), 'heavy:', mol.GetNumHeavyAtoms(), 'charge:', Chem.GetFormalCharge(mol), 'smiles:', Chem.MolToSmiles(mol, isomericSmiles=True))
+"
+# Verify PDBQT atom count and Vina score table consistency
+grep -E "^(ATOM|HETATM)" docked.pdbqt | wc -l
+grep -E "^REMARK VINA RESULT:" docked.pdbqt | head -n 5
+```
 
-For same-graph reference pose comparison, require chemically approved stereo-respecting symmetry maps and a receptor-derived frame relation before reporting RMSD. For a new graph, label same-ligand RMSD inapplicable. Scientific plausibility, novelty/diversity, leakage, uncertainty, feasibility and multiobjective prioritization belong in `ligand-design-proposal-review` or a suitable equivalent review.
+## Intake Contract and Sanity Table
 
-Return the receipt and artifact/attempt/chemical-state ledgers with hashes, transformations and limitations. Do not imply execution permission or a particular machine/runtime; a future execution needs its actual authorized environment and site policy.
+| Audit check | Pass criterion | Stop / Reject trigger |
+| --- | --- | --- |
+| Identity & sanitization | Clean RDKit sanitization, single intended component (no stray salts/solvents), preserved stereochemistry | Unspecified chiral centers silently flipped or multi-fragment salt left attached |
+| Protonation & tautomers | Explicit target pH (e.g. `pH 7.4`) protonation state & integer formal charge recorded | Missing hydrogens or contradictory charge between SDF and PDBQT |
+| Same-graph pose RMSD | Symmetry-aware heavy-atom RMSD in receptor frame (typical redocking pass `<= 2.0 Å`) | Computing same-ligand RMSD across different molecular graphs or after ligand superposition |
+| Docking score range | Finite Vina score (e.g. `-16` to `-5` kcal/mol depending on pocket), matching log & PDBQT remarks | Positive/clashing scores (`> 0`), 0-byte PDBQT, or treating docking score as experimental affinity |
 
-Qualification: authored evidence contract and bounded hypothetical checks only; no generator, chemistry engine, job, model or native affinity validation was run.
+## Scope Boundary
+
+`INTAKE COMPLETE` certifies provenance, chemical parsing, and readback integrity only—not synthetic accessibility, ADMET safety, or experimental binding affinity. Keep raw files untouched rather than silently repairing invalid structures.
 
 [Usage and qualification](../../../../USAGE.md) · [Sources and attribution](../../../../citations/by-skill/generated-ligand-artifact-intake.md)

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 726" width="920" height="726" role="img" aria-label="CompBio Agent interactive terminal preview showing colored You and CompBio prompts, live UniProt/PDB/PubChem lookup, workspace folder and script creation, scientific caveats, and a sealed Slurm Plan Summary Card with /approve confirmation.">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .chrome { fill: #161b22; }
+      .border { fill: none; stroke: #30363d; stroke-width: 1.2; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 13.5px; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12.5px; fill: #8b949e; font-weight: 500; }
+      .green-b { fill: #3fb950; font-weight: 700; }
+      .cyan-b { fill: #39c5cf; font-weight: 700; }
+      .cyan { fill: #58d1eb; }
+      .amber { fill: #e3b341; }
+      .amber-b { fill: #e3b341; font-weight: 700; }
+      .text { fill: #e6edf3; }
+      .bold { fill: #f0f6fc; font-weight: 700; }
+      .dim { fill: #8b949e; }
+      .ok { fill: #58a6ff; font-weight: 700; }
+    </style>
+  </defs>
+
+  <!-- Outer window -->
+  <rect x="1" y="1" width="918" height="724" rx="12" ry="12" class="bg"/>
+  <path d="M 1 13 Q 1 1 13 1 L 907 1 Q 919 1 919 13 L 919 38 L 1 38 Z" class="chrome"/>
+  <line x1="1" y1="38" x2="919" y2="38" stroke="#30363d" stroke-width="1"/>
+  <rect x="1" y="1" width="918" height="724" rx="12" ry="12" class="border"/>
+
+  <!-- Window controls & title -->
+  <circle cx="22" cy="20" r="5.5" fill="#ff5f56"/>
+  <circle cx="40" cy="20" r="5.5" fill="#ffbd2e"/>
+  <circle cx="58" cy="20" r="5.5" fill="#27c93f"/>
+  <text x="460" y="24" text-anchor="middle" class="title">compbio-agent · dhfr-1u72</text>
+
+  <!-- Startup banner -->
+  <text x="24" y="66" class="mono">
+    <tspan class="green-b">CompBio</tspan><tspan class="text"> · Computational Biophysics &amp; Bioinformatics Assistant</tspan>
+  </text>
+  <text x="24" y="86" class="mono">
+    <tspan class="text">Session:   </tspan><tspan class="bold">dhfr-1u72</tspan><tspan class="dim"> (new)</tspan>
+  </text>
+  <text x="24" y="106" class="mono">
+    <tspan class="text">Model:     gemma-4-31b-it</tspan><tspan class="dim">  ·  </tspan><tspan class="text">Mode: Slurm</tspan><tspan class="dim">  ·  </tspan><tspan class="text">Skills: 462</tspan>
+  </text>
+  <text x="24" y="126" class="mono">
+    <tspan class="text">Workspace: </tspan><tspan class="cyan">dhfr-project</tspan>
+  </text>
+  <text x="24" y="146" class="mono dim">Type your question below. Use /help for commands or /quit to exit.</text>
+
+  <!-- User Turn 1 -->
+  <text x="24" y="182" class="mono">
+    <tspan class="cyan-b">You › </tspan><tspan class="text">Fetch human DHFR (UniProt P00374, PDB 1U72) and methotrexate (CID 126941),</tspan>
+  </text>
+  <text x="72" y="202" class="mono text">check what needs attention at pH 7.4, and stage a 500-step OpenMM minimization on Slurm.</text>
+
+  <!-- Assistant Turn 1 (Header + Real Tool Steps + Concise Representative Output) -->
+  <text x="24" y="236" class="mono green-b">CompBio</text>
+
+  <text x="36" y="257" class="mono dim">↳ Reading skills: openmm-minimization-equilibration, openmm-system-preparation, slurm</text>
+  <text x="36" y="276" class="mono dim">↳ Fetching pdb (1U72), uniprot (P00374), and pubchem (126941) records…</text>
+  <text x="36" y="295" class="mono dim">↳ Creating folder (scripts)…  ·  Writing files (prepare.py, minimize.py)…</text>
+  <text x="36" y="314" class="mono dim">↳ Preparing sealed Slurm job plans…</text>
+
+  <text x="24" y="346" class="mono bold">Scientific Considerations (pH 7.4)</text>
+  <text x="24" y="366" class="mono">
+    <tspan class="cyan">• </tspan><tspan class="bold">Protonation &amp; cofactors:</tspan><tspan class="text"> Assign His/termini via PDBFixer at pH 7.4; retain MTX + NADPH.</tspan>
+  </text>
+  <text x="24" y="386" class="mono">
+    <tspan class="cyan">• </tspan><tspan class="bold">Caveat:</tspan><tspan class="text"> Standard amber14-all.xml covers protein; MTX/NADPH require ligand params (GAFF).</tspan>
+  </text>
+
+  <text x="24" y="418" class="mono bold">Staged Workflow</text>
+  <text x="24" y="438" class="mono">
+    <tspan class="cyan">• </tspan><tspan class="bold">Prep (dhfr-prep):</tspan><tspan class="text"> </tspan><tspan class="cyan">scripts/prepare.py</tspan><tspan class="text"> (pH 7.4 H-addition, 0.15 M NaCl solvation, 4 CPU).</tspan>
+  </text>
+  <text x="24" y="458" class="mono">
+    <tspan class="cyan">• </tspan><tspan class="bold">Minimize (dhfr-min):</tspan><tspan class="text"> </tspan><tspan class="cyan">scripts/minimize.py</tspan><tspan class="text"> (500-step OpenMM minimization, 1 A100 GPU).</tspan>
+  </text>
+
+  <!-- Sealed Plan Summary Card -->
+  <text x="24" y="492" class="mono amber">┌─ Sealed Plan Summary (NOT submitted; host approval required) ──────────────────────────</text>
+  <text x="24" y="512" class="mono">
+    <tspan class="amber">│ </tspan><tspan class="bold">Plan ID:   </tspan><tspan class="cyan">dc39b4ac97882cb20a2e1abf55fd69e4f1214527496ba9d588eb848417371be3</tspan>
+  </text>
+  <text x="24" y="532" class="mono">
+    <tspan class="amber">│ </tspan><tspan class="bold">Job:       </tspan><tspan class="text">dhfr-min-72309d50b2 (scientific_script, scheduler=slurm)</tspan>
+  </text>
+  <text x="24" y="552" class="mono">
+    <tspan class="amber">│ </tspan><tspan class="bold">Resources: </tspan><tspan class="text">4 CPU | 16 GiB RAM | 30 min | GPUs=a100:1  ·  </tspan><tspan class="bold">Output:</tspan><tspan class="text"> minimized.pdb</tspan>
+  </text>
+  <text x="24" y="572" class="mono">
+    <tspan class="amber">│ </tspan><tspan class="amber-b">To submit from this chat, type: </tspan><tspan class="cyan">/approve dc39b4ac9788</tspan><tspan class="dim">  (asks yes/no confirmation)</tspan>
+  </text>
+  <text x="24" y="592" class="mono amber">└────────────────────────────────────────────────────────────────────────────────────────</text>
+
+  <!-- Host-only /approve interaction -->
+  <text x="24" y="630" class="mono">
+    <tspan class="cyan-b">You › </tspan><tspan class="text">/approve dc39b4ac9788</tspan>
+  </text>
+  <text x="24" y="656" class="mono">
+    <tspan class="amber">Submit this exact sealed plan now? Type "yes" to confirm [y/N]: </tspan><tspan class="bold">yes</tspan>
+  </text>
+  <text x="24" y="684" class="mono">
+    <tspan class="ok">Approved and submitted</tspan><tspan class="dim"> (submitted)  ·  </tspan><tspan class="bold">Job ID: </tspan><tspan class="cyan">1048291</tspan><tspan class="dim">  ·  Track with: /job 1048291</tspan>
+  </text>
+</svg>

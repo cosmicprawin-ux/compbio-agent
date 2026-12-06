@@ -1,20 +1,23 @@
 ---
 name: palmetto-rna-alignment-coordinate-maps
-description: "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for rna alignment coordinate maps."
+description: "Palmetto CPU resource and validation profile for RNA multiple sequence alignment, covariance-model coordinate mapping, and indexing checks."
 ---
 
-# Palmetto Rna Alignment Coordinate Maps
+# Palmetto RNA Alignment Coordinate Maps
 
-## Domain handoff
+## Palmetto Resource Profile
 
-Use this site profile for the following task boundary: Run authorized CPU rna alignment and coordinate maps pilots on Palmetto with configured workspace-only writes and protected workflows.
+- **Compute tier:** CPU-only (`work1`)
+- **Typical sizing:** 4–8 CPUs, 8–32 GiB RAM, 30–120 min walltime; use `--array=0-(N-1)%10` across independent RNA families
+- **Staging & isolation:** Stage FASTA/Stockholm/CM inputs in `${SCRATCH:-/tmp}` attempt directories; keep Rfam/reference databases read-only.
 
-First apply the matching scientific interpretation skill and portable execution contract. Declare exact input identities/representations and the native operations actually needed. For a readback-only request, inspect existing supplied artifacts instead of launching a new end-to-end computation. Check current package/API/format versions and CPU instruction/device compatibility; an environment failure is not an invalid scientific input. Keep scientific objects and source data immutable and write only new attempt outputs.
+## Output Verification & Stop Conditions
 
-## Configurable execution boundary
+- **Required checks:** Verify 1-based vs 0-based coordinate convention, exact ungapped sequence recovery from aligned columns, valid nucleotide alphabet (`A/C/G/U/T/N/-`), and SHA-256 output maps.
+- **Stop / reject:** Reject coordinate maps with off-by-one shifts, silently dropped modified bases, or mismatched sequence IDs.
 
-This optional profile contains site-use instructions only. Supply host, reusable-session settings, account, partition/QOS, executable/container, read roots, output root, caches, thread limits and resources through explicit current configuration. No user/account/host paths, historical results, native wrapper or credentials are bundled. Check the current site documentation and host policy before use.
+## Site Playbooks
 
-Stage in a new authorized attempt directory; direct temporary files, package/JIT/plotting caches and container state there. Do not modify shared runtimes, scientific source inputs or a skills release. Run compute only inside an authorized allocation. Record input/output hashes, exact settings and actual warnings/errors. Check process exit, expected native artifacts, keyed identity/values and scientific scope independently. No install, paid service, weight download, new login, job submission or cancellation is authorized merely by reading this profile.
+Apply [Palmetto Slurm Jobs](../../../sites/jobs/palmetto-slurm-jobs/SKILL.md) for `#SBATCH` preflight, CPU-before-GPU dependency chaining, and the 1,200 s GPU watchdog, and [Palmetto Result Handoff](../../../sites/results/palmetto-result-handoff/SKILL.md) for `sacct`, SHA-256 digests, and NFS readback handling.
 
 [Usage and qualification](../../../../../USAGE.md) · [Sources and attribution](../../../../../citations/by-skill/palmetto-rna-alignment-coordinate-maps.md)

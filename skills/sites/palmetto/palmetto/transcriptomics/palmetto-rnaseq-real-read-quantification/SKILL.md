@@ -1,20 +1,23 @@
 ---
 name: palmetto-rnaseq-real-read-quantification
-description: "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for rnaseq real read quantification."
+description: "Palmetto CPU batch profile for pseudoalignment/alignment quantification (`salmon quant`, `featureCounts`, `STAR --quantMode`) on real sequencing reads."
 ---
 
-# Palmetto Rnaseq Real Read Quantification
+# Palmetto RNA-seq Real Read Quantification
 
-## Domain handoff
+## Palmetto Resource Profile
 
-Use this site profile for the following task boundary: Run authorized CPU experimental rna-seq read quantification pilots on Palmetto with configured workspace-only output and protected workflows.
+- **Compute tier:** CPU-only (`work1`)
+- **Typical sizing:** 8–16 CPUs, 16–48 GiB RAM, 30–180 min per sample; shard cohorts via `--array=0-(N-1)%10`
+- **Staging & isolation:** Stage pre-built decoy-aware transcriptome indices read-only; emit per-sample `quant.sf` and `meta_info.json` inside isolated scratch attempt dirs.
 
-First apply the matching scientific interpretation skill and portable execution contract. Declare exact input identities/representations and the native operations actually needed. For a readback-only request, inspect existing supplied artifacts instead of launching a new end-to-end computation. Check current package/API/format versions and CPU instruction/device compatibility; an environment failure is not an invalid scientific input. Keep scientific objects and source data immutable and write only new attempt outputs.
+## Output Verification & Stop Conditions
 
-## Configurable execution boundary
+- **Required checks:** Check library-type inference (`ISR`/`ISF`), percent mapped reads, GC/fragment-length bias logs, and non-zero `num_mapped` across every sample.
+- **Stop / reject:** Reject cohorts where individual array tasks exit `0` with empty `quant.sf` or mismatched reference build.
 
-This optional profile contains site-use instructions only. Supply host, reusable-session settings, account, partition/QOS, executable/container, read roots, output root, caches, thread limits and resources through explicit current configuration. No user/account/host paths, historical results, native wrapper or credentials are bundled. Check the current site documentation and host policy before use.
+## Site Playbooks
 
-Stage in a new authorized attempt directory; direct temporary files, package/JIT/plotting caches and container state there. Do not modify shared runtimes, scientific source inputs or a skills release. Run compute only inside an authorized allocation. Record input/output hashes, exact settings and actual warnings/errors. Check process exit, expected native artifacts, keyed identity/values and scientific scope independently. No install, paid service, weight download, new login, job submission or cancellation is authorized merely by reading this profile.
+Apply [Palmetto Slurm Jobs](../../../sites/jobs/palmetto-slurm-jobs/SKILL.md) for `#SBATCH` preflight, CPU-before-GPU dependency chaining, and the 1,200 s GPU watchdog, and [Palmetto Result Handoff](../../../sites/results/palmetto-result-handoff/SKILL.md) for `sacct`, SHA-256 digests, and NFS readback handling.
 
 [Usage and qualification](../../../../../USAGE.md) · [Sources and attribution](../../../../../citations/by-skill/palmetto-rnaseq-real-read-quantification.md)

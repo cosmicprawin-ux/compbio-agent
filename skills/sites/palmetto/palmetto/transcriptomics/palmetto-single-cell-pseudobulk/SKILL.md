@@ -1,20 +1,23 @@
 ---
 name: palmetto-single-cell-pseudobulk
-description: "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for single cell pseudobulk."
+description: "Palmetto CPU profile for donor/replicate-level pseudobulk count aggregation and DESeq2/edgeR differential-expression testing per cell type."
 ---
 
-# Palmetto Single Cell Pseudobulk
+# Palmetto Single-Cell Pseudobulk
 
-## Domain handoff
+## Palmetto Resource Profile
 
-Use this site profile for the following task boundary: Execute the isolated replicate comparison CPU on Palmetto using recorded runtimes, paths and Slurm constraints.
+- **Compute tier:** CPU-only (`work1`)
+- **Typical sizing:** 2–4 CPUs, 16–64 GiB RAM, 15–60 min walltime (0 GPUs)
+- **Staging & isolation:** Aggregate strictly from integer raw counts (`adata.layers['counts']`) grouped by biological replicate (`donor_id`) and cell type—never treat individual cells as independent replicates.
 
-First apply the matching scientific interpretation skill and portable execution contract. Declare exact input identities/representations and the native operations actually needed. For a readback-only request, inspect existing supplied artifacts instead of launching a new end-to-end computation. Check current package/API/format versions and CPU instruction/device compatibility; an environment failure is not an invalid scientific input. Keep scientific objects and source data immutable and write only new attempt outputs.
+## Output Verification & Stop Conditions
 
-## Configurable execution boundary
+- **Required checks:** Record cells-per-donor-per-celltype counts (enforce minimum cell floor, e.g. `>= 10–20` cells/donor, `>= 3` donors/group), design formula, and finite `log2FC`/`padj` tables.
+- **Stop / reject:** Reject single-cell DE results that pool cells across donors without biological-replicate aggregation or silently fit groups with `< 2` donors.
 
-This optional profile contains site-use instructions only. Supply host, reusable-session settings, account, partition/QOS, executable/container, read roots, output root, caches, thread limits and resources through explicit current configuration. No user/account/host paths, historical results, native wrapper or credentials are bundled. Check the current site documentation and host policy before use.
+## Site Playbooks
 
-Stage in a new authorized attempt directory; direct temporary files, package/JIT/plotting caches and container state there. Do not modify shared runtimes, scientific source inputs or a skills release. Run compute only inside an authorized allocation. Record input/output hashes, exact settings and actual warnings/errors. Check process exit, expected native artifacts, keyed identity/values and scientific scope independently. No install, paid service, weight download, new login, job submission or cancellation is authorized merely by reading this profile.
+Apply [Palmetto Slurm Jobs](../../../sites/jobs/palmetto-slurm-jobs/SKILL.md) for `#SBATCH` preflight, CPU-before-GPU dependency chaining, and the 1,200 s GPU watchdog, and [Palmetto Result Handoff](../../../sites/results/palmetto-result-handoff/SKILL.md) for `sacct`, SHA-256 digests, and NFS readback handling.
 
 [Usage and qualification](../../../../../USAGE.md) · [Sources and attribution](../../../../../citations/by-skill/palmetto-single-cell-pseudobulk.md)

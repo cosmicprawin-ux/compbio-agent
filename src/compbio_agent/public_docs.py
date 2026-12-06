@@ -6,6 +6,7 @@ import hashlib
 from http.client import HTTPSConnection
 from html.parser import HTMLParser
 import ipaddress
+import os
 import socket
 import urllib.parse
 import ssl
@@ -38,16 +39,74 @@ def _public_address(raw: str):
     return check.is_global and not (check.is_multicast or check.is_reserved or check.is_unspecified)
 
 
+def _tls_context() -> ssl.SSLContext:
+    """Create a strict verified TLS context resilient to relocated conda environments."""
+    try:
+        import certifi  # type: ignore
+        cafile = certifi.where()
+        if cafile and os.path.isfile(cafile):
+            return ssl.create_default_context(cafile=cafile)
+    except Exception:
+        pass
+    for system_ca in ("/etc/pki/tls/certs/ca-bundle.crt", "/etc/ssl/certs/ca-certificates.crt", "/etc/ssl/certs/ca-bundle.crt"):
+        if os.path.isfile(system_ca):
+            return ssl.create_default_context(cafile=system_ca)
+    return ssl.create_default_context()
+
+
 class _PinnedHTTPSConnection(HTTPSConnection):
     """Use a validated numeric peer while retaining TLS SNI and hostname checks."""
 
-    def __init__(self, hostname: str, address: str):
-        super().__init__(hostname, 443, timeout=15, context=ssl.create_default_context())
+    def __init__(self, hostname: str, address: str, timeout: int = 15):
+        super().__init__(hostname, 443, timeout=timeout, context=_tls_context())
         self.address = address
         self._create_connection = self._connect_validated_peer
 
     def _connect_validated_peer(self, endpoint, timeout, source_address):
         return socket.create_connection((self.address, endpoint[1]), timeout, source_address)
+
+
+def pinned_https_get(url: str, *, allowed_hosts: frozenset[str], accept: str = "application/json",
+                     max_bytes: int = 1_000_000, allow_query: bool = True,
+                     user_agent: str = "CompBioAgent/0.5") -> dict:
+    """Perform a single IP-pinned, no-redirect, byte-capped HTTPS GET to an allowlisted host."""
+    if not isinstance(url, str) or len(url) > 1600 or any(c.isspace() for c in url):
+        raise PolicyError("Expected a clean public HTTPS URL")
+    parsed = urllib.parse.urlsplit(url)
+    host = (parsed.hostname or "").lower()
+    if (parsed.scheme != "https" or not host or parsed.username or parsed.password
+            or parsed.port not in {None, 443} or parsed.fragment
+            or (not allow_query and parsed.query)
+            or "/../" in parsed.path or "\\" in parsed.path):
+        raise PolicyError("Public API URLs must use HTTPS with no credentials, fragments, or traversal")
+    if host not in {h.lower() for h in allowed_hosts}:
+        raise PolicyError(f"Host is absent from the approved public API allowlist: {host}")
+    addresses = [item[4][0] for item in socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)]
+    if not addresses or any(not _public_address(address) for address in addresses):
+        raise PolicyError("Public API resolved to a non-public destination")
+    target = (parsed.path or "/") + (f"?{parsed.query}" if parsed.query else "")
+    connection = _PinnedHTTPSConnection(host, addresses[0])
+    try:
+        connection.request("GET", target, headers={"User-Agent": user_agent, "Accept": accept})
+        with connection.getresponse() as response:
+            if 300 <= response.status < 400:
+                raise PolicyError("Public API redirects are disabled")
+            if response.status != 200:
+                raise PolicyError(f"Public API HTTP status {response.status}")
+            content_type = response.headers.get_content_type()
+            data = response.read(max_bytes + 1)
+    finally:
+        connection.close()
+    if len(data) > max_bytes:
+        raise PolicyError(f"Public API response exceeds the {max_bytes}-byte limit")
+    return {
+        "source_url": url,
+        "content_type": content_type,
+        "bytes": len(data),
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "retrieved_utc": datetime.now(timezone.utc).isoformat(),
+        "data": data,
+    }
 
 
 def _docs_url(url):

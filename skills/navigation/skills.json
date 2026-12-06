@@ -65,8 +65,7 @@
       "description": "Decide whether an existing scientific run or artifact can answer a new request before repeating work. Use for archive lookup, exact attempt selection, and reuse of completed or partially supported evidence.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Decide whether existing scientific results can be reused",
-        "Scope and reuse decisions"
+        "Decide whether existing scientific results can be reused"
       ],
       "workflow_ids": [],
       "reference_notes": [],
@@ -86,8 +85,7 @@
       "description": "Execute an isolated reproducible R/Bioconductor count-analysis workflow with staged dependencies, exact inputs, negative controls and preserved failures.",
       "material_source_review": "source-verified-revised",
       "search_aliases": [
-        "Reproducible R count analysis",
-        "Scope and reuse decisions"
+        "Reproducible R count analysis"
       ],
       "workflow_ids": [
         "bulk-rnaseq-handoff"
@@ -129,8 +127,7 @@
       "description": "Stage, preflight, execute and audit isolated RNA-seq QC and quantification without conflating tool readiness, synthetic validation and biological evidence.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Reproducible bulk RNA-seq execution",
-        "Scope and reuse decisions"
+        "Reproducible bulk RNA-seq execution"
       ],
       "workflow_ids": [
         "bulk-rnaseq-handoff"
@@ -173,8 +170,7 @@
       "description": "Use typed scientific receipts to resolve an identity, verify a workflow handoff, and cite only matching archive evidence.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Checked scientific handoff",
-        "Scope and reuse decisions"
+        "Checked scientific handoff"
       ],
       "workflow_ids": [],
       "reference_notes": [],
@@ -191,10 +187,12 @@
       "topic": "molecular-dynamics",
       "family": "molecular-dynamics",
       "path": "execution/general-execution/molecular-dynamics/complex-preparation-execution/SKILL.md",
-      "description": "Reproduce and qualify isolated complex-preparation artifacts and failures.",
+      "description": "Prepare and verify protein-ligand or protein-protein MD complex topologies and coordinates with explicit protonation, charge, box, and atom-order checks.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Complete-complex preparation execution contract"
+        "Complete-complex preparation execution contract",
+        "MD complex preparation execution",
+        "GROMACS pdb2gmx grompp Amber tleap OpenMM prep"
       ],
       "workflow_ids": [
         "prepare-complete-md-system"
@@ -238,9 +236,7 @@
       "description": "Plan small public scientific database lookups or documentation collection with explicit access, rate, pagination and storage limits.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Bound public database lookups",
-        "Scope and reuse decisions",
-        "Release-sensitive applicability review (2026-11-29)"
+        "Bound public database lookups"
       ],
       "workflow_ids": [
         "collect-bounded-source-records"
@@ -262,8 +258,7 @@
       "description": "Package source-grounded database documentation and evidence claims with versions, readable locators, rights and reproducible hashes.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Database measurement evidence procedure",
-        "Release-sensitive applicability review (2026-11-29)"
+        "Database measurement evidence procedure"
       ],
       "workflow_ids": [
         "collect-bounded-source-records"
@@ -282,10 +277,12 @@
       "topic": "molecular-dynamics",
       "family": "molecular-dynamics",
       "path": "execution/scientific-workflows/molecular-dynamics/endpoint-binding-energy-execution/SKILL.md",
-      "description": "Prepare, run when authorized, and audit version-bound Amber MMPBSA.py or pinned gmx_MMPBSA endpoint workflows with explicit inputs, frame identity, generated writes and output semantics.",
+      "description": "Prepare, execute when authorized, and audit version-bound Amber MMPBSA.py or gmx_MMPBSA endpoint binding-energy workflows with strict environment isolation and output verification.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Execute or audit an endpoint binding-energy workflow"
+        "Execute or audit an endpoint binding-energy workflow",
+        "MM-PBSA MM-GBSA execution",
+        "Amber MMPBSA.py PYTHONPATH isolation gmx_MMPBSA"
       ],
       "workflow_ids": [
         "audit-free-energy-data"
@@ -373,11 +370,7 @@
       "description": "Run a reproducible isolated fixed external atlas annotation check with pinned runtimes, immutable inputs, native artifact readback and honest scope.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Fixed external atlas annotation",
-        "Freeze inputs and runtime",
-        "Native recipe",
-        "Qualification and handoff",
-        "Typed IO and artifact state"
+        "Fixed external atlas annotation"
       ],
       "workflow_ids": [],
       "reference_notes": [],
@@ -397,11 +390,7 @@
       "description": "Run a reproducible isolated milo donor-aware neighborhood abundance check with pinned runtimes, immutable inputs, native artifact readback and honest scope.",
       "material_source_review": "source-verified-revised",
       "search_aliases": [
-        "Milo donor-aware neighborhood abundance",
-        "Freeze inputs and runtime",
-        "Native recipe",
-        "Qualification and handoff",
-        "Typed IO and artifact state"
+        "Milo donor-aware neighborhood abundance"
       ],
       "workflow_ids": [
         "single-cell-replicate-comparison"
@@ -445,7 +434,7 @@
       "description": "Run reproducible rna alignment and coordinate maps checks with isolated runtime, frozen inputs and native artifact readback.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Portable execution"
+        "execute RNA alignment coordinate maps"
       ],
       "workflow_ids": [],
       "reference_notes": [],
@@ -487,8 +476,7 @@
       "description": "Run reproducible rna secondary structure and ensembles checks with isolated runtime, frozen inputs and native artifact readback.",
       "material_source_review": "source-verified-revised",
       "search_aliases": [
-        "Portable execution",
-        "Typed IO and artifact state"
+        "execute RNA secondary structure ensemble"
       ],
       "workflow_ids": [
         "rna-format-structure-or-embedding"
@@ -510,8 +498,7 @@
       "description": "Run reproducible rna-fm sequence embeddings checks with isolated runtime, frozen inputs and native artifact readback.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Portable execution",
-        "Typed IO and artifact state"
+        "Execute rnafm sequence embeddings"
       ],
       "workflow_ids": [
         "rna-format-structure-or-embedding"
@@ -533,8 +520,7 @@
       "description": "Execute isolated native pathway and tf activity checks with pinned inputs, runtimes, native artifact readback and explicit limits.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Portable execution",
-        "Typed IO and artifact state"
+        "Execute rnaseq native pathway tf activity"
       ],
       "workflow_ids": [],
       "reference_notes": [],
@@ -554,7 +540,7 @@
       "description": "Execute isolated experimental rna-seq read quantification checks with pinned inputs, runtimes, native artifact readback and explicit limits.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Portable execution"
+        "Execute rnaseq real read quantification"
       ],
       "workflow_ids": [],
       "reference_notes": [],
@@ -594,8 +580,7 @@
       "description": "Execute isolated real-data batch integration review checks with pinned inputs, runtimes, native artifact readback and explicit limits.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Portable execution",
-        "Typed IO and artifact state"
+        "Execute single cell real batch integration"
       ],
       "workflow_ids": [
         "single-cell-input-and-representation"
@@ -617,10 +602,7 @@
       "description": "Run a reproducible isolated soupx ambient rna correction check with pinned runtimes, immutable inputs, native artifact readback and honest scope.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "SoupX ambient RNA correction",
-        "Freeze inputs and runtime",
-        "Native recipe",
-        "Qualification and handoff"
+        "SoupX ambient RNA correction"
       ],
       "workflow_ids": [
         "single-cell-input-and-representation"
@@ -642,8 +624,7 @@
       "description": "Validate frozen mutation records with a registry loaded from a pinned authoritative source, complete mutation identity and protected role checks. Use to reject caller relabeling and coherent alternate substitutions before archival evaluation.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Source-bound mutation and role guard",
-        "Scope and reuse decisions"
+        "Source-bound mutation and role guard"
       ],
       "workflow_ids": [
         "adapt-or-resume-protein-model"
@@ -662,11 +643,13 @@
       "topic": "drug-discovery",
       "family": "drug-discovery",
       "path": "execution/general-execution/drug-discovery/generated-ligand-artifact-intake/SKILL.md",
-      "description": "Inspect and bind existing generated-ligand files to exact chemistry, model/conditioning provenance, coordinate frames, stage IDs and complete attempt counts before downstream scientific review.",
+      "description": "Audit small-molecule ligand files (SDF, MOL2, PDBQT, SMILES) for chemical sanitization, protonation, stereochemistry, conformer geometry, and receptor-frame docking readback.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
         "Intake generated-ligand artifacts",
-        "Generated-ligand intake: chemistry, coordinates and stage evidence"
+        "Generated-ligand intake: chemistry, coordinates and stage evidence",
+        "Ligand docking artifact intake",
+        "AutoDock Vina Meeko RDKit SDF PDBQT RMSD audit"
       ],
       "workflow_ids": [
         "review-docking-artifacts"
@@ -693,10 +676,7 @@
       "description": "Bind immutable task IDs to array indexes or strided shards before running a scientific batch.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Bind manifests to arrays and shards",
-        "Helper and output",
-        "Related methods and tested scope",
-        "Scope and reuse decisions"
+        "Bind manifests to arrays and shards"
       ],
       "workflow_ids": [],
       "reference_notes": [],
@@ -713,10 +693,12 @@
       "topic": "molecular-dynamics",
       "family": "molecular-dynamics",
       "path": "execution/general-execution/molecular-dynamics/membrane-protein-preparation-execution/SKILL.md",
-      "description": "Reproduce bounded membrane preparation and readback checks with pinned builders, force-field files and explicit CPU/runtime scope.",
+      "description": "Prepare and verify protein-membrane MD systems with explicit lipid leaflet composition, orientation, periodic box geometry, and relaxation readback checks.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Membrane preparation execution contract"
+        "Membrane preparation execution contract",
+        "Membrane bilayer preparation execution",
+        "Semi-isotropic POPC membrane MD relaxation"
       ],
       "workflow_ids": [
         "prepare-complete-md-system"
@@ -779,12 +761,10 @@
       "topic": "molecular-dynamics",
       "family": "molecular-dynamics",
       "path": "sites/palmetto/palmetto/molecular-dynamics/palmetto-allostery-analysis/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for allostery analysis.",
+      "description": "Palmetto CPU resource profile, scratch staging, and verification checks for trajectory-based residue network and allosteric communication analysis.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Palmetto Allostery Analysis",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Palmetto Allostery Analysis"
       ],
       "workflow_ids": [
         "review-trajectory-or-network"
@@ -803,12 +783,10 @@
       "topic": "protein-models",
       "family": "protein-models",
       "path": "sites/palmetto/palmetto/protein-models/palmetto-antibody-workflow/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for antibody workflow.",
+      "description": "Palmetto CPU/GPU resource split for antibody numbering, CDR annotation, structure modeling, and antigen-interface evaluation.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Palmetto Antibody Workflow",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Palmetto Antibody Workflow"
       ],
       "workflow_ids": [
         "review-antibody-workflow"
@@ -827,12 +805,10 @@
       "topic": "transcriptomics",
       "family": "transcriptomics",
       "path": "sites/palmetto/palmetto/transcriptomics/palmetto-bulk-rnaseq-cpu/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for bulk rnaseq cpu.",
+      "description": "Palmetto CPU resource and scratch-staging profile for bulk RNA-seq QC, read trimming, alignment, and gene-level count generation.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Palmetto Bulk Rnaseq Cpu",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Palmetto Bulk Rnaseq Cpu"
       ],
       "workflow_ids": [
         "bulk-rnaseq-handoff"
@@ -851,12 +827,10 @@
       "topic": "transcriptomics",
       "family": "transcriptomics",
       "path": "sites/palmetto/palmetto/transcriptomics/palmetto-bulk-rnaseq-de/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for bulk rnaseq de.",
+      "description": "Palmetto CPU profile for reproducible DESeq2/edgeR bulk differential-expression modeling, shrinkage estimation, and contrast verification.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Palmetto Bulk Rnaseq De",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Palmetto Bulk Rnaseq De"
       ],
       "workflow_ids": [
         "bulk-rnaseq-handoff"
@@ -875,12 +849,10 @@
       "topic": "transcriptomics",
       "family": "transcriptomics",
       "path": "sites/palmetto/palmetto/transcriptomics/palmetto-bulk-rnaseq-design-audit/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for bulk rnaseq design audit.",
+      "description": "Palmetto lightweight CPU preflight profile for auditing bulk RNA-seq experimental designs, replicate balance, and batch confounding before compute.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Palmetto Bulk Rnaseq Design Audit",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Palmetto Bulk Rnaseq Design Audit"
       ],
       "workflow_ids": [],
       "reference_notes": [],
@@ -897,12 +869,10 @@
       "topic": "transcriptomics",
       "family": "transcriptomics",
       "path": "sites/palmetto/palmetto/transcriptomics/palmetto-bulk-rnaseq-transcript-aware-import/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for bulk rnaseq transcript aware import.",
+      "description": "Palmetto CPU profile for Salmon/kallisto transcript-to-gene summarization (`tximport`/`tximeta`) with verified GTF/tx2gene provenance.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Palmetto Bulk Rnaseq Transcript Aware Import",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Palmetto Bulk Rnaseq Transcript Aware Import"
       ],
       "workflow_ids": [
         "bulk-rnaseq-handoff"
@@ -921,12 +891,10 @@
       "topic": "transcriptomics",
       "family": "transcriptomics",
       "path": "sites/palmetto/palmetto/transcriptomics/palmetto-celltypist-external-annotation/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for celltypist external annotation.",
+      "description": "Palmetto CPU inference profile for offline `CellTypist` cell-type transfer using pinned local `.pkl` models and log1p-10k normalized expression.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Palmetto Celltypist External Annotation",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Palmetto Celltypist External Annotation"
       ],
       "workflow_ids": [],
       "reference_notes": [],
@@ -943,12 +911,10 @@
       "topic": "scientific-analysis",
       "family": "scientific-analysis",
       "path": "sites/palmetto/palmetto/scientific-analysis/palmetto-cellular-controls/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for cellular controls.",
+      "description": "Palmetto CPU analysis profile for cellular assay QC, plate/batch control audits, and replicate-consistency tables.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Palmetto Cellular Controls",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Palmetto Cellular Controls"
       ],
       "workflow_ids": [],
       "reference_notes": [],
@@ -965,12 +931,10 @@
       "topic": "molecular-dynamics",
       "family": "molecular-dynamics",
       "path": "sites/palmetto/palmetto/molecular-dynamics/palmetto-complex-preparation/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for complex preparation.",
+      "description": "Palmetto CPU staging profile for protein-ligand and protein-protein MD topology construction, solvation, neutralization, and pre-GPU minimization.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Palmetto Complex Preparation",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Palmetto Complex Preparation"
       ],
       "workflow_ids": [
         "prepare-complete-md-system"
@@ -989,12 +953,10 @@
       "topic": "provenance",
       "family": "provenance",
       "path": "sites/palmetto/palmetto/provenance/palmetto-database-documentation/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for database documentation.",
+      "description": "Palmetto CPU-only bounded intake profile for local mirror inspection, versioned biological database checksums, and provenance manifests.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Palmetto Database Documentation",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Palmetto Database Documentation"
       ],
       "workflow_ids": [
         "collect-bounded-source-records"
@@ -1013,12 +975,10 @@
       "topic": "scientific-analysis",
       "family": "scientific-analysis",
       "path": "sites/palmetto/palmetto/scientific-analysis/palmetto-ensemble-controls/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for ensemble controls.",
+      "description": "Palmetto CPU numerical-audit profile for free-energy estimators (BAR/MBAR/TI), Bayesian ensemble reweighting (BME), and observable-fit diagnostics.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Palmetto Ensemble Controls",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Palmetto Ensemble Controls"
       ],
       "workflow_ids": [
         "audit-free-energy-data",
@@ -1038,12 +998,10 @@
       "topic": "protein-models",
       "family": "protein-models",
       "path": "sites/palmetto/palmetto/protein-models/palmetto-enzyme-learning-profile/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for enzyme learning profile.",
+      "description": "Palmetto CPU feature-curation and GPU model-training/inference profile for enzyme kinetics and sequence-function modeling.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Palmetto Enzyme Learning Profile",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Palmetto Enzyme Learning Profile"
       ],
       "workflow_ids": [
         "curate-or-model-enzyme-kinetics"
@@ -1062,12 +1020,10 @@
       "topic": "molecular-dynamics",
       "family": "molecular-dynamics",
       "path": "sites/palmetto/palmetto/molecular-dynamics/palmetto-membrane-preparation-profile/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for membrane preparation profile.",
+      "description": "Palmetto CPU/GPU split profile for protein-bilayer assembly, orientation checks, and staged semi-isotropic membrane relaxation.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Palmetto Membrane Preparation Profile",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Palmetto Membrane Preparation Profile"
       ],
       "workflow_ids": [
         "prepare-complete-md-system"
@@ -1086,12 +1042,10 @@
       "topic": "transcriptomics",
       "family": "transcriptomics",
       "path": "sites/palmetto/palmetto/transcriptomics/palmetto-milo-neighborhood-abundance/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for milo neighborhood abundance.",
+      "description": "Palmetto CPU profile for kNN graph neighborhood differential-abundance testing (`miloR`/`pertpy`) across biological replicates.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Palmetto Milo Neighborhood Abundance",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Palmetto Milo Neighborhood Abundance"
       ],
       "workflow_ids": [
         "single-cell-replicate-comparison"
@@ -1110,12 +1064,10 @@
       "topic": "protein-models",
       "family": "protein-models",
       "path": "sites/palmetto/palmetto/protein-models/palmetto-protein-active-learning/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for protein active learning.",
+      "description": "Palmetto iterative CPU/GPU workflow profile for protein surrogate modeling, uncertainty calibration, and acquisition-batch selection.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Palmetto Protein Active Learning",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Palmetto Protein Active Learning"
       ],
       "workflow_ids": [],
       "reference_notes": [],
@@ -1132,12 +1084,12 @@
       "topic": "results",
       "family": "results",
       "path": "sites/palmetto/sites/results/palmetto-result-handoff/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for result handoff.",
+      "description": "Verify Clemson Palmetto job completion, Slurm accounting, NFS artifact visibility, SHA-256 digests, GPU activity receipts, and scientific-scope boundaries during result handoff.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
         "Palmetto Result Handoff",
-        "Result handoff",
-        "Configurable execution boundary"
+        "Slurm sacct SHA-256 artifact verification",
+        "NFS post-completion lag GPU work proof"
       ],
       "workflow_ids": [],
       "reference_notes": [],
@@ -1154,12 +1106,10 @@
       "topic": "rna-computation",
       "family": "rna-computation",
       "path": "sites/palmetto/palmetto/rna-computation/palmetto-rna-alignment-coordinate-maps/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for rna alignment coordinate maps.",
+      "description": "Palmetto CPU resource and validation profile for RNA multiple sequence alignment, covariance-model coordinate mapping, and indexing checks.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Palmetto Rna Alignment Coordinate Maps",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Palmetto Rna Alignment Coordinate Maps"
       ],
       "workflow_ids": [],
       "reference_notes": [],
@@ -1176,12 +1126,10 @@
       "topic": "rna-computation",
       "family": "rna-computation",
       "path": "sites/palmetto/palmetto/rna-computation/palmetto-rna-foundation-formats/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for rna foundation formats.",
+      "description": "Palmetto CPU preprocessing profile for converting RNA sequences, secondary structures, and MSA inputs into validated RNA foundation-model formats.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Palmetto Rna Foundation Formats",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Palmetto Rna Foundation Formats"
       ],
       "workflow_ids": [
         "rna-format-structure-or-embedding"
@@ -1200,12 +1148,10 @@
       "topic": "rna-computation",
       "family": "rna-computation",
       "path": "sites/palmetto/palmetto/rna-computation/palmetto-rna-secondary-structure-ensemble/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for rna secondary structure ensemble.",
+      "description": "Palmetto CPU batch profile for thermodynamic RNA folding, partition-function base-pair probability matrices, and ensemble clustering.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Palmetto Rna Secondary Structure Ensemble",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Palmetto Rna Secondary Structure Ensemble"
       ],
       "workflow_ids": [
         "rna-format-structure-or-embedding"
@@ -1224,12 +1170,10 @@
       "topic": "rna-computation",
       "family": "rna-computation",
       "path": "sites/palmetto/palmetto/rna-computation/palmetto-rnafm-sequence-embeddings/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for rnafm sequence embeddings.",
+      "description": "Palmetto GPU inference profile for offline RNA-FM sequence embedding extraction with CPU tokenization staging and watchdog monitoring.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Palmetto Rnafm Sequence Embeddings",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Palmetto Rnafm Sequence Embeddings"
       ],
       "workflow_ids": [
         "rna-format-structure-or-embedding"
@@ -1248,12 +1192,10 @@
       "topic": "transcriptomics",
       "family": "transcriptomics",
       "path": "sites/palmetto/palmetto/transcriptomics/palmetto-rnaseq-native-pathway-tf-activity/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for rnaseq native pathway tf activity.",
+      "description": "Palmetto CPU profile for reproducible gene-set enrichment (GSEA/fgsea/decoupleR) and transcription-factor activity inference from ranked DE statistics.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Palmetto Rnaseq Native Pathway Tf Activity",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Palmetto Rnaseq Native Pathway Tf Activity"
       ],
       "workflow_ids": [],
       "reference_notes": [],
@@ -1270,12 +1212,10 @@
       "topic": "transcriptomics",
       "family": "transcriptomics",
       "path": "sites/palmetto/palmetto/transcriptomics/palmetto-rnaseq-real-read-quantification/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for rnaseq real read quantification.",
+      "description": "Palmetto CPU batch profile for pseudoalignment/alignment quantification (`salmon quant`, `featureCounts`, `STAR --quantMode`) on real sequencing reads.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Palmetto Rnaseq Real Read Quantification",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Palmetto Rnaseq Real Read Quantification"
       ],
       "workflow_ids": [],
       "reference_notes": [],
@@ -1292,12 +1232,14 @@
       "topic": "access",
       "family": "access",
       "path": "sites/palmetto/sites/access/palmetto-session-access/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for session access.",
+      "description": "Verify and reuse an existing authenticated SSH ControlMaster session for Clemson Palmetto without initiating unattended password or MFA logins.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
         "Palmetto Session Access",
         "Existing-session access",
-        "Configurable execution boundary"
+        "Palmetto SSH session access",
+        "SSH ControlMaster socket check",
+        "Palmetto noninteractive SSH SCP"
       ],
       "workflow_ids": [
         "md-stage-or-restart"
@@ -1316,12 +1258,10 @@
       "topic": "transcriptomics",
       "family": "transcriptomics",
       "path": "sites/palmetto/palmetto/transcriptomics/palmetto-single-cell-pseudobulk/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for single cell pseudobulk.",
+      "description": "Palmetto CPU profile for donor/replicate-level pseudobulk count aggregation and DESeq2/edgeR differential-expression testing per cell type.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Palmetto Single Cell Pseudobulk",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Palmetto Single Cell Pseudobulk"
       ],
       "workflow_ids": [
         "single-cell-replicate-comparison"
@@ -1340,12 +1280,10 @@
       "topic": "transcriptomics",
       "family": "transcriptomics",
       "path": "sites/palmetto/palmetto/transcriptomics/palmetto-single-cell-qc/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for single cell qc.",
+      "description": "Palmetto CPU profile for single-cell AnnData/Seurat quality control, mitochondrial/ribo/doublet filtering, and sparse-matrix integrity verification.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Palmetto Single Cell Qc",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Palmetto Single Cell Qc"
       ],
       "workflow_ids": [
         "single-cell-input-and-representation"
@@ -1364,12 +1302,10 @@
       "topic": "transcriptomics",
       "family": "transcriptomics",
       "path": "sites/palmetto/palmetto/transcriptomics/palmetto-single-cell-raw-read-count-handoff/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for single cell raw read count handoff.",
+      "description": "Palmetto high-CPU/high-RAM profile for single-cell FASTQ-to-matrix quantification (`STARsolo`, `alevin-fry`, `Cell Ranger`) and sparse-matrix handoff.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Palmetto Single Cell Raw Read Count Handoff",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Palmetto Single Cell Raw Read Count Handoff"
       ],
       "workflow_ids": [],
       "reference_notes": [],
@@ -1386,12 +1322,10 @@
       "topic": "transcriptomics",
       "family": "transcriptomics",
       "path": "sites/palmetto/palmetto/transcriptomics/palmetto-single-cell-real-batch-integration/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for single cell real batch integration.",
+      "description": "Palmetto CPU/GPU profile for multi-sample single-cell batch integration (`Harmony`, `BBKNN`, `scVI`/`scANVI`) with mixing vs bio-conservation metrics.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Palmetto Single Cell Real Batch Integration",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Palmetto Single Cell Real Batch Integration"
       ],
       "workflow_ids": [
         "single-cell-input-and-representation"
@@ -1410,12 +1344,10 @@
       "topic": "transcriptomics",
       "family": "transcriptomics",
       "path": "sites/palmetto/palmetto/transcriptomics/palmetto-single-cell-representation/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for single cell representation.",
+      "description": "Palmetto CPU/GPU profile for HVG selection, PCA, kNN graph construction, Leiden clustering, and UMAP/embedding reproducibility on AnnData objects.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Palmetto Single Cell Representation",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Palmetto Single Cell Representation"
       ],
       "workflow_ids": [
         "single-cell-input-and-representation"
@@ -1434,12 +1366,13 @@
       "topic": "jobs",
       "family": "jobs",
       "path": "sites/palmetto/sites/jobs/palmetto-slurm-jobs/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for slurm jobs.",
+      "description": "Configure and submit Clemson Palmetto Slurm CPU, GPU (A100 sm80 vs H100/H200 sm90), dependency-chained DAG, and array jobs with environment isolation, recipe staging, troubleshooting triage, and idle-kill guardrails.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
         "Palmetto Slurm Jobs",
         "Job lifecycle and resource contract",
-        "Configurable execution boundary"
+        "Clemson Palmetto sbatch GPU array dependency",
+        "Palmetto A100 H100 H200 work1 icelake watchdog"
       ],
       "workflow_ids": [
         "md-stage-or-restart"
@@ -1458,12 +1391,10 @@
       "topic": "transcriptomics",
       "family": "transcriptomics",
       "path": "sites/palmetto/palmetto/transcriptomics/palmetto-soupx-ambient-correction/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for soupx ambient correction.",
+      "description": "Palmetto CPU profile for droplet-based ambient RNA estimation and count correction (`SoupX`) requiring matched raw and filtered matrices.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Palmetto Soupx Ambient Correction",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Palmetto Soupx Ambient Correction"
       ],
       "workflow_ids": [
         "single-cell-input-and-representation"
@@ -1482,12 +1413,10 @@
       "topic": "scientific-analysis",
       "family": "scientific-analysis",
       "path": "sites/palmetto/palmetto/scientific-analysis/palmetto-target-engagement-profile/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for target engagement profile.",
+      "description": "Palmetto CPU evidence-integration profile for CETSA/TPP/NanoBRET/proximity-assay target engagement tables and curve-fit verification.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Palmetto Target Engagement Profile",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Palmetto Target Engagement Profile"
       ],
       "workflow_ids": [
         "review-target-engagement-or-proximity"
@@ -1509,8 +1438,7 @@
       "description": "Execute isolated peptide and quantum-method evidence controls while separating artifact arithmetic, native readiness and scientific accuracy.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Execute peptide and quantum-method evidence controls",
-        "Typed IO and artifact state"
+        "Execute peptide and quantum-method evidence controls"
       ],
       "workflow_ids": [],
       "reference_notes": [],
@@ -1527,12 +1455,10 @@
       "topic": "scientific-analysis",
       "family": "scientific-analysis",
       "path": "sites/palmetto/palmetto/scientific-analysis/peptide-palmetto-profile/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for peptide profile.",
+      "description": "Palmetto CPU/GPU profile for peptide-protein docking, cyclic/modified peptide preparation, and short explicit-solvent stability checks.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Peptide Palmetto Profile",
-        "Domain handoff",
-        "Configurable execution boundary"
+        "Peptide Palmetto Profile"
       ],
       "workflow_ids": [],
       "reference_notes": [],
@@ -1549,12 +1475,13 @@
       "topic": "model-runtimes",
       "family": "model-runtimes",
       "path": "execution/shared/model-runtimes/plm-offline-runtime-reuse/SKILL.md",
-      "description": "Reuse cached protein model assets in a compatible environment with explicit offline loading, package versions and bounded smoke tests.",
+      "description": "Reuse cached protein language model weights (ESM-2, ESM3, ProtT5, SaProt) offline with explicit namespace isolation, dtype pinning, and bounded forward-pass verification.",
       "material_source_review": "source-verified-revised",
       "search_aliases": [
         "Offline runtime reuse",
-        "Scope and reuse decisions",
-        "Protein language models: family and output selection guide"
+        "Protein language models: family and output selection guide",
+        "Offline PLM runtime reuse",
+        "ESM-2 ESM3 ProtT5 SaProt offline cache CUDA"
       ],
       "workflow_ids": [
         "extract-protein-model-features"
@@ -1626,10 +1553,12 @@
       "topic": "molecular-dynamics",
       "family": "molecular-dynamics",
       "path": "execution/general-execution/molecular-dynamics/residue-network-analysis-execution/SKILL.md",
-      "description": "Reproduce mapped residue-network CPU checks while separating native trajectory processing, numerical algorithms and biological interpretation.",
+      "description": "Execute reproducible trajectory imaging, C-alpha extraction, residue contact/correlation network construction, and strict JSON report serialization checks.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Residue-network analysis execution"
+        "Residue-network analysis execution",
+        "Residue network analysis execution",
+        "CPPTRAJ PBC imaging C-alpha network JSON"
       ],
       "workflow_ids": [
         "review-trajectory-or-network"
@@ -1668,12 +1597,11 @@
       "topic": "jobs",
       "family": "jobs",
       "path": "execution/shared/jobs/scientific-job-lifecycle/SKILL.md",
-      "description": "Coordinate a scientific job from method selection and preflight through an authorized submission, monitoring, validation and result handoff on a selected compute site.",
+      "description": "Coordinate a scientific job from preflight resource checks and typed recipe staging through exact-plan authorization, dependency/array execution, log checks, and result handoff.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
         "Scientific job lifecycle",
-        "Runtime selection",
-        "Scope and reuse decisions"
+        "Slurm job preflight approval verification"
       ],
       "workflow_ids": [],
       "reference_notes": [],
@@ -1690,14 +1618,12 @@
       "topic": "jobs",
       "family": "jobs",
       "path": "execution/shared/jobs/scientific-job-recovery-receipts/SKILL.md",
-      "description": "Use to review authorized plan identities, attempt transitions and checkpoint compatibility before execution or recovery.",
+      "description": "Verify authorized plan digests, attempt transitions, MD log diagnostics, NFS visibility lag, and native checkpoint compatibility before restarting or recovering a scientific job.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
         "Validate scientific job recovery receipts",
-        "Decision procedure",
-        "Required output",
-        "Evidence and sources",
-        "Scope and reuse decisions"
+        "Scientific job recovery receipts",
+        "MD checkpoint restart recovery GROMACS Amber OpenMM"
       ],
       "workflow_ids": [
         "md-stage-or-restart"
@@ -1716,10 +1642,12 @@
       "topic": "provenance",
       "family": "provenance",
       "path": "execution/shared/provenance/scientific-run-receipts/SKILL.md",
-      "description": "Preserve reproducible scientific and agent-evaluation receipts with dependency lineage, matched case definitions and complete attempt outcomes.",
+      "description": "Record and verify reopenable scientific run receipts with relative artifact paths, SHA-256 digests, tool versions, timing scope, and separate scheduler vs scientific status.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Reopenable run receipt procedure"
+        "Reopenable run receipt procedure",
+        "Scientific run receipts",
+        "Artifact SHA-256 verification receipt"
       ],
       "workflow_ids": [
         "review-trajectory-or-network"
@@ -1738,10 +1666,12 @@
       "topic": "environments",
       "family": "environments",
       "path": "execution/shared/environments/scientific-runtime-capability-contracts/SKILL.md",
-      "description": "Establish operation-specific scientific runtime capability with native smoke output, host/backend identity and separate scientific-validity limits.",
+      "description": "Verify operation-specific scientific runtime capability across CPU/GPU backends, multi-arch CUDA (sm_80 A100 vs sm_90 H100/H200), CPU ISA, proxy hygiene, and environment isolation.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Runtime capability procedure"
+        "Runtime capability procedure",
+        "Scientific runtime capability contracts",
+        "OpenMM CUDA vs CPU GROMACS AVX-512 probe"
       ],
       "workflow_ids": [],
       "reference_notes": [],
@@ -1758,12 +1688,11 @@
       "topic": "environments",
       "family": "environments",
       "path": "execution/shared/environments/scientific-runtime-readiness/SKILL.md",
-      "description": "Check scientific runtime compatibility before execution, including Python, engine versions, libraries, hardware, model caches and isolated write locations.",
+      "description": "Check scientific environment compatibility before execution, including interpreter ABI, NumPy 1.x/2.x migration, multi-arch CUDA builds on CPU nodes, proxy/cache isolation, and offline asset readiness.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
         "Scientific runtime readiness",
-        "Scope and reuse decisions",
-        "Release-sensitive applicability review (2026-11-29)"
+        "Conda Python NumPy ABI offline cache check"
       ],
       "workflow_ids": [],
       "reference_notes": [],
@@ -1784,7 +1713,6 @@
       "material_source_review": "source-verified-retained",
       "search_aliases": [
         "Evaluate a scientific skill through artifacts",
-        "Scope and reuse decisions",
         "Scientific skill evaluation: artifact and grading contract"
       ],
       "workflow_ids": [],
@@ -1810,8 +1738,7 @@
       "description": "Run reproducible replicate comparison checks with pinned runtimes, sparse object integrity, artifacts and native evidence.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Single cell pseudobulk execution",
-        "Scope and reuse decisions"
+        "Single cell pseudobulk execution"
       ],
       "workflow_ids": [
         "single-cell-replicate-comparison"
@@ -1833,8 +1760,7 @@
       "description": "Run reproducible intake qc checks with pinned runtimes, sparse object integrity, artifacts and native evidence.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Single cell qc execution",
-        "Scope and reuse decisions"
+        "Single cell qc execution"
       ],
       "workflow_ids": [
         "single-cell-input-and-representation"
@@ -1856,8 +1782,7 @@
       "description": "Run reproducible representation annotation checks with pinned runtimes, sparse object integrity, artifacts and native evidence.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Single cell representation execution",
-        "Typed IO and artifact state"
+        "Single cell representation execution"
       ],
       "workflow_ids": [
         "single-cell-input-and-representation"
@@ -1931,10 +1856,7 @@
       "description": "Reconcile attempt-specific plans, scheduler/process outcomes and scientific acceptance before releasing a workflow stage.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Reconcile attempt evidence and scientific stage gates",
-        "Helper and output",
-        "Related methods and tested scope",
-        "Scope and reuse decisions"
+        "Reconcile attempt evidence and scientific stage gates"
       ],
       "workflow_ids": [
         "md-stage-or-restart"
@@ -1953,12 +1875,11 @@
       "topic": "model-runtimes",
       "family": "model-runtimes",
       "path": "execution/shared/model-runtimes/structure-runtime-and-parameter-provenance/SKILL.md",
-      "description": "Check structure-model code, checkpoint, chemical dictionary, MSA/template assets and execution environment as a compatible release.",
+      "description": "Audit structure-prediction and docking runtimes, checkpoints, chemical dictionaries, MSA/template provenance, and strict pose-recovery metrics.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Model and runtime details",
-        "Portable contract checker",
-        "Scope and reuse decisions"
+        "Structure prediction docking provenance",
+        "AlphaFold3 Boltz-2 Chai-1 Vina HADDOCK3 runtime check"
       ],
       "workflow_ids": [
         "predict-or-review-structure",
@@ -2065,7 +1986,6 @@
         "Typed evidence tool review",
         "Postreview hardening",
         "Preserve the request that actually ran",
-        "Scope and reuse decisions",
         "Typed tool calls: scientific evidence and authorization boundaries"
       ],
       "workflow_ids": [],
@@ -2088,17 +2008,17 @@
       "topic": "chemical-analysis",
       "family": "chemical-analysis",
       "path": "execution/general-execution/chemical-analysis/variant-drug-evidence-intake/SKILL.md",
-      "description": "Assemble a portable variant–compound evidence ledger with reference, background, assay, source-lineage and prediction provenance before drug-response interpretation.",
+      "description": "Assemble a portable variant\u2013compound evidence ledger with reference, background, assay, source-lineage and prediction provenance before drug-response interpretation.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Intake variant–drug evidence",
-        "Variant–drug intake: local interchange fields and missingness"
+        "Intake variant\u2013drug evidence",
+        "Variant\u2013drug intake: local interchange fields and missingness"
       ],
       "workflow_ids": [],
       "reference_notes": [
         {
           "path": "references/guide-64ef614c506862dc.md",
-          "display_name": "Variant–drug intake: local interchange fields and missingness"
+          "display_name": "Variant\u2013drug intake: local interchange fields and missingness"
         }
       ],
       "qualification_link": "QUALIFICATION.md#execution",

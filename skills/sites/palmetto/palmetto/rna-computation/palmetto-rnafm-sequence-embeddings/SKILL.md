@@ -1,20 +1,23 @@
 ---
 name: palmetto-rnafm-sequence-embeddings
-description: "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for rnafm sequence embeddings."
+description: "Palmetto GPU inference profile for offline RNA-FM sequence embedding extraction with CPU tokenization staging and watchdog monitoring."
 ---
 
-# Palmetto Rnafm Sequence Embeddings
+# Palmetto RNA-FM Sequence Embeddings
 
-## Domain handoff
+## Palmetto Resource Profile
 
-Use this site profile for the following task boundary: Run authorized CPU rna-fm sequence embeddings pilots on Palmetto with configured workspace-only writes and protected workflows.
+- **Compute tier:** `A100` (`work1`) for batched embedding inference (CPU-only for FASTA QC)
+- **Typical sizing:** 1× `A100`, 4 CPUs, 16–32 GiB RAM, 30–120 min; shard large libraries with `--array=0-(N-1)%8`
+- **Staging & isolation:** Load cached RNA-FM weights offline (`HF_HUB_OFFLINE=1`, `TORCH_HOME` in scratch); enforce RNA-FM max context length (`1024` nt) explicitly before GPU launch.
 
-First apply the matching scientific interpretation skill and portable execution contract. Declare exact input identities/representations and the native operations actually needed. For a readback-only request, inspect existing supplied artifacts instead of launching a new end-to-end computation. Check current package/API/format versions and CPU instruction/device compatibility; an environment failure is not an invalid scientific input. Keep scientific objects and source data immutable and write only new attempt outputs.
+## Output Verification & Stop Conditions
 
-## Configurable execution boundary
+- **Required checks:** Confirm finite `(N, L, 640)` or pooled embedding tensors (`torch.isfinite`), exact sequence-ID ordering, dtype record, and positive owned-process GPU SM activity.
+- **Stop / reject:** Reject silent truncation beyond model token limit, NaN embeddings, or unconfirmed GPU utilization.
 
-This optional profile contains site-use instructions only. Supply host, reusable-session settings, account, partition/QOS, executable/container, read roots, output root, caches, thread limits and resources through explicit current configuration. No user/account/host paths, historical results, native wrapper or credentials are bundled. Check the current site documentation and host policy before use.
+## Site Playbooks
 
-Stage in a new authorized attempt directory; direct temporary files, package/JIT/plotting caches and container state there. Do not modify shared runtimes, scientific source inputs or a skills release. Run compute only inside an authorized allocation. Record input/output hashes, exact settings and actual warnings/errors. Check process exit, expected native artifacts, keyed identity/values and scientific scope independently. No install, paid service, weight download, new login, job submission or cancellation is authorized merely by reading this profile.
+Apply [Palmetto Slurm Jobs](../../../sites/jobs/palmetto-slurm-jobs/SKILL.md) for `#SBATCH` preflight, CPU-before-GPU dependency chaining, and the 1,200 s GPU watchdog, and [Palmetto Result Handoff](../../../sites/results/palmetto-result-handoff/SKILL.md) for `sacct`, SHA-256 digests, and NFS readback handling.
 
 [Usage and qualification](../../../../../USAGE.md) · [Sources and attribution](../../../../../citations/by-skill/palmetto-rnafm-sequence-embeddings.md)

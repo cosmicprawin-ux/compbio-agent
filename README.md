@@ -1,132 +1,114 @@
 # CompBio Agent
 
-**A LangGraph research assistant for computational biology, biophysics, and bioinformatics, using Gemma 4 31B Instruct.**
+**A local-first LangGraph research assistant for computational biology, biophysics, and bioinformatics, powered by stock Gemma 4 31B Instruct.**
 
-Work through scientific questions in a local terminal, retrieve methods from [CompBio Skills](docs/skills.md), and resume project conversations with saved context. The Agent includes [general execution skills](skills/execution/README.md) for checking files and run evidence, plus a [Clemson Palmetto extension](docs/slurm.md) for site guidance and Slurm workflows. It connects to stock Gemma served through a local model endpoint.
+[![CI](https://github.com/cosmicprawin-ux/compbio-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/cosmicprawin-ux/compbio-agent/actions/workflows/ci.yml)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab?style=flat-square)
+![Skills: 462 Pinned](https://img.shields.io/badge/skills-462%20pinned-2ea043?style=flat-square)
+![Tests: 116 Passing](https://img.shields.io/badge/tests-116%20passing-2ea043?style=flat-square)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
 
-[Capabilities](#what-you-can-do) · [How a Turn Works](#how-a-turn-works) · [Quickstart](#quickstart) · [Example Conversation](#example-conversation) · [Documentation](docs/README.md)
+Work through scientific questions in a clean local terminal, retrieve SHA-256-verified methods from [CompBio Skills](https://github.com/cosmicprawin-ux/compbio-skills), inspect structures and simulation logs directly, and manage reviewed Slurm jobs, all with stock local weights and zero paid APIs.
 
-## What You Can Do
+CompBio Agent cleanly separates three layers so scientific methods stay portable while cluster operations remain explicit and auditable:
 
-- 🔎 **Explore scientific methods.** Find relevant guidance and identify the checks and evidence a task requires.
-- 📂 **Inspect project evidence.** Read selected parts of text files and logs from folders you choose.
-- 💬 **Continue a conversation.** Resume a named session with recent dialogue, the active objective, and evidence records.
-- 📖 **Consult documentation.** Enable the [public documentation reader](docs/browsing.md) for selected manual pages.
-- 🖥️ **Submit and Monitor Slurm Jobs.** Review and approve a prepared job plan, submit it through Slurm, and inspect scheduler state and output artifacts.
+1. **Scientific methods ([CompBio Skills](docs/skills.md)):** `372` pinned scientific skills across `16` branches and `35` workflows in the companion repository.
+2. **General execution skills ([`skills/execution/`](skills/execution/README.md)):** `58` portable skills for artifact inspection, job receipts, environment checks, and reproducible execution.
+3. **Clemson Palmetto skills ([`skills/sites/palmetto/`](skills/sites/palmetto/INDEX.md)):** `32` opt-in site skills for Palmetto Slurm partitions, GPU tiers (`A100`, `H100`, `H200`), and cluster hygiene.
+
+[Example Session](#example-session) · [How a Turn Works](#how-a-turn-works) · [Features & Toolbelt](#features--toolbelt) · [Quickstart](#quickstart) · [Slurm Submission](#slurm-job-submission) · [Layout](#repository-layout) · [Docs](docs/README.md)
+
+---
+
+## Example Session
+
+![CompBio Agent interactive terminal preview](docs/assets/terminal-preview.svg)
+
+*Representative session based on a live Gemma 4 31B run showing colored `You ›` / `CompBio` output, live bio-database lookups (`P00374`, `1U72`, `CID 126941`), workspace folder and script creation (`prepare.py`, `minimize.py`), a sealed Slurm Plan Summary Card, and host-only `/approve` confirmation. Run `compbio-agent demo` for a zero-GPU offline walkthrough.*
 
 ## How a Turn Works
 
-```text
-    +------------------------------+
-    | Question + Named Session     |
-    +------------------------------+
-                    v
-+-- LangGraph StateGraph ------------------------------------------------+
-|                                                                        |
-|   +------------------------------+        +------------------------+   |
-|   | Initialize                   |        | Scientific Catalog     |   |
-|   | Load Session + Task State    |   +----| CompBio Skills         |   |
-|   +------------------------------+   |    +------------------------+   |
-|                   v                  |                                 |
-|   +------------------------------+   |    +------------------------+   |
-|   | Retrieve Skills (RAG)        |<--+----| Operational Catalog    |   |
-|   | Lexical Search + Hash Checks |        | Execution + Palmetto   |   |
-|   | Read Relevant Excerpts       |        | Palmetto When Enabled  |   |
-|   +------------------------------+        +------------------------+   |
-|                   v                       ReAct-Style Loop             |
-|   +------------------------------+        +------------------------+   |
-|   | Gemma 4 31B Instruct         |--Call->| Typed Host Tools       |   |
-|   | Decide or Answer             |<Result-| Policy + Evidence      |   |
-|   +------------------------------+        +------------------------+   |
-|                   v                                                    |
-|   +------------------------------+        +------------------------+   |
-|   | Finalize                     |--Save->| Named Session Store    |   |
-|   | Save Answer + Evidence       |        | Turns + Evidence       |   |
-|   +------------------------------+        +------------------------+   |
-|                                                                        |
-+------------------------------------------------------------------------+
-                    |
-                    v
-    +------------------------------+
-    | Answer + Saved Session       |
-    +------------------------------+
-```
+![CompBio Agent architecture overview](docs/assets/architecture.svg)
 
-Follow the conversation down the left column. The right column shows its skill libraries, tools, and saved session. The Agent checks the skill files before using them and controls which tools can run.
+1. **Retrieve:** Rank scientific, execution, and optional Palmetto skills via BM25/IDF scoring and session context while keeping the base system prompt byte-identical for `llama.cpp` KV-cache reuse.
+2. **Act & observe:** Gemma calls bounded workspace, biophysics, and cluster tools, or stages a reviewed `prepare_job` / `prepare_recipe` plan without direct submission authority.
+3. **Save & resume:** Persist dialogue, receipts, active engine hints, and a rolling `Project Brief` in atomic local session snapshots so long research sessions stay coherent.
 
-1. **Retrieve.** Find relevant scientific methods and execution guidance. Add Palmetto guidance when that extension is enabled. Give Gemma the selected passages as context; this is retrieval-augmented generation (RAG).
-2. **Act and observe.** Gemma can request a tool. The Agent checks the request, runs a permitted operation, and returns its result. LangGraph controls this ReAct-style loop.
-3. **Save and resume.** Keep recent dialogue, the active objective, and evidence records with the named session so follow-ups can continue the task.
+See [docs/architecture.md](docs/architecture.md) for context budgets, KV-cache layout, and security invariants.
 
-The [architecture guide](docs/architecture.md) describes state, context and tool limits. Use the [workflow maps](WORKFLOWS.md) or [MD task index](MD_TASK_INDEX.md) to follow a task across the two catalogs.
+## Features & Toolbelt
 
-## Which Repository Do I Need?
+- **Verified RAG & workflow routing:** Searches `462` SHA-256-pinned skills (`372` scientific + `90` operational) with follow-up query expansion and curated workflow routes (`find_workflows`).
+- **Interactive terminal UX:** Live SSE token streaming, colored `You ›` / `CompBio` output (`--no-color`/`NO_COLOR` supported), automatic plain-Unicode math formatting, and zero-LLM REPL commands (`/help`, `/status`, `/plans`, `/approve`, `/job`, `/compact`, `/think`, `/quit`).
+- **Local biophysics parsers & sandboxed math:** Read PDB/mmCIF structures, MD logs, tables, and FASTA files locally alongside an AST-sandboxed scientific calculator (`calc`).
+- **Opt-in public bio APIs (off by default):** Optional exact-URL [documentation reading](docs/browsing.md) and `fetch_bio_record` across 14 hardcoded public bio-database hosts over IP-pinned TLS.
 
-- **[CompBio Skills](https://github.com/cosmicprawin-ux/compbio-skills/blob/main/README.md):** find scientific methods, review assumptions, and check analyses.
-- **[CompBio Agent](#quickstart):** discuss a project, inspect files, and follow execution or Palmetto procedures.
+| Category | Tools | Safety Boundary |
+| --- | --- | --- |
+| **Skills & Workspace** | `find_skills`, `read_skill`, `find_workflows`, `list_readable_files`, `create_workspace_folder`, `write_workspace_file`, `inspect_artifact`, `list_plans`, `inspect_plan`, `list_recipes` | Reads confined to `readable_roots` + workspace (`O_NOFOLLOW`); writes confined strictly to session workspace or `--workdir` |
+| **Biophysics & Math** | `inspect_structure`, `inspect_md_log`, `inspect_table`, `inspect_fasta`, `calc` | Local read-only parsers; `calc` uses a strict AST allowlist (no `eval`/`exec`/imports) |
+| **Opt-In Bio APIs** | `fetch_bio_record` (UniProt, PDB, AFDB, PubChem, ChEMBL, ClinVar, gnomAD, Ensembl, STRING, Reactome, OpenAlex, PubMed, DOI), `read_public_doc` | **Disabled by default**; hardcoded host allowlist, public-IP-pinned TLS, no redirects, byte-capped |
+| **Cluster & Slurm** | `check_cluster_resources`, `prepare_job`, `prepare_recipe`, `scheduler_status`, `read_job_logs`, `verify_plan_artifact` | Model stages sealed plans only; submission requires explicit host `/approve <id>` (`yes/no`) or CLI `approve` |
 
 ## Quickstart
 
-🚀 **Open a real Gemma conversation.** Use Python 3.11 or later on Linux or macOS. Keep the CompBio Skills checkout beside this repository, and start your [local Gemma server](docs/setup.md#start-the-reference-model) before opening a conversation. The example configuration connects to `127.0.0.1:8080`.
-
-From the Agent repository root:
+Requires Python 3.11+ on Linux or macOS, a matching [CompBio Skills](https://github.com/cosmicprawin-ux/compbio-skills) checkout, and a [local Gemma server](docs/setup.md#start-the-reference-model) (`127.0.0.1:8080`):
 
 ```sh
-python3 -m venv .venv
-source .venv/bin/activate
+git clone https://github.com/cosmicprawin-ux/compbio-agent.git
+cd compbio-agent
+python3 -m venv .venv && source .venv/bin/activate
 python -m pip install .
 cp examples/config/local.example.json examples/config/local.local.json
 compbio-agent verify-skills --skills-root ../compbio-skills
 compbio-agent chat --config examples/config/local.local.json --session my-project
+# Optional: write agent-created folders and scripts directly into a chosen project directory
+compbio-agent chat --config examples/config/local.local.json --session my-project --workdir ./my-project
 ```
 
-Ask a scientific question and continue with follow-ups. Type `:quit` to leave. Run the same chat command to resume the project. For a different library location, model endpoint, or project folder, follow [local setup](docs/setup.md). For cluster work, use the [Slurm and Clemson Palmetto guide](docs/slurm.md).
+**Verify offline (no model, GPU, or network needed):**
 
-**Check your installation:** run `compbio-agent demo` without a model or GPU. [Details](docs/evaluation.md).
+```sh
+compbio-agent demo
+```
 
-### Choose a Setup
-
-- **Local Gemma:** follow [model and session setup](docs/setup.md).
-- **Scientific methods:** connect a [matching CompBio Skills checkout](docs/skills.md); the Agent includes its execution guidance.
-- **Slurm or Clemson Palmetto:** follow the [scheduler setup](docs/slurm.md) and enable the site guidance you need.
-
-## Example Conversation
-
-**A reproducible, scripted exchange.** This conversation is recorded from the [offline walkthrough](docs/example-conversation.md). It reads the bundled [synthetic RMSD checklist](src/compbio_agent/demo_skills/scientific/demo/demo-rmsd/SKILL.md) and reopens the same session for a follow-up. Gemma responses will vary.
-
-**You**
-> What should I check before comparing RMSD traces?
-
-**CompBio**
-> The synthetic RMSD guide recommends checking the alignment selection and reference frame before comparing traces. The guide supplies a procedure, and this demo ran no analysis.
-
-**You**
-> Continue with that RMSD task. What should I record?
-
-**CompBio**
-> For the same RMSD task, record the alignment selection, RMSD selection, reference frame, units, and trajectory identity.
-
-Skill read: `demo-rmsd`. The reopened session retains both turns. [Reproduce the exchange](docs/example-conversation.md).
+- **Local Gemma (16K–65K+ context):** [docs/setup.md](docs/setup.md)
+- **Catalog pinning & verification:** [docs/skills.md](docs/skills.md)
+- **Slurm & Clemson Palmetto setup:** [docs/slurm.md](docs/slurm.md)
 
 ## Slurm Job Submission
 
-With native Slurm enabled, the Agent submits approved plans through `sbatch` and records the job receipt. Review the generated script, then approve its exact plan ID with `compbio-agent approve`. Use `status` to inspect the job and `verify-artifact` to check its expected output. Scientific job plans bind the reviewed script, staged inputs, resources, and expected output checks. See the [Slurm guide](docs/slurm.md) for configuration, commands, and supported job scope.
+With native Slurm enabled, the model stages reviewed single-node scripts, job arrays, or typed recipes into content-addressed sealed plans and prints a **Plan Summary Card**. Submission always requires explicit host approval:
+
+- **In chat:** `/approve <plan-prefix>` (handled strictly by the host REPL with typed `yes/no` confirmation)
+- **From CLI:** `compbio-agent approve --config CONFIG.json --session SESSION --plan-id <id> --authorize-plan <id>`
+
+Key safeguards (see [docs/slurm.md](docs/slurm.md)):
+- **Reproducible staging:** Single-pass streaming SHA-256 input verification, `inputs_from_plan` artifact chaining, and optional `clean_env` isolation.
+- **Native Slurm controls:** Validated `--dependency=afterok`, `--array`, `--qos`, `--signal`, `log_checks`, and NFS readback retry/backoff.
+- **GPU idle protection:** Descendant-PID `/proc` SM telemetry watchdog compatible across `A100` (baseline), `H100`, and `H200` tiers.
+
+## Verification
+
+Run the offline test suite (no model, GPU, or network required):
+
+```sh
+COMPBIO_TEST_SKILLS=../compbio-skills python -m unittest discover -s tests -v
+```
+
+Checks `116` unit, security, UI, workspace, and Slurm tests, `462/462` SHA-256-pinned skills, `92/92` curated skill queries and `11/11` workflow queries at Rank #1, and cross-repository link integrity (`scripts/validate_skill_libraries.py`). See [docs/evaluation.md](docs/evaluation.md).
 
 ## Repository Layout
 
-| Path | What you’ll find |
-| --- | --- |
-| [`src/compbio_agent/`](src/compbio_agent/) | Conversation controller, model connection, skill retrieval, sessions, and tool permissions |
-| [`examples/`](examples/) | Local and cluster configurations, plus the reproducible conversation walkthrough |
-| [`skills/`](skills/README.md) | General execution skills, optional Clemson Palmetto profiles, and three guides for operating the Agent CLI |
-| [`WORKFLOWS.md`](WORKFLOWS.md) and [`MD_TASK_INDEX.md`](MD_TASK_INDEX.md) | Routes that link relevant scientific, execution, and site skills |
-| [`tests/`](tests/) | Controller, artifact, approval, retrieval, and package tests |
-| [`docs/`](docs/README.md) | Setup, architecture, skill integration, and verification guides |
+```text
+src/compbio_agent/     LangGraph controller, SSE client, BM25 catalog, bio tools, UI, policy, Slurm executor
+skills/execution/      58 portable general execution skills and citations
+skills/sites/palmetto/ 32 opt-in Clemson Palmetto site skills (plus 3 CLI guides in skills/)
+examples/              Local, generic Slurm, and Palmetto example configs and scripted walkthrough
+tests/                 Controller, UI, streaming, toolbelt, Slurm safeguards, and retrieval benchmark tests
+docs/                  Setup, architecture, skills contract, Slurm, browsing, and verification guides
+```
 
-## Contributing and Citing
+## Contributing, Citation & License
 
-See the [contribution guide](CONTRIBUTING.md) for development and testing. Use the [citation metadata](CITATION.cff) when citing the Agent in research.
-
-## License
-
-CompBio Agent and its original operational skills are licensed under the [MIT License](LICENSE). Gemma weights, the companion scientific library, and external tools have their own distribution terms. See [third-party notices](THIRD_PARTY_NOTICES.md) for details.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development and testing, and [CITATION.cff](CITATION.cff) when citing CompBio Agent. Original code and operational skills are licensed under the [MIT License](LICENSE); Gemma weights, CompBio Skills, and external tools retain their own terms (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).

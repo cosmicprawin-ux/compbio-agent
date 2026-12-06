@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "release": "0.2.1",
+  "release": "0.4.0",
   "status": "CompBio Agent execution and Palmetto skills catalog",
   "counts": {
     "entries": 90,
@@ -30,7 +30,21 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "ligand",
+        "docking",
+        "vina",
+        "rdkit",
+        "meeko",
+        "pdbqt",
+        "sdf",
+        "admet",
+        "smiles",
+        "liability",
+        "evidence",
+        "execution"
+      ]
     },
     {
       "id": "antibody-workflow-execution",
@@ -52,7 +66,18 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "protein",
+        "plm",
+        "esm",
+        "antibody",
+        "enzyme",
+        "active-learning",
+        "gpu",
+        "workflow",
+        "execution"
+      ]
     },
     {
       "id": "archived-scientific-result-reuse",
@@ -74,7 +99,20 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "sha256",
+        "receipt",
+        "manifest",
+        "database",
+        "provenance",
+        "reproducibility",
+        "archived",
+        "scientific",
+        "result",
+        "reuse",
+        "execution"
+      ]
     },
     {
       "id": "bulk-rnaseq-de-execution",
@@ -96,7 +134,19 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-revised"
-      }
+      },
+      "keywords": [
+        "rnaseq",
+        "scrna",
+        "anndata",
+        "h5ad",
+        "deseq2",
+        "edger",
+        "scanpy",
+        "counts",
+        "bulk",
+        "execution"
+      ]
     },
     {
       "id": "bulk-rnaseq-design-audit-execution",
@@ -118,7 +168,21 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "rnaseq",
+        "scrna",
+        "anndata",
+        "h5ad",
+        "deseq2",
+        "edger",
+        "scanpy",
+        "counts",
+        "bulk",
+        "design",
+        "audit",
+        "execution"
+      ]
     },
     {
       "id": "bulk-rnaseq-reproducible-execution",
@@ -140,7 +204,20 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "rnaseq",
+        "scrna",
+        "anndata",
+        "h5ad",
+        "deseq2",
+        "edger",
+        "scanpy",
+        "counts",
+        "bulk",
+        "reproducible",
+        "execution"
+      ]
     },
     {
       "id": "cellular-system-controls",
@@ -162,7 +239,20 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "free-energy",
+        "mbar",
+        "bar",
+        "bme",
+        "ensemble",
+        "peptide",
+        "assay",
+        "cellular",
+        "system",
+        "controls",
+        "execution"
+      ]
     },
     {
       "id": "checked-scientific-handoff",
@@ -184,7 +274,17 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "handoff",
+        "tool-contract",
+        "manifest",
+        "evidence",
+        "reconciliation",
+        "checked",
+        "scientific",
+        "execution"
+      ]
     },
     {
       "id": "complex-preparation-execution",
@@ -194,8 +294,8 @@
       "topic": "molecular-dynamics",
       "family": "molecular-dynamics",
       "path": "execution/general-execution/molecular-dynamics/complex-preparation-execution/SKILL.md",
-      "description": "Reproduce and qualify isolated complex-preparation artifacts and failures.",
-      "sha256": "4aa136290352a804c7305cd24c9c76ecaa410eb3842afdf8f9d872bcbdb82845",
+      "description": "Prepare and verify protein-ligand or protein-protein MD complex topologies and coordinates with explicit protonation, charge, box, and atom-order checks.",
+      "sha256": "c0aa95c0719b69c50f01e6e12b6446baa485f77887615c9d039678aa7d99287d",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -206,7 +306,22 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "gromacs",
+        "pdb2gmx",
+        "grompp",
+        "amber",
+        "tleap",
+        "openmm",
+        "pdbfixer",
+        "solvation",
+        "topology",
+        "prmtop",
+        "rst7",
+        "gro",
+        "tpr"
+      ]
     },
     {
       "id": "compound-priority-table-intake",
@@ -228,7 +343,22 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "ligand",
+        "docking",
+        "vina",
+        "rdkit",
+        "meeko",
+        "pdbqt",
+        "sdf",
+        "admet",
+        "smiles",
+        "compound",
+        "priority",
+        "table",
+        "execution"
+      ]
     },
     {
       "id": "database-bounded-public-lookup",
@@ -250,7 +380,19 @@
           "version_sensitive_update_retained": true
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "sha256",
+        "receipt",
+        "manifest",
+        "database",
+        "provenance",
+        "reproducibility",
+        "bounded",
+        "public",
+        "lookup",
+        "execution"
+      ]
     },
     {
       "id": "database-provenance-packaging",
@@ -272,7 +414,17 @@
           "version_sensitive_update_retained": true
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "sha256",
+        "receipt",
+        "manifest",
+        "database",
+        "provenance",
+        "reproducibility",
+        "packaging",
+        "execution"
+      ]
     },
     {
       "id": "endpoint-binding-energy-execution",
@@ -282,8 +434,8 @@
       "topic": "molecular-dynamics",
       "family": "molecular-dynamics",
       "path": "execution/scientific-workflows/molecular-dynamics/endpoint-binding-energy-execution/SKILL.md",
-      "description": "Prepare, run when authorized, and audit version-bound Amber MMPBSA.py or pinned gmx_MMPBSA endpoint workflows with explicit inputs, frame identity, generated writes and output semantics.",
-      "sha256": "5fd2291a3e13e7d9c58a684c292c861737bbdde4b02774249781fdc7d4aa4e7e",
+      "description": "Prepare, execute when authorized, and audit version-bound Amber MMPBSA.py or gmx_MMPBSA endpoint binding-energy workflows with strict environment isolation and output verification.",
+      "sha256": "e65238e4e9dc2f78a98ede5f938e3711b64307d26f25fe10cfb3990968e2c646",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -294,7 +446,19 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "mmpbsa",
+        "mmgbsa",
+        "amber",
+        "mmpbsa.py",
+        "gmx_mmpbsa",
+        "gromacs",
+        "cpptraj",
+        "pythonpath",
+        "prmtop",
+        "binding-energy"
+      ]
     },
     {
       "id": "ensemble-numerical-controls",
@@ -316,7 +480,19 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-revised"
-      }
+      },
+      "keywords": [
+        "free-energy",
+        "mbar",
+        "bar",
+        "bme",
+        "ensemble",
+        "peptide",
+        "assay",
+        "numerical",
+        "controls",
+        "execution"
+      ]
     },
     {
       "id": "enzyme-learning-and-inference-execution",
@@ -338,7 +514,20 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "protein",
+        "plm",
+        "esm",
+        "antibody",
+        "enzyme",
+        "active-learning",
+        "gpu",
+        "learning",
+        "and",
+        "inference",
+        "execution"
+      ]
     },
     {
       "id": "execute-bulk-rnaseq-transcript-aware-import",
@@ -360,7 +549,24 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-revised"
-      }
+      },
+      "keywords": [
+        "rnaseq",
+        "scrna",
+        "anndata",
+        "h5ad",
+        "deseq2",
+        "edger",
+        "scanpy",
+        "counts",
+        "execute",
+        "bulk",
+        "transcript",
+        "aware",
+        "import",
+        "execution",
+        "cpu"
+      ]
     },
     {
       "id": "execute-celltypist-external-annotation",
@@ -382,7 +588,22 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "rnaseq",
+        "scrna",
+        "anndata",
+        "h5ad",
+        "deseq2",
+        "edger",
+        "scanpy",
+        "counts",
+        "execute",
+        "celltypist",
+        "external",
+        "annotation",
+        "execution"
+      ]
     },
     {
       "id": "execute-milo-neighborhood-abundance",
@@ -404,7 +625,22 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-revised"
-      }
+      },
+      "keywords": [
+        "rnaseq",
+        "scrna",
+        "anndata",
+        "h5ad",
+        "deseq2",
+        "edger",
+        "scanpy",
+        "counts",
+        "execute",
+        "milo",
+        "neighborhood",
+        "abundance",
+        "execution"
+      ]
     },
     {
       "id": "execute-native-plm-resume-check",
@@ -426,7 +662,24 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "gpu",
+        "checkpoint",
+        "weights",
+        "offline",
+        "cuda",
+        "inference",
+        "huggingface",
+        "execute",
+        "native",
+        "plm",
+        "resume",
+        "check",
+        "execution",
+        "esm",
+        "cpu"
+      ]
     },
     {
       "id": "execute-rna-alignment-coordinate-maps",
@@ -448,7 +701,19 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "rna",
+        "secondary-structure",
+        "viennarna",
+        "rnafm",
+        "alignment",
+        "fasta",
+        "execute",
+        "coordinate",
+        "maps",
+        "execution"
+      ]
     },
     {
       "id": "execute-rna-foundation-formats",
@@ -470,7 +735,19 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "rna",
+        "secondary-structure",
+        "viennarna",
+        "rnafm",
+        "alignment",
+        "fasta",
+        "execute",
+        "foundation",
+        "formats",
+        "execution"
+      ]
     },
     {
       "id": "execute-rna-secondary-structure-ensemble",
@@ -492,7 +769,20 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-revised"
-      }
+      },
+      "keywords": [
+        "rna",
+        "secondary-structure",
+        "viennarna",
+        "rnafm",
+        "alignment",
+        "fasta",
+        "execute",
+        "secondary",
+        "structure",
+        "ensemble",
+        "execution"
+      ]
     },
     {
       "id": "execute-rnafm-sequence-embeddings",
@@ -514,7 +804,19 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "rna",
+        "secondary-structure",
+        "viennarna",
+        "rnafm",
+        "alignment",
+        "fasta",
+        "execute",
+        "sequence",
+        "embeddings",
+        "execution"
+      ]
     },
     {
       "id": "execute-rnaseq-native-pathway-tf-activity",
@@ -536,7 +838,22 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "rnaseq",
+        "scrna",
+        "anndata",
+        "h5ad",
+        "deseq2",
+        "edger",
+        "scanpy",
+        "counts",
+        "execute",
+        "native",
+        "pathway",
+        "activity",
+        "execution"
+      ]
     },
     {
       "id": "execute-rnaseq-real-read-quantification",
@@ -558,7 +875,22 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "rnaseq",
+        "scrna",
+        "anndata",
+        "h5ad",
+        "deseq2",
+        "edger",
+        "scanpy",
+        "counts",
+        "execute",
+        "real",
+        "read",
+        "quantification",
+        "execution"
+      ]
     },
     {
       "id": "execute-single-cell-raw-read-count-handoff",
@@ -580,7 +912,26 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "rnaseq",
+        "scrna",
+        "anndata",
+        "h5ad",
+        "deseq2",
+        "edger",
+        "scanpy",
+        "counts",
+        "execute",
+        "single",
+        "cell",
+        "raw",
+        "read",
+        "count",
+        "handoff",
+        "execution",
+        "cpu"
+      ]
     },
     {
       "id": "execute-single-cell-real-batch-integration",
@@ -602,7 +953,24 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "rnaseq",
+        "scrna",
+        "anndata",
+        "h5ad",
+        "deseq2",
+        "edger",
+        "scanpy",
+        "counts",
+        "execute",
+        "single",
+        "cell",
+        "real",
+        "batch",
+        "integration",
+        "execution"
+      ]
     },
     {
       "id": "execute-soupx-ambient-correction",
@@ -624,7 +992,22 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "rnaseq",
+        "scrna",
+        "anndata",
+        "h5ad",
+        "deseq2",
+        "edger",
+        "scanpy",
+        "counts",
+        "execute",
+        "soupx",
+        "ambient",
+        "correction",
+        "execution"
+      ]
     },
     {
       "id": "frozen-label-role-guard",
@@ -646,7 +1029,20 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "sha256",
+        "receipt",
+        "manifest",
+        "database",
+        "provenance",
+        "reproducibility",
+        "frozen",
+        "label",
+        "role",
+        "guard",
+        "execution"
+      ]
     },
     {
       "id": "generated-ligand-artifact-intake",
@@ -656,8 +1052,8 @@
       "topic": "drug-discovery",
       "family": "drug-discovery",
       "path": "execution/general-execution/drug-discovery/generated-ligand-artifact-intake/SKILL.md",
-      "description": "Inspect and bind existing generated-ligand files to exact chemistry, model/conditioning provenance, coordinate frames, stage IDs and complete attempt counts before downstream scientific review.",
-      "sha256": "28afd3a7bb3e5164ebb07fb98f0792ee1ded7001970de3d21f76834b88078cb9",
+      "description": "Audit small-molecule ligand files (SDF, MOL2, PDBQT, SMILES) for chemical sanitization, protonation, stereochemistry, conformer geometry, and receptor-frame docking readback.",
+      "sha256": "5a3abf202dbe31e20a5141d51e2ba6f6479b2ed019a03684eb3a965bb31c27c8",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -668,7 +1064,21 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "vina",
+        "autodock",
+        "meeko",
+        "rdkit",
+        "openbabel",
+        "pdbqt",
+        "sdf",
+        "mol2",
+        "smiles",
+        "docking",
+        "rmsd",
+        "protonation"
+      ]
     },
     {
       "id": "manifest-task-binding",
@@ -690,7 +1100,17 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "handoff",
+        "tool-contract",
+        "manifest",
+        "evidence",
+        "reconciliation",
+        "task",
+        "binding",
+        "execution"
+      ]
     },
     {
       "id": "membrane-protein-preparation-execution",
@@ -700,8 +1120,8 @@
       "topic": "molecular-dynamics",
       "family": "molecular-dynamics",
       "path": "execution/general-execution/molecular-dynamics/membrane-protein-preparation-execution/SKILL.md",
-      "description": "Reproduce bounded membrane preparation and readback checks with pinned builders, force-field files and explicit CPU/runtime scope.",
-      "sha256": "f6c4f41faec74c2ea4c8d438bc8b79e113617cf110998ef9ed119c7c4fb5aa9e",
+      "description": "Prepare and verify protein-membrane MD systems with explicit lipid leaflet composition, orientation, periodic box geometry, and relaxation readback checks.",
+      "sha256": "62eb25b8e390a97b8024ad254b180beab020195d10b877a183bffbd3fb8e0cdb",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -712,7 +1132,20 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "membrane",
+        "bilayer",
+        "lipid",
+        "gromacs",
+        "amber",
+        "mdanalysis",
+        "charmm36",
+        "semiisotropic",
+        "grompp",
+        "gro",
+        "psf"
+      ]
     },
     {
       "id": "native-bme-execution",
@@ -734,7 +1167,18 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-revised"
-      }
+      },
+      "keywords": [
+        "free-energy",
+        "mbar",
+        "bar",
+        "bme",
+        "ensemble",
+        "peptide",
+        "assay",
+        "native",
+        "execution"
+      ]
     },
     {
       "id": "observable-fit-review-execution",
@@ -756,7 +1200,20 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-revised"
-      }
+      },
+      "keywords": [
+        "free-energy",
+        "mbar",
+        "bar",
+        "bme",
+        "ensemble",
+        "peptide",
+        "assay",
+        "observable",
+        "fit",
+        "review",
+        "execution"
+      ]
     },
     {
       "id": "palmetto-allostery-analysis",
@@ -766,8 +1223,8 @@
       "topic": "molecular-dynamics",
       "family": "molecular-dynamics",
       "path": "sites/palmetto/palmetto/molecular-dynamics/palmetto-allostery-analysis/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for allostery analysis.",
-      "sha256": "a745b466b30585e836d3eba627fc9964caa1e15841dbc3f4d1a439284921358b",
+      "description": "Palmetto CPU resource profile, scratch staging, and verification checks for trajectory-based residue network and allosteric communication analysis.",
+      "sha256": "44e05f09ee1fb755d368e03897632b2ef15b4cdf95a9467149ff9f4cd6e5b5dd",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -778,7 +1235,24 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "allostery",
+        "residue-network",
+        "cpptraj",
+        "mdanalysis",
+        "trajectory",
+        "xtc",
+        "nc",
+        "dcd",
+        "pbc",
+        "scratch",
+        "pythonpath",
+        "amber",
+        "gromacs",
+        "cpu"
+      ]
     },
     {
       "id": "palmetto-antibody-workflow",
@@ -788,8 +1262,8 @@
       "topic": "protein-models",
       "family": "protein-models",
       "path": "sites/palmetto/palmetto/protein-models/palmetto-antibody-workflow/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for antibody workflow.",
-      "sha256": "e9caca5cd87427ca14075ccf0e823aaa92b1a104bd146d209af3c12a4447566a",
+      "description": "Palmetto CPU/GPU resource split for antibody numbering, CDR annotation, structure modeling, and antigen-interface evaluation.",
+      "sha256": "1d1f34e4450d31c49b354264cb12efde1d63055a81a2f142e70247ae428e4dc0",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -800,7 +1274,23 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "antibody",
+        "cdr",
+        "imgt",
+        "chothia",
+        "antigen",
+        "alphafold3",
+        "boltz2",
+        "a100",
+        "h100",
+        "gpu",
+        "array",
+        "offline",
+        "scratch"
+      ]
     },
     {
       "id": "palmetto-bulk-rnaseq-cpu",
@@ -810,8 +1300,8 @@
       "topic": "transcriptomics",
       "family": "transcriptomics",
       "path": "sites/palmetto/palmetto/transcriptomics/palmetto-bulk-rnaseq-cpu/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for bulk rnaseq cpu.",
-      "sha256": "9d12c7e5d4efa24a6bc2554555c00a2addfe62c0dc8c2035125b974f21db73dd",
+      "description": "Palmetto CPU resource and scratch-staging profile for bulk RNA-seq QC, read trimming, alignment, and gene-level count generation.",
+      "sha256": "02c053c90ca1cfca53aa3629f06f59c9726214a6f5d8e866811f38aa22bc9483",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -822,7 +1312,19 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "rnaseq",
+        "bulk",
+        "star",
+        "fastq",
+        "bam",
+        "alignment",
+        "array",
+        "cpu",
+        "scratch"
+      ]
     },
     {
       "id": "palmetto-bulk-rnaseq-de",
@@ -832,8 +1334,8 @@
       "topic": "transcriptomics",
       "family": "transcriptomics",
       "path": "sites/palmetto/palmetto/transcriptomics/palmetto-bulk-rnaseq-de/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for bulk rnaseq de.",
-      "sha256": "e07357b865dadee1c42b2ce8a620f37c213d406b4d6793fb2597fd722f4b4f29",
+      "description": "Palmetto CPU profile for reproducible DESeq2/edgeR bulk differential-expression modeling, shrinkage estimation, and contrast verification.",
+      "sha256": "45b79c0e62b4c1568e69e4805685cff22d6dcf4017aabfe4175f36c3aabf5aae",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -844,7 +1346,16 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "rnaseq",
+        "deseq2",
+        "edger",
+        "differential-expression",
+        "bioconductor",
+        "cpu"
+      ]
     },
     {
       "id": "palmetto-bulk-rnaseq-design-audit",
@@ -854,8 +1365,8 @@
       "topic": "transcriptomics",
       "family": "transcriptomics",
       "path": "sites/palmetto/palmetto/transcriptomics/palmetto-bulk-rnaseq-design-audit/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for bulk rnaseq design audit.",
-      "sha256": "9b35ecccbadb42824f097559e5ad383f6c4dbf7be0a0ecb281c957732f47cb22",
+      "description": "Palmetto lightweight CPU preflight profile for auditing bulk RNA-seq experimental designs, replicate balance, and batch confounding before compute.",
+      "sha256": "64b5d770235c8e62181f5fa1f13abd356005754781b621b0d6a43f9c331d336c",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -866,7 +1377,16 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "rnaseq",
+        "design-matrix",
+        "batch",
+        "confounding",
+        "replicates",
+        "cpu"
+      ]
     },
     {
       "id": "palmetto-bulk-rnaseq-transcript-aware-import",
@@ -876,8 +1396,8 @@
       "topic": "transcriptomics",
       "family": "transcriptomics",
       "path": "sites/palmetto/palmetto/transcriptomics/palmetto-bulk-rnaseq-transcript-aware-import/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for bulk rnaseq transcript aware import.",
-      "sha256": "e3759f8bf3a00295ee5f79c1f1642ee8ee01b248b43ce9d497754c770a9876a8",
+      "description": "Palmetto CPU profile for Salmon/kallisto transcript-to-gene summarization (`tximport`/`tximeta`) with verified GTF/tx2gene provenance.",
+      "sha256": "c08cfb3771ff72ea9099bb0b60308e924dcb887a201d47b863ac56956f2746cd",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -888,7 +1408,18 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "rnaseq",
+        "salmon",
+        "kallisto",
+        "tximport",
+        "tximeta",
+        "gtf",
+        "cpu",
+        "scratch"
+      ]
     },
     {
       "id": "palmetto-celltypist-external-annotation",
@@ -898,8 +1429,8 @@
       "topic": "transcriptomics",
       "family": "transcriptomics",
       "path": "sites/palmetto/palmetto/transcriptomics/palmetto-celltypist-external-annotation/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for celltypist external annotation.",
-      "sha256": "7228966247c89136d67ab4609170fc0d7c77657f69ccc09de61c2c670506c5b4",
+      "description": "Palmetto CPU inference profile for offline `CellTypist` cell-type transfer using pinned local `.pkl` models and log1p-10k normalized expression.",
+      "sha256": "54f72d6b486ec7b47110279e26473f1a55d2de242fe1aa8d3d04215226bfaa42",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -910,7 +1441,16 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "scrna",
+        "celltypist",
+        "annotation",
+        "offline",
+        "h5ad",
+        "cpu"
+      ]
     },
     {
       "id": "palmetto-cellular-controls",
@@ -920,8 +1460,8 @@
       "topic": "scientific-analysis",
       "family": "scientific-analysis",
       "path": "sites/palmetto/palmetto/scientific-analysis/palmetto-cellular-controls/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for cellular controls.",
-      "sha256": "2a9f4941c473594155de4980babe9cdd577be494c0e1dbbc91d09361793db546",
+      "description": "Palmetto CPU analysis profile for cellular assay QC, plate/batch control audits, and replicate-consistency tables.",
+      "sha256": "0f57a7d2e15fa4e3085e59c8fa265a1b7710753fe7b0e23a1b86278f9270c3a8",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -932,7 +1472,17 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "cellular",
+        "assay",
+        "plate",
+        "z-prime",
+        "qc",
+        "cpu",
+        "scratch"
+      ]
     },
     {
       "id": "palmetto-complex-preparation",
@@ -942,8 +1492,8 @@
       "topic": "molecular-dynamics",
       "family": "molecular-dynamics",
       "path": "sites/palmetto/palmetto/molecular-dynamics/palmetto-complex-preparation/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for complex preparation.",
-      "sha256": "20d4e83830e19f8fb866375ae96d850c37966713457e932d340581b588b387d0",
+      "description": "Palmetto CPU staging profile for protein-ligand and protein-protein MD topology construction, solvation, neutralization, and pre-GPU minimization.",
+      "sha256": "98773d46601bebf00e88193acf7b5cd871df0b7347aca6360c5a0ccd7f5ca50d",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -954,7 +1504,24 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "complex",
+        "preparation",
+        "gromacs",
+        "amber",
+        "openmm",
+        "pdb2gmx",
+        "grompp",
+        "tleap",
+        "pdbfixer",
+        "icelake",
+        "cpu_gen_icelake",
+        "dependency",
+        "afterok",
+        "scratch"
+      ]
     },
     {
       "id": "palmetto-database-documentation",
@@ -964,8 +1531,8 @@
       "topic": "provenance",
       "family": "provenance",
       "path": "sites/palmetto/palmetto/provenance/palmetto-database-documentation/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for database documentation.",
-      "sha256": "85fe1c059358e6293f953ae427e1a4d8c246da21cff492615af7e2471624058a",
+      "description": "Palmetto CPU-only bounded intake profile for local mirror inspection, versioned biological database checksums, and provenance manifests.",
+      "sha256": "6423f3c2358c6ae8ce1d8ad9b853485c3196b76c84e81016c9ae1eeebd871b80",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -976,7 +1543,19 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "database",
+        "mirror",
+        "pdb",
+        "mmcif",
+        "uniref",
+        "swissprot",
+        "ccd",
+        "sha256",
+        "cpu"
+      ]
     },
     {
       "id": "palmetto-ensemble-controls",
@@ -986,8 +1565,8 @@
       "topic": "scientific-analysis",
       "family": "scientific-analysis",
       "path": "sites/palmetto/palmetto/scientific-analysis/palmetto-ensemble-controls/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for ensemble controls.",
-      "sha256": "77c2d04e190e6ed0886376781a769a6ecf791fa7dba3d5587b37f3085f5d863c",
+      "description": "Palmetto CPU numerical-audit profile for free-energy estimators (BAR/MBAR/TI), Bayesian ensemble reweighting (BME), and observable-fit diagnostics.",
+      "sha256": "57fa485f87f9c837de6434a3e5c5d05aabe180bad1ad8606eeae288f91f6ec9b",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -998,7 +1577,19 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "mbar",
+        "pymbar",
+        "bar",
+        "ti",
+        "bme",
+        "free-energy",
+        "reweighting",
+        "array",
+        "cpu"
+      ]
     },
     {
       "id": "palmetto-enzyme-learning-profile",
@@ -1008,8 +1599,8 @@
       "topic": "protein-models",
       "family": "protein-models",
       "path": "sites/palmetto/palmetto/protein-models/palmetto-enzyme-learning-profile/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for enzyme learning profile.",
-      "sha256": "5d0c61f3f1826882cc81defb10abafc8af48104ba5536e9e10340d25ca9c6d53",
+      "description": "Palmetto CPU feature-curation and GPU model-training/inference profile for enzyme kinetics and sequence-function modeling.",
+      "sha256": "ce03bc8c23bd4eab38715c323bcaf91b965416495495502afbc00829b7445d8b",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1020,7 +1611,23 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "enzyme",
+        "kinetics",
+        "kcat",
+        "km",
+        "plm",
+        "esm",
+        "a100",
+        "h100",
+        "gpu",
+        "array",
+        "smiles",
+        "homology",
+        "scratch"
+      ]
     },
     {
       "id": "palmetto-membrane-preparation-profile",
@@ -1030,8 +1637,8 @@
       "topic": "molecular-dynamics",
       "family": "molecular-dynamics",
       "path": "sites/palmetto/palmetto/molecular-dynamics/palmetto-membrane-preparation-profile/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for membrane preparation profile.",
-      "sha256": "1a1df7e2c56f08a78376f47f4880708983a705a1a13601118d71d83f080a0a71",
+      "description": "Palmetto CPU/GPU split profile for protein-bilayer assembly, orientation checks, and staged semi-isotropic membrane relaxation.",
+      "sha256": "bca0caa255afbcced23959fbd8b6a83bb83d7a75b7d5be2f749814ee4583db4e",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1042,7 +1649,24 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "membrane",
+        "bilayer",
+        "lipid",
+        "charmm36",
+        "lipid21",
+        "gromacs",
+        "amber",
+        "semiisotropic",
+        "a100",
+        "icelake",
+        "cpu_gen_icelake",
+        "dependency",
+        "afterok",
+        "scratch"
+      ]
     },
     {
       "id": "palmetto-milo-neighborhood-abundance",
@@ -1052,8 +1676,8 @@
       "topic": "transcriptomics",
       "family": "transcriptomics",
       "path": "sites/palmetto/palmetto/transcriptomics/palmetto-milo-neighborhood-abundance/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for milo neighborhood abundance.",
-      "sha256": "e1cb51cd2deb464ee6f4b861d81fdceb361674d19e4cc47f558299c1ccb012d5",
+      "description": "Palmetto CPU profile for kNN graph neighborhood differential-abundance testing (`miloR`/`pertpy`) across biological replicates.",
+      "sha256": "eba31f91f6f93f991477de6f6c4675d853827dc93479559c369ae85a59489f82",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1064,7 +1688,17 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "scrna",
+        "milo",
+        "milor",
+        "pertpy",
+        "differential-abundance",
+        "knn",
+        "cpu"
+      ]
     },
     {
       "id": "palmetto-protein-active-learning",
@@ -1074,8 +1708,8 @@
       "topic": "protein-models",
       "family": "protein-models",
       "path": "sites/palmetto/palmetto/protein-models/palmetto-protein-active-learning/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for protein active learning.",
-      "sha256": "eb86111dd6dda9b7e605542c955b60a48e9a9f1154db28ae65333e06e29cfe56",
+      "description": "Palmetto iterative CPU/GPU workflow profile for protein surrogate modeling, uncertainty calibration, and acquisition-batch selection.",
+      "sha256": "f74b1e145704d654d1f2694d48911ae926c368d06efc76a9e546f4c09c2acce1",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1086,7 +1720,20 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "active-learning",
+        "conformal",
+        "uncertainty",
+        "surrogate",
+        "plm",
+        "a100",
+        "gpu",
+        "cpu",
+        "scratch",
+        "calibration"
+      ]
     },
     {
       "id": "palmetto-result-handoff",
@@ -1096,8 +1743,8 @@
       "topic": "results",
       "family": "results",
       "path": "sites/palmetto/sites/results/palmetto-result-handoff/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for result handoff.",
-      "sha256": "c208da291031f4cbab2b659f340c9abb9c118676e0b148540395955ccb6c3ac0",
+      "description": "Verify Clemson Palmetto job completion, Slurm accounting, NFS artifact visibility, SHA-256 digests, GPU activity receipts, and scientific-scope boundaries during result handoff.",
+      "sha256": "a9746befb9c6176f2a074adbdddba4b31d0cc9c05e6372bb962dabb5a53db244",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1108,7 +1755,24 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "sacct",
+        "sha256",
+        "sha256sum",
+        "artifact",
+        "handoff",
+        "nfs",
+        "missing-output",
+        "watchdog",
+        "gpu",
+        "a100",
+        "h100",
+        "h200",
+        "lincs",
+        "verification"
+      ]
     },
     {
       "id": "palmetto-rna-alignment-coordinate-maps",
@@ -1118,8 +1782,8 @@
       "topic": "rna-computation",
       "family": "rna-computation",
       "path": "sites/palmetto/palmetto/rna-computation/palmetto-rna-alignment-coordinate-maps/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for rna alignment coordinate maps.",
-      "sha256": "f9ac26a85373a575da1a9e752483b9f28eedefa75870eecaa0aec08c9029f756",
+      "description": "Palmetto CPU resource and validation profile for RNA multiple sequence alignment, covariance-model coordinate mapping, and indexing checks.",
+      "sha256": "d3361055cc5c016797430d1de40b016923b1627afcb832732088f7564d6ee474",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1130,7 +1794,19 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "rna",
+        "msa",
+        "alignment",
+        "stockholm",
+        "rfam",
+        "coordinate",
+        "array",
+        "cpu",
+        "scratch"
+      ]
     },
     {
       "id": "palmetto-rna-foundation-formats",
@@ -1140,8 +1816,8 @@
       "topic": "rna-computation",
       "family": "rna-computation",
       "path": "sites/palmetto/palmetto/rna-computation/palmetto-rna-foundation-formats/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for rna foundation formats.",
-      "sha256": "f918af89292294fddb6a3812cbae607579fbbdcfe6c9ce774f2718cc0216b552",
+      "description": "Palmetto CPU preprocessing profile for converting RNA sequences, secondary structures, and MSA inputs into validated RNA foundation-model formats.",
+      "sha256": "13a5721fc135f140a1ed6c5eb9479fa64da21caa79ccfc5885396dd9ac2058d4",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1152,7 +1828,18 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "rna",
+        "foundation",
+        "dot-bracket",
+        "bpseq",
+        "fasta",
+        "tokenization",
+        "cpu",
+        "scratch"
+      ]
     },
     {
       "id": "palmetto-rna-secondary-structure-ensemble",
@@ -1162,8 +1849,8 @@
       "topic": "rna-computation",
       "family": "rna-computation",
       "path": "sites/palmetto/palmetto/rna-computation/palmetto-rna-secondary-structure-ensemble/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for rna secondary structure ensemble.",
-      "sha256": "95437728f744dd7b9965f77089c7ddbd5501bd35087e84ef80b5242ccc49f08a",
+      "description": "Palmetto CPU batch profile for thermodynamic RNA folding, partition-function base-pair probability matrices, and ensemble clustering.",
+      "sha256": "6f4969a4a33feb6164aeafa793b31cc52fbb597605e1cb0a2f7992659b80888b",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1174,7 +1861,18 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "rna",
+        "secondary-structure",
+        "viennarna",
+        "partition-function",
+        "mfe",
+        "array",
+        "cpu",
+        "scratch"
+      ]
     },
     {
       "id": "palmetto-rnafm-sequence-embeddings",
@@ -1184,8 +1882,8 @@
       "topic": "rna-computation",
       "family": "rna-computation",
       "path": "sites/palmetto/palmetto/rna-computation/palmetto-rnafm-sequence-embeddings/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for rnafm sequence embeddings.",
-      "sha256": "d17cac692f639ff0d1aab99c7e986681f8330ec1a3bf865008d8f2220113c4ce",
+      "description": "Palmetto GPU inference profile for offline RNA-FM sequence embedding extraction with CPU tokenization staging and watchdog monitoring.",
+      "sha256": "ac6171a0df62ad987e3f2a3cc3910b87bc3ca5fb1466b538f583f55cb88e2e8f",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1196,7 +1894,19 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "rnafm",
+        "rna-fm",
+        "embeddings",
+        "a100",
+        "gpu",
+        "offline",
+        "array",
+        "watchdog",
+        "scratch"
+      ]
     },
     {
       "id": "palmetto-rnaseq-native-pathway-tf-activity",
@@ -1206,8 +1916,8 @@
       "topic": "transcriptomics",
       "family": "transcriptomics",
       "path": "sites/palmetto/palmetto/transcriptomics/palmetto-rnaseq-native-pathway-tf-activity/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for rnaseq native pathway tf activity.",
-      "sha256": "4718ee2e29e77713e432f1a2b762ad48703edec5332e2d6a295be4ecfa0f5784",
+      "description": "Palmetto CPU profile for reproducible gene-set enrichment (GSEA/fgsea/decoupleR) and transcription-factor activity inference from ranked DE statistics.",
+      "sha256": "0e30e136092025c86d88a330b2a6a11a5e90edaa453421c1c806c599e04c0968",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1218,7 +1928,18 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "rnaseq",
+        "gsea",
+        "fgsea",
+        "decoupler",
+        "pathway",
+        "tf-activity",
+        "gmt",
+        "cpu"
+      ]
     },
     {
       "id": "palmetto-rnaseq-real-read-quantification",
@@ -1228,8 +1949,8 @@
       "topic": "transcriptomics",
       "family": "transcriptomics",
       "path": "sites/palmetto/palmetto/transcriptomics/palmetto-rnaseq-real-read-quantification/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for rnaseq real read quantification.",
-      "sha256": "a9a2fc4fb3225bf5e9ddc044bf7d45a04caef4eaafb4b97a357ae5bebfa28f02",
+      "description": "Palmetto CPU batch profile for pseudoalignment/alignment quantification (`salmon quant`, `featureCounts`, `STAR --quantMode`) on real sequencing reads.",
+      "sha256": "f8c58a5784250769e6c6e4ac3952ccfc86164471611f12409f66c9218cb0ce0a",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1240,7 +1961,18 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "rnaseq",
+        "salmon",
+        "featurecounts",
+        "star",
+        "quantification",
+        "array",
+        "cpu",
+        "scratch"
+      ]
     },
     {
       "id": "palmetto-session-access",
@@ -1250,8 +1982,8 @@
       "topic": "access",
       "family": "access",
       "path": "sites/palmetto/sites/access/palmetto-session-access/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for session access.",
-      "sha256": "aaa3ff8acc455fca7c62c9a992c9b2054f51e819952c1607b5459d6e4b1e7d1c",
+      "description": "Verify and reuse an existing authenticated SSH ControlMaster session for Clemson Palmetto without initiating unattended password or MFA logins.",
+      "sha256": "d59fa9207246b870d88920ae197a752c7fb55caab8eb8a56dddc764b332d44f1",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1262,7 +1994,22 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "ssh",
+        "controlmaster",
+        "controlpath",
+        "socket",
+        "scp",
+        "batchmode",
+        "duo",
+        "mfa",
+        "remote",
+        "session",
+        "login",
+        "proxycommand"
+      ]
     },
     {
       "id": "palmetto-single-cell-pseudobulk",
@@ -1272,8 +2019,8 @@
       "topic": "transcriptomics",
       "family": "transcriptomics",
       "path": "sites/palmetto/palmetto/transcriptomics/palmetto-single-cell-pseudobulk/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for single cell pseudobulk.",
-      "sha256": "b74de263db37de499b976fcbaba9455a67d5bd3e138d15aaab6c7447811a1d6f",
+      "description": "Palmetto CPU profile for donor/replicate-level pseudobulk count aggregation and DESeq2/edgeR differential-expression testing per cell type.",
+      "sha256": "e462924f5787f0f59855359a467d889166195f0d94f17e30d53acce6894d9cf1",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1284,7 +2031,17 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "scrna",
+        "pseudobulk",
+        "deseq2",
+        "edger",
+        "donor",
+        "replicates",
+        "cpu"
+      ]
     },
     {
       "id": "palmetto-single-cell-qc",
@@ -1294,8 +2051,8 @@
       "topic": "transcriptomics",
       "family": "transcriptomics",
       "path": "sites/palmetto/palmetto/transcriptomics/palmetto-single-cell-qc/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for single cell qc.",
-      "sha256": "7a81eee4916ac20a589f8547ec5297874be74dd048b9637c3d10cfdbcbbcf565",
+      "description": "Palmetto CPU profile for single-cell AnnData/Seurat quality control, mitochondrial/ribo/doublet filtering, and sparse-matrix integrity verification.",
+      "sha256": "6eb3950168fd1f4ea427003efbced1403a351465ed4f5d9122dd763e7183123a",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1306,7 +2063,19 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "scrna",
+        "scanpy",
+        "anndata",
+        "seurat",
+        "h5ad",
+        "doublet",
+        "qc",
+        "cpu",
+        "scratch"
+      ]
     },
     {
       "id": "palmetto-single-cell-raw-read-count-handoff",
@@ -1316,8 +2085,8 @@
       "topic": "transcriptomics",
       "family": "transcriptomics",
       "path": "sites/palmetto/palmetto/transcriptomics/palmetto-single-cell-raw-read-count-handoff/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for single cell raw read count handoff.",
-      "sha256": "fa2787e35eff8ba1f1983293a76ca357c8381f60d5787b3d0bb3507c31d96d65",
+      "description": "Palmetto high-CPU/high-RAM profile for single-cell FASTQ-to-matrix quantification (`STARsolo`, `alevin-fry`, `Cell Ranger`) and sparse-matrix handoff.",
+      "sha256": "3c78048f013f777108458c86666769e9e524ee0adbac96e76a798c275a46b6f7",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1328,7 +2097,20 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "scrna",
+        "starsolo",
+        "alevin-fry",
+        "cellranger",
+        "fastq",
+        "mtx",
+        "h5ad",
+        "array",
+        "cpu",
+        "scratch"
+      ]
     },
     {
       "id": "palmetto-single-cell-real-batch-integration",
@@ -1338,8 +2120,8 @@
       "topic": "transcriptomics",
       "family": "transcriptomics",
       "path": "sites/palmetto/palmetto/transcriptomics/palmetto-single-cell-real-batch-integration/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for single cell real batch integration.",
-      "sha256": "728e3df9b973a11523c4daf421ae9cefb000273454076a26e837df3aa6559b96",
+      "description": "Palmetto CPU/GPU profile for multi-sample single-cell batch integration (`Harmony`, `BBKNN`, `scVI`/`scANVI`) with mixing vs bio-conservation metrics.",
+      "sha256": "f36aa5bd62f2f45ccf606d54c55b1cf76a855809d39565f5ed70e721d50e8275",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1350,7 +2132,19 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "scrna",
+        "harmony",
+        "bbknn",
+        "scvi",
+        "scanvi",
+        "batch-integration",
+        "a100",
+        "gpu",
+        "cpu"
+      ]
     },
     {
       "id": "palmetto-single-cell-representation",
@@ -1360,8 +2154,8 @@
       "topic": "transcriptomics",
       "family": "transcriptomics",
       "path": "sites/palmetto/palmetto/transcriptomics/palmetto-single-cell-representation/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for single cell representation.",
-      "sha256": "98305c70b468b3d902c9eb5b2a908b43a14a4b7964f5b1a377edbc6f8bc412d8",
+      "description": "Palmetto CPU/GPU profile for HVG selection, PCA, kNN graph construction, Leiden clustering, and UMAP/embedding reproducibility on AnnData objects.",
+      "sha256": "a036e8fbb6e035cbd6cfbb9fdbd3c074d2b7b1bd4e14f1fd1da75b602db6f1e0",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1372,7 +2166,19 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "scrna",
+        "scanpy",
+        "hvg",
+        "pca",
+        "leiden",
+        "umap",
+        "h5ad",
+        "a100",
+        "cpu"
+      ]
     },
     {
       "id": "palmetto-slurm-jobs",
@@ -1382,8 +2188,8 @@
       "topic": "jobs",
       "family": "jobs",
       "path": "sites/palmetto/sites/jobs/palmetto-slurm-jobs/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for slurm jobs.",
-      "sha256": "288027d76bf63e6eacc37ae992a501f543b4ff63e78761d1b4facef750303096",
+      "description": "Configure and submit Clemson Palmetto Slurm CPU, GPU (A100 sm80 vs H100/H200 sm90), dependency-chained DAG, and array jobs with environment isolation, recipe staging, troubleshooting triage, and idle-kill guardrails.",
+      "sha256": "dc4c83663b238842877685adebb8abe42dcf851c7af4e95b62560f9e2c765d68",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1394,7 +2200,49 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "slurm",
+        "sbatch",
+        "squeue",
+        "sacct",
+        "sinfo",
+        "sacctmgr",
+        "gpu",
+        "a100",
+        "h100",
+        "h200",
+        "work1",
+        "icelake",
+        "cpu_gen_icelake",
+        "avx512",
+        "idle",
+        "watchdog",
+        "1200",
+        "array",
+        "dependency",
+        "afterok",
+        "scratch",
+        "module",
+        "conda",
+        "pythonpath",
+        "amber",
+        "gromacs",
+        "openmm",
+        "scontrol",
+        "sm80",
+        "sm90",
+        "cuobjdump",
+        "clean_env",
+        "inputs_from_plan",
+        "prepare_recipe",
+        "check_cluster_resources",
+        "qos",
+        "proxy",
+        "http_proxy",
+        "nfs"
+      ]
     },
     {
       "id": "palmetto-soupx-ambient-correction",
@@ -1404,8 +2252,8 @@
       "topic": "transcriptomics",
       "family": "transcriptomics",
       "path": "sites/palmetto/palmetto/transcriptomics/palmetto-soupx-ambient-correction/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for soupx ambient correction.",
-      "sha256": "2083d5a7efdabc89fbe0cdf5813d8678021f8664ec378fbf3a63e580c0091cae",
+      "description": "Palmetto CPU profile for droplet-based ambient RNA estimation and count correction (`SoupX`) requiring matched raw and filtered matrices.",
+      "sha256": "74b806c340dd5587c49c10626f4b0d4a302173ce5af54b547e96b7d265065acb",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1416,7 +2264,17 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "scrna",
+        "soupx",
+        "ambient-rna",
+        "droplet",
+        "array",
+        "cpu",
+        "scratch"
+      ]
     },
     {
       "id": "palmetto-target-engagement-profile",
@@ -1426,8 +2284,8 @@
       "topic": "scientific-analysis",
       "family": "scientific-analysis",
       "path": "sites/palmetto/palmetto/scientific-analysis/palmetto-target-engagement-profile/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for target engagement profile.",
-      "sha256": "ff83f61e60661363c55fbc44e9f7540e7ec9e7c2c03f22894e670159b3c154f0",
+      "description": "Palmetto CPU evidence-integration profile for CETSA/TPP/NanoBRET/proximity-assay target engagement tables and curve-fit verification.",
+      "sha256": "4bb958cad5882e9defd5bc55fb270903e645be239d2bcc784834378f70c950fc",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1438,7 +2296,18 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "target-engagement",
+        "cetsa",
+        "tpp",
+        "nanobret",
+        "tm",
+        "ec50",
+        "cpu",
+        "scratch"
+      ]
     },
     {
       "id": "peptide-method-execution",
@@ -1460,7 +2329,18 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "free-energy",
+        "mbar",
+        "bar",
+        "bme",
+        "ensemble",
+        "peptide",
+        "assay",
+        "method",
+        "execution"
+      ]
     },
     {
       "id": "peptide-palmetto-profile",
@@ -1470,8 +2350,8 @@
       "topic": "scientific-analysis",
       "family": "scientific-analysis",
       "path": "sites/palmetto/palmetto/scientific-analysis/peptide-palmetto-profile/SKILL.md",
-      "description": "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for peptide profile.",
-      "sha256": "2eee8a7b62966ad94136e71d66f8c0700a41746afe2bdd47773d7cdd23200609",
+      "description": "Palmetto CPU/GPU profile for peptide-protein docking, cyclic/modified peptide preparation, and short explicit-solvent stability checks.",
+      "sha256": "e79669502a2e47409916e7d1998faad92f4b18442f9b2b55c91623ae47deb85e",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1482,7 +2362,21 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "palmetto",
+        "peptide",
+        "cyclic",
+        "docking",
+        "haddock3",
+        "gromacs",
+        "a100",
+        "icelake",
+        "cpu_gen_icelake",
+        "dependency",
+        "afterok",
+        "scratch"
+      ]
     },
     {
       "id": "plm-offline-runtime-reuse",
@@ -1492,8 +2386,8 @@
       "topic": "model-runtimes",
       "family": "model-runtimes",
       "path": "execution/shared/model-runtimes/plm-offline-runtime-reuse/SKILL.md",
-      "description": "Reuse cached protein model assets in a compatible environment with explicit offline loading, package versions and bounded smoke tests.",
-      "sha256": "c8261a09bdb55b9f38418f243139967626c0ee983be2679164d06e5479f462af",
+      "description": "Reuse cached protein language model weights (ESM-2, ESM3, ProtT5, SaProt) offline with explicit namespace isolation, dtype pinning, and bounded forward-pass verification.",
+      "sha256": "84ebac6dc83b77ab45c980b03c9f334bee834834b4f1ca329be9e5d369d6b0c0",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1504,7 +2398,21 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-revised"
-      }
+      },
+      "keywords": [
+        "plm",
+        "esm",
+        "esm2",
+        "esm3",
+        "prott5",
+        "saprot",
+        "transformers",
+        "offline",
+        "huggingface",
+        "pytorch",
+        "cuda",
+        "gpu"
+      ]
     },
     {
       "id": "profile-search-result-intake",
@@ -1526,7 +2434,19 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "psiblast",
+        "pssm",
+        "msa",
+        "hmmer",
+        "fasta",
+        "sequence",
+        "homology",
+        "search",
+        "result",
+        "execution"
+      ]
     },
     {
       "id": "protein-active-learning-execution",
@@ -1548,7 +2468,20 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "protein",
+        "plm",
+        "esm",
+        "antibody",
+        "enzyme",
+        "active-learning",
+        "gpu",
+        "active",
+        "learning",
+        "execution",
+        "cpu"
+      ]
     },
     {
       "id": "residue-network-analysis-execution",
@@ -1558,8 +2491,8 @@
       "topic": "molecular-dynamics",
       "family": "molecular-dynamics",
       "path": "execution/general-execution/molecular-dynamics/residue-network-analysis-execution/SKILL.md",
-      "description": "Reproduce mapped residue-network CPU checks while separating native trajectory processing, numerical algorithms and biological interpretation.",
-      "sha256": "d613992383e025b1512c9571d0387709f5dfe37faebd1c22c6208581d35a6761",
+      "description": "Execute reproducible trajectory imaging, C-alpha extraction, residue contact/correlation network construction, and strict JSON report serialization checks.",
+      "sha256": "16fc834bf1a57439517387e9334ecb833d521a1cc5a9c70f1d3dcdf1d71fb507",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1570,7 +2503,19 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "allostery",
+        "residue-network",
+        "cpptraj",
+        "autoimage",
+        "pbc",
+        "trajectory",
+        "netcdf",
+        "json",
+        "amber",
+        "gromacs"
+      ]
     },
     {
       "id": "scientific-agent-tool-contracts",
@@ -1592,7 +2537,19 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "handoff",
+        "tool-contract",
+        "manifest",
+        "evidence",
+        "reconciliation",
+        "scientific",
+        "agent",
+        "tool",
+        "contracts",
+        "execution"
+      ]
     },
     {
       "id": "scientific-job-lifecycle",
@@ -1602,8 +2559,8 @@
       "topic": "jobs",
       "family": "jobs",
       "path": "execution/shared/jobs/scientific-job-lifecycle/SKILL.md",
-      "description": "Coordinate a scientific job from method selection and preflight through an authorized submission, monitoring, validation and result handoff on a selected compute site.",
-      "sha256": "795cf1b68e8658cfa934653c9e208bc7eb5552c40ec3e61ebcc2e61c940beb80",
+      "description": "Coordinate a scientific job from preflight resource checks and typed recipe staging through exact-plan authorization, dependency/array execution, log checks, and result handoff.",
+      "sha256": "a0e4ed83e96efc3d1515efb8c4c877dca91d5a2225e3526a057683b4b2bee161",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1614,7 +2571,27 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "slurm",
+        "sbatch",
+        "sacct",
+        "preflight",
+        "dependency",
+        "afterok",
+        "plan",
+        "approval",
+        "sha256",
+        "gpu",
+        "cpu",
+        "prepare_recipe",
+        "check_cluster_resources",
+        "inputs_from_plan",
+        "clean_env",
+        "array",
+        "log_checks",
+        "must_not_contain"
+      ]
     },
     {
       "id": "scientific-job-recovery-receipts",
@@ -1624,8 +2601,8 @@
       "topic": "jobs",
       "family": "jobs",
       "path": "execution/shared/jobs/scientific-job-recovery-receipts/SKILL.md",
-      "description": "Use to review authorized plan identities, attempt transitions and checkpoint compatibility before execution or recovery.",
-      "sha256": "0fdcbf261d4a73d67ed8a70158609af7db8b9d3b91fbdd6d0e6b5280756f8a62",
+      "description": "Verify authorized plan digests, attempt transitions, MD log diagnostics, NFS visibility lag, and native checkpoint compatibility before restarting or recovering a scientific job.",
+      "sha256": "3d933aacdefe239d81a53df7f4eaa653cebaa42b6e36de2a97a8747d53d7936b",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1636,7 +2613,26 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "restart",
+        "recovery",
+        "checkpoint",
+        "cpt",
+        "rst7",
+        "state.xml",
+        "gromacs",
+        "gmx",
+        "amber",
+        "openmm",
+        "slurm",
+        "noappend",
+        "inspect_md_log",
+        "inputs_from_plan",
+        "nfs",
+        "lincs",
+        "clean_env"
+      ]
     },
     {
       "id": "scientific-run-receipts",
@@ -1646,8 +2642,8 @@
       "topic": "provenance",
       "family": "provenance",
       "path": "execution/shared/provenance/scientific-run-receipts/SKILL.md",
-      "description": "Preserve reproducible scientific and agent-evaluation receipts with dependency lineage, matched case definitions and complete attempt outcomes.",
-      "sha256": "c8f8e62b3753fbfee1b4941db8f9542645ba085440d9a45f299d57959d805785",
+      "description": "Record and verify reopenable scientific run receipts with relative artifact paths, SHA-256 digests, tool versions, timing scope, and separate scheduler vs scientific status.",
+      "sha256": "0db9abcd71abde7e8a1fdb14cb6989e0ba58f3666dce76e06201c2cc024c332d",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1658,7 +2654,17 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "receipt",
+        "sha256",
+        "sha256sum",
+        "manifest",
+        "provenance",
+        "reproducibility",
+        "artifacts",
+        "verification"
+      ]
     },
     {
       "id": "scientific-runtime-capability-contracts",
@@ -1668,8 +2674,8 @@
       "topic": "environments",
       "family": "environments",
       "path": "execution/shared/environments/scientific-runtime-capability-contracts/SKILL.md",
-      "description": "Establish operation-specific scientific runtime capability with native smoke output, host/backend identity and separate scientific-validity limits.",
-      "sha256": "a9e368459dc6d06367a57bbb857919eb0f6ab1b310d2378370bb24bff70272a4",
+      "description": "Verify operation-specific scientific runtime capability across CPU/GPU backends, multi-arch CUDA (sm_80 A100 vs sm_90 H100/H200), CPU ISA, proxy hygiene, and environment isolation.",
+      "sha256": "de6a93c1fe85f1933b4d03aa9d435856741936b72ed419f88679f7517a3b2aa6",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1680,7 +2686,30 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "openmm",
+        "cuda",
+        "gromacs",
+        "gmx_mpi",
+        "avx512",
+        "amber",
+        "mmpbsa",
+        "pythonpath",
+        "gpu",
+        "capability",
+        "sigill",
+        "sm80",
+        "sm90",
+        "cuobjdump",
+        "ptx",
+        "cubin",
+        "h100",
+        "h200",
+        "a100",
+        "proxy",
+        "clean_env"
+      ]
     },
     {
       "id": "scientific-runtime-readiness",
@@ -1690,8 +2719,8 @@
       "topic": "environments",
       "family": "environments",
       "path": "execution/shared/environments/scientific-runtime-readiness/SKILL.md",
-      "description": "Check scientific runtime compatibility before execution, including Python, engine versions, libraries, hardware, model caches and isolated write locations.",
-      "sha256": "8246e4e67922de636a02a7a25c67e8571034f4eb6c1eff06f5bd91d07626c71c",
+      "description": "Check scientific environment compatibility before execution, including interpreter ABI, NumPy 1.x/2.x migration, multi-arch CUDA builds on CPU nodes, proxy/cache isolation, and offline asset readiness.",
+      "sha256": "3ee6ef53a8feeeb32f0d7d9c0610735d836e1508085db27c997a50b7c1bd57ec",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1702,7 +2731,26 @@
           "version_sensitive_update_retained": true
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "conda",
+        "venv",
+        "python",
+        "numpy",
+        "abi",
+        "offline",
+        "huggingface",
+        "cache",
+        "module",
+        "readiness",
+        "sm80",
+        "sm90",
+        "cmake",
+        "nvcc",
+        "proxy",
+        "http_proxy",
+        "loopback"
+      ]
     },
     {
       "id": "scientific-skill-artifact-evaluation",
@@ -1724,7 +2772,17 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "benchmark",
+        "evaluation",
+        "artifact",
+        "regression",
+        "validation",
+        "scientific",
+        "skill",
+        "execution"
+      ]
     },
     {
       "id": "single-cell-pseudobulk-execution",
@@ -1746,7 +2804,21 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "rnaseq",
+        "scrna",
+        "anndata",
+        "h5ad",
+        "deseq2",
+        "edger",
+        "scanpy",
+        "counts",
+        "single",
+        "cell",
+        "pseudobulk",
+        "execution"
+      ]
     },
     {
       "id": "single-cell-qc-execution",
@@ -1768,7 +2840,20 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "rnaseq",
+        "scrna",
+        "anndata",
+        "h5ad",
+        "deseq2",
+        "edger",
+        "scanpy",
+        "counts",
+        "single",
+        "cell",
+        "execution"
+      ]
     },
     {
       "id": "single-cell-representation-execution",
@@ -1790,7 +2875,21 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "rnaseq",
+        "scrna",
+        "anndata",
+        "h5ad",
+        "deseq2",
+        "edger",
+        "scanpy",
+        "counts",
+        "single",
+        "cell",
+        "representation",
+        "execution"
+      ]
     },
     {
       "id": "small-molecule-spectral-intake",
@@ -1812,7 +2911,19 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-revised"
-      }
+      },
+      "keywords": [
+        "ligand",
+        "small-molecule",
+        "solubility",
+        "spectra",
+        "protac",
+        "assay",
+        "small",
+        "molecule",
+        "spectral",
+        "execution"
+      ]
     },
     {
       "id": "solubility-evidence-intake",
@@ -1834,7 +2945,17 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "ligand",
+        "small-molecule",
+        "solubility",
+        "spectra",
+        "protac",
+        "assay",
+        "evidence",
+        "execution"
+      ]
     },
     {
       "id": "stage-evidence-reconciliation",
@@ -1856,7 +2977,16 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "handoff",
+        "tool-contract",
+        "manifest",
+        "evidence",
+        "reconciliation",
+        "stage",
+        "execution"
+      ]
     },
     {
       "id": "structure-runtime-and-parameter-provenance",
@@ -1866,8 +2996,8 @@
       "topic": "model-runtimes",
       "family": "model-runtimes",
       "path": "execution/shared/model-runtimes/structure-runtime-and-parameter-provenance/SKILL.md",
-      "description": "Check structure-model code, checkpoint, chemical dictionary, MSA/template assets and execution environment as a compatible release.",
-      "sha256": "8bad0076d0f92ed12be68be5cb6648f67440f6e843d507059165844dfdb25d43",
+      "description": "Audit structure-prediction and docking runtimes, checkpoints, chemical dictionaries, MSA/template provenance, and strict pose-recovery metrics.",
+      "sha256": "ed10feec22ce74859304633d7ac6e6b0cd3652c61e06905e763784099953c746",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1878,7 +3008,21 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "alphafold3",
+        "af3",
+        "boltz2",
+        "chai1",
+        "esmfold",
+        "vina",
+        "haddock3",
+        "rmsd",
+        "checkpoint",
+        "msa",
+        "template",
+        "gpu"
+      ]
     },
     {
       "id": "synthesis-route-record-intake",
@@ -1900,7 +3044,22 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-revised"
-      }
+      },
+      "keywords": [
+        "ligand",
+        "docking",
+        "vina",
+        "rdkit",
+        "meeko",
+        "pdbqt",
+        "sdf",
+        "admet",
+        "smiles",
+        "synthesis",
+        "route",
+        "record",
+        "execution"
+      ]
     },
     {
       "id": "target-engagement-analysis-execution",
@@ -1922,7 +3081,20 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "free-energy",
+        "mbar",
+        "bar",
+        "bme",
+        "ensemble",
+        "peptide",
+        "assay",
+        "target",
+        "engagement",
+        "analysis",
+        "execution"
+      ]
     },
     {
       "id": "ternary-complex-evidence-intake",
@@ -1944,7 +3116,19 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "ligand",
+        "small-molecule",
+        "solubility",
+        "spectra",
+        "protac",
+        "assay",
+        "ternary",
+        "complex",
+        "evidence",
+        "execution"
+      ]
     },
     {
       "id": "typed-evidence-tool-review",
@@ -1966,7 +3150,18 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "handoff",
+        "tool-contract",
+        "manifest",
+        "evidence",
+        "reconciliation",
+        "typed",
+        "tool",
+        "review",
+        "execution"
+      ]
     },
     {
       "id": "variant-drug-evidence-intake",
@@ -1976,7 +3171,7 @@
       "topic": "chemical-analysis",
       "family": "chemical-analysis",
       "path": "execution/general-execution/chemical-analysis/variant-drug-evidence-intake/SKILL.md",
-      "description": "Assemble a portable variant–compound evidence ledger with reference, background, assay, source-lineage and prediction provenance before drug-response interpretation.",
+      "description": "Assemble a portable variant\u2013compound evidence ledger with reference, background, assay, source-lineage and prediction provenance before drug-response interpretation.",
       "sha256": "b6e4906072c534c42f47900ca4fd112528b7bc2b4f9003ac00128cb35fc120bf",
       "qualification": {
         "scope": "instructional_procedure_only",
@@ -1988,7 +3183,19 @@
           "version_sensitive_update_retained": false
         },
         "material_source_review": "source-verified-retained"
-      }
+      },
+      "keywords": [
+        "ligand",
+        "small-molecule",
+        "solubility",
+        "spectra",
+        "protac",
+        "assay",
+        "variant",
+        "drug",
+        "evidence",
+        "execution"
+      ]
     }
   ],
   "material_source_review": {

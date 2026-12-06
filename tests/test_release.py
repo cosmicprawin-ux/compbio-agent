@@ -168,7 +168,7 @@ class ReleaseContracts(unittest.TestCase):
         catalog = checked_catalog(Path(os.environ['COMPBIO_TEST_SKILLS']), include_site=True)
         report = catalog.verify()
         self.assertTrue(report['ok'])
-        self.assertEqual(report['catalogs']['scientific']['verified'], 353)
+        self.assertEqual(report['catalogs']['scientific']['verified'], 372)
         self.assertEqual(report['catalogs']['agent']['verified'], 90)
         continuation = catalog.load('gromacs-continuation')
         self.assertEqual(continuation['catalog'], 'scientific')

@@ -32,16 +32,18 @@ class ModelContextBudget(unittest.TestCase):
         before = copy.deepcopy(state)
         messages, stats = _project_model_messages(state, [], 6000, 10000)
         self.assertEqual(state, before)
-        self.assertTrue(messages[0]["content"].startswith(_SYSTEM))
+        self.assertEqual(messages[0], {"role": "system", "content": _SYSTEM})
         self.assertEqual(messages[-1], {"role": "user", "content": state["message"]})
         self.assertTrue(all(len(m["content"]) <= 6000 for m in messages))
         self.assertLessEqual(sum(len(m["content"]) for m in messages) + stats["tool_schema_characters"], 10000)
-        context = json.loads(messages[0]["content"].split("Host context (data):\n", 1)[1])
-        self.assertTrue(context["projection"]["partial"])
-        self.assertEqual(context["task_state"]["active_objective"], state["task_state"]["active_objective"])
-        actual = context["task_state"]["last_tool_results"][0]["result"]
-        self.assertEqual((actual["path"], actual["sha256"], actual["bytes"]),
-                         (receipt()["result"]["path"], "a" * 64, 315))
+        context_md = messages[-2]["content"].split("Host context (data):\n", 1)[1]
+        self.assertTrue(stats["partial"])
+        self.assertEqual(stats["context_format"], "markdown")
+        self.assertIn("## Workspace & Mode", context_md)
+        self.assertIn(state["task_state"]["active_objective"], context_md)
+        self.assertIn(receipt()["result"]["path"], context_md)
+        self.assertIn("a" * 64, context_md)
+        self.assertIn("bytes=315", context_md)
         self.assertNotIn("Host execution records", "".join(m["content"] for m in messages))
         self.assertFalse(stats["token_count_verified"])
 
@@ -107,10 +109,10 @@ class ModelContextBudget(unittest.TestCase):
         self.assertTrue(backend.seen[0]["tools"])
         self.assertTrue(backend.seen[1]["tools"])
         self.assertEqual(backend.seen[2]["tools"], [])
-        final_system = backend.seen[2]["messages"][0]["content"]
-        self.assertIn("Host tool quota is exhausted", final_system)
-        context = json.loads(final_system.split("Host context (data):\n", 1)[1])
-        self.assertEqual(context["remaining_tool_calls"], 0)
+        self.assertEqual(backend.seen[2]["messages"][0]["content"], _SYSTEM)
+        final_context_msg = backend.seen[2]["messages"][-2]["content"]
+        self.assertIn("Host tool quota is exhausted", final_context_msg)
+        self.assertIn("remaining_tool_calls=0", final_context_msg)
         self.assertTrue(out["response_complete"])
         self.assertEqual(out["tool_calls_count"], 2)
         self.assertEqual(len(out["tool_results"]), 2)

@@ -1,26 +1,45 @@
 ---
 name: scientific-job-lifecycle
-description: "Coordinate a scientific job from method selection and preflight through an authorized submission, monitoring, validation and result handoff on a selected compute site."
+description: "Coordinate a scientific job from preflight resource checks and typed recipe staging through exact-plan authorization, dependency/array execution, log checks, and result handoff."
 ---
 
-# Scientific job lifecycle
+# Scientific Job Lifecycle
 
-1. Select a scientific skill and retain its version, evidence scope and acceptance criteria. The scientific method defines valid inputs, parameters and interpretation; this execution skill handles the run lifecycle.
-2. Freeze input identities and SHA256 digests, parameter files, tool versions and requested outputs. Reuse a compatible archived result before scheduling duplicate work.
-3. Select a runtime/site profile. Establish an allowed write root, explicit executable/environment, resource estimate, dependency graph and authorization scope. Resolve missing inputs and CPU preparation before requesting accelerators.
-4. Create a handoff record using the consuming runtime's declared schema. Separate preflight, submit-ready, submitted, running, scheduler-complete, scientifically-validated and failed states. A valid record is a planning receipt, not permission to submit.
-5. Submit only when the current user instruction or recorded approval covers that exact action. Use the site's access and scheduler skills. Capture the scheduler ID and immutable attempt directory, and monitor actual work as required by that site.
-6. Validate both scheduler outcome and scientific criteria. Save commands, versions, timing scope, logs, failures, output digests and validator results. A zero exit code does not establish a scientifically correct result.
-7. Hand results back as files and a concise evidence receipt. Keep unsupported conclusions and untested portability explicit. Creating a handoff file does not authorize sending a message to anyone.
+## Lifecycle States and Transitions
 
-## Runtime selection
+Keep every stage explicit and auditable; a zero exit code is never equivalent to scientific acceptance:
 
-Use a site profile for access, account/partition, modules, container paths and job policies. Another cluster can add another site profile without changing the scientific procedure. Local execution would need its own profile and user authorization.
+| Stage | Artifact / Evidence | Gate to advance |
+| --- | --- | --- |
+| `preflight` | `check_cluster_resources`, input SHA-256 manifest, tool/arch check | Inputs immutable & readable; account/partition & runtime verified |
+| `submit-ready` | Content-addressed `plan_id` via `prepare_job` or `prepare_recipe` | Separate host/operator approval for exact `plan_id` |
+| `submitted` / `running` | Durable submission intent + `job_id` + descendant-PID GPU watchdog | Reconcile scheduler before any retry after timeout |
+| `scheduler-complete` | `sacct` `COMPLETED` (`0:0`), NFS readback retry passed | Reopen outputs, verify SHA-256 + `log_checks` (`must_not_contain`) |
+| `scientifically-validated` | Domain acceptance checks passed within stated scope | Hand back paths, digests, metrics, and scope limits |
 
-Apply the current user and host authorization policy to each exact action. This guide itself supplies no scheduler execution or scientific validation.
+## Multi-Stage Chaining, Arrays, and Verification
 
-## Scope and reuse decisions
+```sh
+# 1. Freeze inputs and inspect cluster queue before drafting
+sha256sum inputs/* > INPUTS.sha256
+# 2. Chain GPU stage after CPU prep using inputs_from_plan + dependency_afterok
+#    Use array_spec (e.g., 0-49%10) for independent sweeps and clean_env=true for site modules
+# 3. After scheduler exit, verify accounting, finite JSON, and absence of solver warnings
+sacct -j <job_id> --format=JobID,State,ExitCode,Elapsed,MaxRSS -P
+grep -iE "LINCS WARNING|Fatal error|NaN|Segmentation fault" slurm-*.err *.log || true
+python -c "import json, math; d=json.load(open('result.json')); assert all(math.isfinite(v) for v in d.values() if isinstance(v,(int,float)))"
+```
 
-Use the exact vocabulary of the selected schema. This procedure distinguishes preflight, submit-ready, submitted, running, scheduler-complete, scientifically-validated and failed states. If a selected recovery adapter uses planned/preflight-ok/authorized or another vocabulary, record the explicit translation and preserve each state's evidence requirements. Archive-review and preparation actions can finish without a submission stage. Existing user authorization persists when it covers the unchanged action/plan.
+## Runtime Selection and CPU-Before-GPU Split
+
+1. Bind a scientific skill's acceptance criteria before sizing compute; reuse compatible archived results before launching duplicate work.
+2. Stage downloads, builds, database indexing, topology/ligand preparation, and format conversion in CPU-only jobs; allocate GPUs only when prepared inputs exist and chain via `dependency_afterok` / `inputs_from_plan`.
+3. Prefer site-configured typed recipes (`prepare_recipe`) when available so defaults (`clean_env`, `constraint`, `log_checks`) are enforced consistently.
+
+## Stop / Reject Conditions
+
+- **Stop** if submission intent is uncertain after a timeout—reconcile with `squeue`/`sacct` before retrying.
+- **Reject** a run that exits `0` with 0-byte outputs, `NaN`/`Inf` values, triggered `must_not_contain` log patterns, or `0` active GPU samples on a GPU allocation.
+- **Stop** if approval covers a different `plan_id` or modified input/script hash.
 
 [Usage and qualification](../../../../USAGE.md) · [Sources and attribution](../../../../citations/by-skill/scientific-job-lifecycle.md)

@@ -1,20 +1,23 @@
 ---
 name: palmetto-antibody-workflow
-description: "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for antibody workflow."
+description: "Palmetto CPU/GPU resource split for antibody numbering, CDR annotation, structure modeling, and antigen-interface evaluation."
 ---
 
 # Palmetto Antibody Workflow
 
-## Domain handoff
+## Palmetto Resource Profile
 
-Use this site profile for the following task boundary: Apply Palmetto access, isolation and runtime constraints to antibody workflow checks.
+- **Compute tier:** CPU-only (`work1`) for numbering/QC; `A100` or `H100` (`work1`) for deep-learning structure modeling
+- **Typical sizing:** Numbering/QC: 2–4 CPUs, 8–16 GiB RAM, 30 min; Structure inference: 1× `A100`/`H100`, 4–8 CPUs, 32–64 GiB RAM, 1–3 h; use `--array=0-(N-1)%10` for multi-clone panels
+- **Staging & isolation:** Keep IMGT/Chothia numbering databases and model checkpoints read-only; run offline (`HF_HUB_OFFLINE=1`) with per-attempt cache directories.
 
-First apply the matching scientific interpretation skill and portable execution contract. Declare exact input identities/representations and the native operations actually needed. For a readback-only request, inspect existing supplied artifacts instead of launching a new end-to-end computation. Check current package/API/format versions and CPU instruction/device compatibility; an environment failure is not an invalid scientific input. Keep scientific objects and source data immutable and write only new attempt outputs.
+## Output Verification & Stop Conditions
 
-## Configurable execution boundary
+- **Required checks:** Verify heavy/light chain identity and numbering scheme consistency, CDR loop continuity, finite pLDDT/ipTM/interface buried surface area, and non-clashing antigen poses.
+- **Stop / reject:** Reject runs with swapped H/L chain labels, missing framework residues, or 0 active GPU samples on GPU inference.
 
-This optional profile contains site-use instructions only. Supply host, reusable-session settings, account, partition/QOS, executable/container, read roots, output root, caches, thread limits and resources through explicit current configuration. No user/account/host paths, historical results, native wrapper or credentials are bundled. Check the current site documentation and host policy before use.
+## Site Playbooks
 
-Stage in a new authorized attempt directory; direct temporary files, package/JIT/plotting caches and container state there. Do not modify shared runtimes, scientific source inputs or a skills release. Run compute only inside an authorized allocation. Record input/output hashes, exact settings and actual warnings/errors. Check process exit, expected native artifacts, keyed identity/values and scientific scope independently. No install, paid service, weight download, new login, job submission or cancellation is authorized merely by reading this profile.
+Apply [Palmetto Slurm Jobs](../../../sites/jobs/palmetto-slurm-jobs/SKILL.md) for `#SBATCH` preflight, CPU-before-GPU dependency chaining, and the 1,200 s GPU watchdog, and [Palmetto Result Handoff](../../../sites/results/palmetto-result-handoff/SKILL.md) for `sacct`, SHA-256 digests, and NFS readback handling.
 
 [Usage and qualification](../../../../../USAGE.md) · [Sources and attribution](../../../../../citations/by-skill/palmetto-antibody-workflow.md)

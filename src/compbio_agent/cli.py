@@ -2,9 +2,10 @@
 from __future__ import annotations
 
 import argparse
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass
 import fcntl
+import inspect
 import json
 import os
 import re
@@ -13,20 +14,36 @@ import sys
 import tempfile
 from threading import Event, Thread
 
-from langsmith import tracing_context
+try:
+    from langsmith import tracing_context as _tracing_context
+except ImportError:
+    def _tracing_context(*, enabled: bool = False):
+        return nullcontext()
 
+from . import __version__
 from .backends import DemoModel, LocalModel
 from .catalog import SkillCatalog
 from .graph import build_graph
 from .policy import Policy, PolicyError
 from .public_docs import PublicDocs
 from .scheduler import MockScheduler, SlurmExecutor
-from .state import StateStore
-from .tools import make_tools
+from .state import StateStore, compact_history, format_project_brief_markdown
+from . import tools as _tools_mod
+from .ui import (
+    StreamingMarkdownWriter,
+    Theme,
+    format_help,
+    format_plan_card,
+    format_progress_event,
+    format_startup_banner,
+    format_status,
+    render_markdown,
+    supports_color,
+)
 
 
-SCIENTIFIC_CATALOG_SHA256 = "af6154aeedc6559612baf3e89a82ee957cb36ad6f937c728d6b4bcf5e280956e"
-PACKAGED_AGENT_CATALOG_SHA256 = "62eaa55d85f45d5b2784bf8e8094c3b73b29e3f650e026aafd90cd19a8b74690"
+SCIENTIFIC_CATALOG_SHA256 = "ee9f828c37c6eff10711c9dd4101c54e04e7c2f663f634646511b5f3ccf43f24"
+PACKAGED_AGENT_CATALOG_SHA256 = "a5ec97968663469f60f41abb5aa3561930696c1f484dd31d73a3ee0f0cb321b7"
 
 
 @dataclass
@@ -37,6 +54,11 @@ class Runtime:
     tools: dict
     policy: Policy
     scheduler: SlurmExecutor | None
+    site_profile: str = "none"
+    scheduler_mode: str = "mock"
+    bio_api_enabled: bool = False
+    enable_real_submission: bool = False
+    config_path: Path | None = None
 
 
 def resolve_path(value, base: Path) -> Path:
@@ -82,8 +104,25 @@ def checked_catalog(root: Path, expected: str | None = None, include_site: bool 
                         agent_root=agent_root, agent_expected=agent_expected)
 
 
+def _construct_tools(policy, catalog, scheduler, docs, *, recipes_dir: Path | None = None,
+                     bio_api_enabled: bool = False) -> dict:
+    """Safely wire tools via build_tools/make_tools regardless of optional parameter support."""
+    factory = getattr(_tools_mod, "build_tools", None) or _tools_mod.make_tools
+    kwargs = {}
+    try:
+        params = inspect.signature(factory).parameters
+        has_varkw = any(p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values())
+    except (TypeError, ValueError):
+        params, has_varkw = {}, False
+    if recipes_dir is not None and ("recipes_dir" in params or has_varkw):
+        kwargs["recipes_dir"] = recipes_dir
+    if "bio_api_enabled" in params or has_varkw:
+        kwargs["bio_api_enabled"] = bio_api_enabled
+    return factory(policy, catalog, scheduler, docs, **kwargs)
+
+
 def runtime(config, session: str, base: Path, *, approval: str | None = None,
-            use_agent_skills: bool = True) -> Runtime:
+            use_agent_skills: bool = True, config_path: Path | None = None) -> Runtime:
     site = config.get("site", {})
     profile = site.get("profile", "none")
     if profile not in {"none", "slurm", "palmetto"}:
@@ -97,13 +136,31 @@ def runtime(config, session: str, base: Path, *, approval: str | None = None,
     root = resolve_path(config["run_root"], base)
     sessions = StateStore(root / "sessions", session)
     work = root / "workspaces" / sessions.session_id
-    roots = tuple(resolve_path(path, base) for path in config.get("readable_roots", []))
+    roots = list(resolve_path(path, base) for path in config.get("readable_roots", []))
+    workspace_dir_cfg = config.get("workspace_dir")
+    workspace_dir = resolve_path(workspace_dir_cfg, base) if isinstance(workspace_dir_cfg, str) and workspace_dir_cfg.strip() else None
+    if workspace_dir is not None:
+        workspace_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
+        if workspace_dir not in roots:
+            roots.insert(0, workspace_dir)
+    roots = tuple(roots)
     actions = {"inspect", "status"}
+    if config.get("allow_workspace_write", True) is not False:
+        actions.add("write_workspace")
     public_docs = config.get("public_docs", {})
     docs = None
     if public_docs.get("enabled") is True:
         docs = PublicDocs(public_docs.get("urls", []))
         actions.add("network")
+    bio_api_cfg = config.get("bio_api", {})
+    bio_api_enabled = bool(
+        (isinstance(bio_api_cfg, dict) and bio_api_cfg.get("enabled") is True)
+        or config.get("bio_api_enabled") is True
+    )
+    if bio_api_enabled:
+        actions.add("network")
+    recipes_cfg = config.get("recipes_dir")
+    recipes_dir = resolve_path(recipes_cfg, base) if isinstance(recipes_cfg, str) and recipes_cfg.strip() else None
     scheduler_mode = site.get("scheduler", "mock")
     if scheduler_mode not in {"mock", "slurm", "disabled"}:
         raise ValueError("site.scheduler must be mock, slurm, or disabled")
@@ -115,7 +172,13 @@ def runtime(config, session: str, base: Path, *, approval: str | None = None,
         if scheduler_mode == "disabled" or (scheduler_mode == "slurm" and site.get("enable_real_submission") is not True):
             raise PolicyError("This configuration does not permit native Slurm submission")
         actions.add("submit")
-    policy = Policy(work, roots, frozenset(actions), authorized_plan_ids=frozenset({approval} if approval else ()))
+    policy = Policy(
+        work,
+        roots,
+        frozenset(actions),
+        authorized_plan_ids=frozenset({approval} if approval else ()),
+        workspace_dir=workspace_dir,
+    )
     scheduler = None
     if scheduler_mode == "mock":
         scheduler = SlurmExecutor(policy, "example", "mock", runner=MockScheduler())
@@ -126,11 +189,101 @@ def runtime(config, session: str, base: Path, *, approval: str | None = None,
     if kind == "none":
         model = None
     elif kind == "local":
-        model = LocalModel(model_cfg["base_url"], model_cfg.get("name", "gemma-4-31b-it"),
-                           model_cfg.get("max_tokens", 1536), model_cfg.get("timeout_seconds", 120))
+        model = LocalModel(
+            model_cfg["base_url"],
+            model_cfg.get("name", "gemma-4-31b-it"),
+            model_cfg.get("max_tokens", 1536),
+            model_cfg.get("timeout_seconds", 120),
+            temperature=model_cfg.get("temperature", 0.0),
+            top_p=model_cfg.get("top_p"),
+            enable_thinking=bool(model_cfg.get("enable_thinking", False)),
+        )
     else:
         raise ValueError("model.kind must be none or local")
-    return Runtime(catalog, sessions, model, make_tools(policy, catalog, scheduler, docs), policy, scheduler)
+    built_tools = _construct_tools(
+        policy, catalog, scheduler, docs, recipes_dir=recipes_dir, bio_api_enabled=bio_api_enabled
+    )
+    return Runtime(
+        catalog,
+        sessions,
+        model,
+        built_tools,
+        policy,
+        scheduler,
+        site_profile=profile,
+        scheduler_mode=scheduler_mode,
+        bio_api_enabled=bio_api_enabled,
+        enable_real_submission=bool(site.get("enable_real_submission") is True),
+        config_path=config_path,
+    )
+
+
+def build_workspace_brief(current: Runtime) -> dict:
+    """Build a compact (~150-token) read-only workspace snapshot for Turn-1 grounding."""
+    readable_files: list[str] = []
+    for root in current.policy.readable_roots:
+        if not root.is_dir():
+            continue
+        try:
+            children = sorted(root.iterdir(), key=lambda p: p.name)
+        except OSError:
+            continue
+        for child in children:
+            if child.is_symlink():
+                continue
+            try:
+                if not child.resolve().is_relative_to(root):
+                    continue
+            except OSError:
+                continue
+            label = child.name + ("/" if child.is_dir() else "")
+            if label not in readable_files:
+                readable_files.append(label)
+            if len(readable_files) >= 15:
+                break
+        if len(readable_files) >= 15:
+            break
+    pending_plans = 0
+    plans_dir = current.policy.run_root / "plans"
+    receipts_dir = current.policy.run_root / "submissions"
+    if current.scheduler is not None and plans_dir.is_dir():
+        for plan_file in plans_dir.glob("*.json"):
+            if plan_file.is_symlink() or not plan_file.is_file():
+                continue
+            if (receipts_dir / plan_file.name).exists():
+                continue
+            pending_plans += 1
+    ws_created = [row["relative_path"] for row in current.policy.list_workspace_files(limit=10)]
+    recipe_ids: list[str] = []
+    if "list_recipes" in current.tools:
+        try:
+            r_out = current.tools["list_recipes"]()
+            recipe_ids = [str(r.get("id")) for r in (r_out.get("recipes") or []) if isinstance(r, dict) and r.get("id")]
+        except Exception:
+            recipe_ids = []
+    return {
+        "scheduler": current.scheduler_mode,
+        "profile": current.site_profile,
+        "bio_api_enabled": current.bio_api_enabled,
+        "workspace_write_enabled": "write_workspace" in current.policy.allowed_actions,
+        "workspace_dir": str(current.policy.workspace_root),
+        "readable_files": readable_files,
+        "workspace_files": ws_created,
+        "recipes": recipe_ids,
+        "pending_plans": pending_plans,
+    }
+
+
+def format_plan_summary_card(
+    plan_id: str,
+    plan: dict | None,
+    *,
+    config_path: Path | None = None,
+    session: str = "default",
+    theme: Theme | None = None,
+) -> str:
+    """Render a clear, human-readable Plan Summary Card with copy-ready host approval command."""
+    return format_plan_card(plan_id, plan, config_path=config_path, session=session, theme=theme)
 
 
 @contextmanager
@@ -159,15 +312,27 @@ def run_turn(current: Runtime, message: str, controller: dict | None = None) -> 
                 drafts[key] = original(job_name, spec_path, spec_json)
             return drafts[key]
 
+        if hasattr(original, "_tool_meta"):
+            prepare_job._tool_meta = original._tool_meta
         tools["prepare_job"] = prepare_job
-    with locked_turn(current), tracing_context(enabled=False):
+    opts = dict(controller or {})
+    if "workspace_brief" not in opts:
+        opts["workspace_brief"] = build_workspace_brief(current)
+    with locked_turn(current), _tracing_context(enabled=False):
         readback = approval_readback(current, message)
         if readback is not None:
             return readback
-        return build_graph(current.catalog, current.store, current.model, tools, controller).invoke({"message": message})
+        return build_graph(current.catalog, current.store, current.model, tools, opts).invoke({"message": message})
 
 
-_QUEUE_COMMAND = re.compile(r"^\s*(?:please\s+|(?:can|could|would) you\s+|go ahead and\s+)?(?:queue|submit|launch)\b", re.I)
+_QUEUE_COMMAND = re.compile(
+    r"^\s*(?:please\s+|(?:can|could|would) you\s+|go ahead and\s+)?"
+    r"(?:queue|submit|launch)"
+    r"(?:\s+(?:(?:the|this|that|my|our)\s+)?(?:prepared\s+|sealed\s+|pending\s+|slurm\s+|scientific\s+)?"
+    r"(?:job|plan|batch|script|run|sbatch|it|that|this|them|[a-f0-9]{8,64}))?"
+    r"\s*(?:now|please|to slurm|on slurm|on palmetto)?\s*[.!?]?\s*$",
+    re.I,
+)
 
 
 def approval_readback(current: Runtime, message: str) -> dict | None:
@@ -178,7 +343,17 @@ def approval_readback(current: Runtime, message: str) -> dict | None:
     if current.scheduler is not None:
         plans = current.policy.output("plans/.plan-index").parent
         receipts = current.policy.output("submissions/.receipt-index").parent
-        for plan_file in sorted(plans.glob("*.json"))[-20:]:
+        plan_files = []
+        for plan_file in plans.glob("*.json"):
+            if plan_file.is_symlink() or not plan_file.is_file():
+                continue
+            try:
+                mtime = plan_file.stat().st_mtime
+            except OSError:
+                continue
+            plan_files.append((mtime, plan_file))
+        plan_files.sort(key=lambda row: (-row[0], row[1].stem))
+        for _, plan_file in plan_files[:20]:
             if (receipts / plan_file.name).exists():
                 continue
             try:
@@ -209,6 +384,242 @@ def _color(text: str, code: int) -> str:
     return f"\033[{code}m{text}\033[0m" if colored else text
 
 
+def _dim(text: str) -> str:
+    return _color(text, 2)
+
+
+def _resolve_plan_prefix(current: Runtime, prefix: str) -> str:
+    if re.fullmatch(r"[a-f0-9]{64}", prefix):
+        return prefix
+    if not re.fullmatch(r"[a-f0-9]{8,63}", prefix):
+        raise ValueError("Provide a full 64-char plan ID or an 8+ hex character prefix.")
+    plans_dir = current.policy.run_root / "plans"
+    if not plans_dir.is_dir():
+        raise ValueError("No prepared plans exist in this session.")
+    matches = [p.stem for p in plans_dir.glob(f"{prefix}*.json") if p.is_file() and not p.is_symlink()]
+    if not matches:
+        raise ValueError(f"No plan matches prefix '{prefix}'.")
+    if len(matches) > 1:
+        raise ValueError(f"Ambiguous prefix '{prefix}' matches {len(matches)} plans; supply more characters.")
+    return matches[0]
+
+
+def handle_repl_command(
+    current: Runtime,
+    line: str,
+    repl_state: dict,
+    *,
+    theme: Theme | None = None,
+    confirm_fn=None,
+) -> tuple[bool, str | None]:
+    """Execute zero-LLM local REPL commands (`/cmd` or `:cmd`).
+
+    Returns ``(should_exit, output_text)``; returns ``(False, None)`` if ``line``
+    is not a recognized slash/colon command prefix (or unrecognized command prints help).
+    """
+    t = theme or Theme(enabled=False)
+    stripped = line.strip()
+    if not stripped or stripped[0] not in ("/", ":"):
+        return False, None
+    tokens = stripped[1:].split()
+    if not tokens:
+        return False, "Type /help for available commands."
+    cmd = tokens[0].lower()
+    args = tokens[1:]
+
+    if cmd in ("quit", "exit", "q"):
+        return True, None
+
+    if cmd == "help":
+        return False, format_help(theme=t)
+
+    if cmd == "think":
+        repl_state["enable_thinking"] = not bool(repl_state.get("enable_thinking", False))
+        state_label = t.warn("ON") if repl_state["enable_thinking"] else t.muted("OFF")
+        return False, f"Thinking mode: {state_label}"
+
+    if cmd == "status":
+        snap = current.store.load()
+        task = snap.get("task_state", {}) if isinstance(snap.get("task_state"), dict) else {}
+        msgs = snap.get("messages", []) if isinstance(snap.get("messages"), list) else []
+        brief_md = format_project_brief_markdown(task.get("project_brief"))
+        return False, format_status(
+            session_id=current.store.session_id,
+            message_count=len(msgs),
+            turn_count=int(task.get("turn_count", 0)),
+            scheduler_mode=current.scheduler_mode,
+            site_profile=current.site_profile,
+            thinking_on=bool(repl_state.get("enable_thinking")),
+            active_objective=task.get("active_objective"),
+            active_hints=task.get("active_hints") if isinstance(task.get("active_hints"), list) else None,
+            project_brief_md=brief_md or None,
+            theme=t,
+        )
+
+    if cmd == "files":
+        if "list_readable_files" not in current.tools:
+            return False, "No readable_roots are configured for this session."
+        pattern = args[0] if args else "*"
+        try:
+            res = current.tools["list_readable_files"](pattern=pattern, limit=30)
+        except Exception as exc:
+            return False, f"Could not list files: {exc}"
+        files = res.get("files", [])
+        if not files:
+            return False, f"No files matched '{pattern}' under readable_roots or the session workspace."
+        lines = [f"Workspace & readable files ({len(files)}" + (", truncated" if res.get("truncated") else "") + "):"]
+        for row in files:
+            lines.append(f"  {row['path']}  ({row['bytes']} B)")
+        return False, "\n".join(lines)
+
+    if cmd == "plans":
+        if "list_plans" not in current.tools:
+            return False, "Scheduler is disabled for this session."
+        res = current.tools["list_plans"](limit=20)
+        plans = res.get("plans", [])
+        if not plans:
+            return False, "No sealed plans exist in this session."
+        lines = [f"Sealed plans ({len(plans)}, newest first):"]
+        for p in plans:
+            job_str = f" job={p['job_id']}" if p.get("job_id") else ""
+            lines.append(f"  {p['plan_id'][:12]}  {p.get('job_name', '?')}  [{p.get('submission_status')}]{job_str}")
+        return False, "\n".join(lines)
+
+    if cmd == "inspect":
+        if not args:
+            return False, "Usage: /inspect <plan_id_or_prefix>"
+        if current.scheduler is None:
+            return False, "Scheduler is disabled for this session."
+        try:
+            plan_id = _resolve_plan_prefix(current, args[0])
+            payload = current.scheduler._plan(plan_id)
+        except Exception as exc:
+            return False, f"Plan inspection failed: {exc}"
+        return False, format_plan_summary_card(
+            plan_id, payload, config_path=current.config_path, session=current.store.session_id, theme=t
+        )
+
+    if cmd == "approve":
+        if not args:
+            return False, "Usage: /approve <plan_id_or_prefix>  (run /plans to see sealed plan IDs)"
+        if current.scheduler is None:
+            return False, "Scheduler is disabled for this session."
+        try:
+            plan_id = _resolve_plan_prefix(current, args[0])
+            payload = current.scheduler._plan(plan_id)
+        except Exception as exc:
+            return False, f"Could not load sealed plan: {exc}"
+        card = format_plan_summary_card(
+            plan_id, payload, config_path=current.config_path, session=current.store.session_id, theme=t
+        )
+        print(f"\n{card}\n")
+        ask = confirm_fn if callable(confirm_fn) else input
+        prompt_text = t.warn('Submit this exact sealed plan now? Type "yes" to confirm [y/N]: ')
+        try:
+            reply = str(ask(prompt_text)).strip().lower()
+        except (EOFError, KeyboardInterrupt):
+            return False, t.muted("Submission cancelled — plan remains pending.")
+        if reply not in ("y", "yes"):
+            return False, t.muted("Submission cancelled — plan remains pending.")
+        try:
+            if current.scheduler_mode == "disabled" or (
+                current.scheduler_mode == "slurm" and not current.enable_real_submission
+            ):
+                raise PolicyError("This configuration does not permit native Slurm submission")
+            with locked_turn(current):
+                approved_policy = Policy(
+                    current.policy.run_root,
+                    current.policy.readable_roots,
+                    frozenset(set(current.policy.allowed_actions) | {"submit"}),
+                    authorized_plan_ids=frozenset({plan_id}),
+                    workspace_dir=current.policy.workspace_dir,
+                )
+                approved_scheduler = SlurmExecutor(
+                    approved_policy,
+                    current.scheduler.account,
+                    current.scheduler.partition,
+                    current.scheduler.python,
+                    runner=current.scheduler.runner,
+                )
+                receipt = approved_scheduler.submit(plan_id)
+        except Exception as exc:
+            return False, t.error(f"Submission failed: {exc}")
+        job_id = receipt.get("job_id") or receipt.get("slurm_job_id") or "?"
+        status = receipt.get("status") or "submitted"
+        return False, (
+            f"{t.success('Approved and submitted')} ({status})\n"
+            f"  {t.bold('Plan ID:')} {t.accent(plan_id)}\n"
+            f"  {t.bold('Job ID:')}  {t.accent(str(job_id))}\n"
+            f"  {t.muted(f'Track with: /job {job_id}')}"
+        )
+
+    if cmd == "job":
+        if not args:
+            return False, "Usage: /job <job_id>"
+        if current.scheduler is None:
+            return False, "Scheduler is disabled for this session."
+        try:
+            info = current.scheduler.status(args[0])
+        except Exception as exc:
+            return False, f"Status lookup failed: {exc}"
+        lines = [t.bold(f"Job {args[0]} status:")]
+        for key, val in info.items():
+            if val not in (None, "", [], {}):
+                lines.append(f"  {t.bold(str(key) + ':')} {val}")
+        return False, "\n".join(lines)
+
+    if cmd == "skills":
+        snap = current.store.load()
+        selected = snap.get("selected_skills", []) if isinstance(snap.get("selected_skills"), list) else []
+        task = snap.get("task_state", {}) if isinstance(snap.get("task_state"), dict) else {}
+        mem = task.get("session_memory", {}) if isinstance(task.get("session_memory"), dict) else {}
+        lines = [
+            "Last selected skills: " + (", ".join(str(s.get("id")) for s in selected) or "(none)"),
+            "Skills read in session: " + (", ".join(str(s) for s in mem.get("read_skills", [])) or "(none)"),
+        ]
+        return False, "\n".join(lines)
+
+    if cmd == "history":
+        count = 6
+        if args and args[0].isdigit():
+            count = max(1, min(32, int(args[0])))
+        snap = current.store.load()
+        msgs = snap.get("messages", []) if isinstance(snap.get("messages"), list) else []
+        if not msgs:
+            return False, "No saved messages in this session."
+        lines = [f"Recent conversation ({min(count, len(msgs))} of {len(msgs)} messages):"]
+        for msg in msgs[-count:]:
+            role = "You" if msg.get("role") == "user" else "CompBio"
+            snippet = " ".join(str(msg.get("content", "")).split())[:140]
+            lines.append(f"  {role}: {snippet}")
+        return False, "\n".join(lines)
+
+    if cmd == "compact":
+        with locked_turn(current):
+            snap = current.store.load()
+            before = len(snap.get("messages", [])) if isinstance(snap.get("messages"), list) else 0
+            if before <= 6:
+                return False, f"Session has only {before} messages; nothing to compact."
+            compacted = compact_history(snap, keep_recent=6)
+            current.store.save(compacted)
+            after = len(compacted.get("messages", []))
+            brief_md = format_project_brief_markdown(compacted.get("task_state", {}).get("project_brief"))
+        return False, f"Compacted {before - after} older messages into Project Brief ({after} kept).\n" + (brief_md or "")
+
+    if cmd == "reset":
+        with locked_turn(current):
+            snap = current.store.load()
+            task = dict(snap.get("task_state", {})) if isinstance(snap.get("task_state"), dict) else {}
+            task.pop("active_objective", None)
+            task.pop("active_hints", None)
+            task.pop("project_brief", None)
+            snap["task_state"] = task
+            current.store.save(snap)
+        return False, "Cleared active objective, domain hints, and Project Brief (saved history and sealed plans preserved)."
+
+    return False, f"Unknown command '/{cmd}'. Type /help for available commands."
+
+
 @contextmanager
 def waiting():
     if not sys.stdout.isatty():
@@ -233,26 +644,123 @@ def waiting():
             print("\r\033[K", end="", flush=True)
 
 
-def _chat(current: Runtime, message: str | None, json_mode: bool, controller: dict | None) -> int:
+def _setup_readline() -> None:
+    try:
+        import readline  # noqa: F401
+    except ImportError:
+        pass
+
+
+def _chat(
+    current: Runtime,
+    message: str | None,
+    json_mode: bool,
+    controller: dict | None,
+    *,
+    no_color: bool = False,
+) -> int:
     if message:
         result = run_turn(current, message, controller)
         display(result if json_mode else result["response"])
         return int(not result["response_complete"])
     if json_mode or not sys.stdin.isatty():
         raise ValueError("Provide --message for non-interactive chat or structured output")
-    print(f"CompBio · Session {current.store.session_id}\nType :quit to exit.\n")
+    _setup_readline()
+    theme = Theme(enabled=supports_color(sys.stdout, no_color=no_color))
+    repl_state = {"enable_thinking": bool(getattr(current.model, "enable_thinking", False))}
+
+    snap = current.store.load()
+    task = snap.get("task_state", {}) if isinstance(snap.get("task_state"), dict) else {}
+    ws = build_workspace_brief(current)
+    model_name = getattr(current.model, "model", None) or ("demo" if isinstance(current.model, DemoModel) else "none")
+    banner = format_startup_banner(
+        version=__version__,
+        session_id=current.store.session_id,
+        model_name=str(model_name),
+        scheduler_mode=current.scheduler_mode,
+        site_profile=current.site_profile,
+        skill_count=len(getattr(current.catalog, "entries", {})),
+        active_objective=task.get("active_objective"),
+        readable_roots=current.policy.readable_roots,
+        pending_plans=int(ws.get("pending_plans", 0)),
+        theme=theme,
+    )
+    print(f"\n{banner}\n")
+
+    prompt_str = theme.user_prompt("You › ", readline_safe=True)
     while True:
         try:
-            question = input(_color("You > ", 36)).strip()
-        except (EOFError, KeyboardInterrupt):
+            question = input(prompt_str).strip()
+        except EOFError:
+            print(f"\n{theme.muted('Session saved. Goodbye.')}")
+            return 0
+        except KeyboardInterrupt:
+            print(f"\n{theme.muted('(Input cleared — type /quit to exit)')}\n")
+            continue
+        if not question:
+            continue
+        should_exit, cmd_output = handle_repl_command(current, question, repl_state, theme=theme)
+        if should_exit:
+            print(f"\n{theme.muted('Session saved. Goodbye.')}")
+            return 0
+        if cmd_output is not None:
+            print(f"\n{cmd_output}\n")
+            continue
+
+        writer = StreamingMarkdownWriter(sys.stdout, theme)
+        header_printed = [False]
+        response_started = [False]
+        prepared_cards: list[str] = []
+
+        def ensure_header() -> None:
+            if not header_printed[0]:
+                print(f"\n{theme.assistant_header('CompBio')}", flush=True)
+                header_printed[0] = True
+
+        def on_event(ev: dict) -> None:
+            kind = ev.get("event")
+            if kind == "plan_prepared" and ev.get("plan_id"):
+                prepared_cards.append(format_plan_summary_card(
+                    ev["plan_id"],
+                    ev.get("plan"),
+                    config_path=current.config_path,
+                    session=current.store.session_id,
+                    theme=theme,
+                ))
+                return
+            line = format_progress_event(ev, theme=theme)
+            if line:
+                ensure_header()
+                print(line, flush=True)
+
+        def on_token(piece: str) -> None:
+            ensure_header()
+            if not response_started[0]:
+                print(flush=True)
+                response_started[0] = True
+            writer.write(piece)
+
+        turn_opts = dict(controller or {})
+        turn_opts["stream"] = current.model is not None
+        turn_opts["on_token"] = on_token
+        turn_opts["on_event"] = on_event
+        turn_opts["enable_thinking"] = repl_state["enable_thinking"]
+        try:
+            reply = run_turn(current, question, turn_opts)
+        except KeyboardInterrupt:
+            writer.finish()
+            print(f"\n{theme.warn('Turn cancelled.')}\n")
+            continue
+
+        if writer.wrote_any:
+            writer.finish()
             print()
-            return 0
-        if question == ":quit":
-            return 0
-        if question:
-            with waiting():
-                reply = run_turn(current, question, controller)
-            print(f"\n{_color('CompBio', 32)}\n{reply['response']}\n")
+        else:
+            rendered = render_markdown(reply["response"], theme=theme)
+            ensure_header()
+            print(f"\n{rendered}\n")
+        for card in prepared_cards:
+            print(card + "\n")
 
 
 def demo(root: Path) -> dict:
@@ -302,6 +810,8 @@ def parser() -> argparse.ArgumentParser:
         if action == "chat":
             item.add_argument("--message")
             item.add_argument("--json", action="store_true")
+            item.add_argument("--no-color", action="store_true", help="Disable ANSI terminal colors")
+            item.add_argument("-w", "--workdir", type=Path, help="Optional project directory for workspace folder/file creation (defaults to isolated session workspace)")
         if action == "prepare-job":
             item.add_argument("--spec", required=True, type=Path, help="Reviewed scientific-script specification; sources must be under readable_roots")
         if action == "prepare-smoke":
@@ -340,9 +850,11 @@ def main(argv=None) -> int:
             approval = args.plan_id
         config_path = args.config.resolve(strict=True)
         config = json.loads(config_path.read_text(encoding="utf-8"))
-        current = runtime(config, args.session, config_path.parent, approval=approval)
+        if getattr(args, "workdir", None) is not None:
+            config["workspace_dir"] = str(args.workdir.expanduser().resolve())
+        current = runtime(config, args.session, config_path.parent, approval=approval, config_path=config_path)
         if args.command == "chat":
-            return _chat(current, args.message, args.json, config.get("controller"))
+            return _chat(current, args.message, args.json, config.get("controller"), no_color=args.no_color)
         if current.scheduler is None:
             raise PolicyError("The configured scheduler is disabled")
         if args.command == "prepare-smoke":

@@ -1,20 +1,23 @@
 ---
 name: palmetto-single-cell-real-batch-integration
-description: "Apply configurable optional Palmetto access, resource and artifact-readback boundaries for single cell real batch integration."
+description: "Palmetto CPU/GPU profile for multi-sample single-cell batch integration (`Harmony`, `BBKNN`, `scVI`/`scANVI`) with mixing vs bio-conservation metrics."
 ---
 
-# Palmetto Single Cell Real Batch Integration
+# Palmetto Single-Cell Real Batch Integration
 
-## Domain handoff
+## Palmetto Resource Profile
 
-Use this site profile for the following task boundary: Run authorized CPU real-data batch integration review pilots on Palmetto with configured workspace-only output and protected workflows.
+- **Compute tier:** CPU-only (`work1`) for Harmony/BBKNN; `A100` (`work1`) for `scVI`/`scANVI` variational training
+- **Typical sizing:** CPU: 8 CPUs, 32–96 GiB RAM, 1–3 h; GPU (`scVI`): 1× `A100`, 8 CPUs, 32–96 GiB RAM, 1–4 h with owned-process GPU watchdog
+- **Staging & isolation:** Stage validated QC `.h5ad` with explicit `batch_key` and raw counts layer before requesting GPU; write integrated embeddings (`obsm['X_scVI']`/`X_pca_harmony`) to a new `.h5ad`.
 
-First apply the matching scientific interpretation skill and portable execution contract. Declare exact input identities/representations and the native operations actually needed. For a readback-only request, inspect existing supplied artifacts instead of launching a new end-to-end computation. Check current package/API/format versions and CPU instruction/device compatibility; an environment failure is not an invalid scientific input. Keep scientific objects and source data immutable and write only new attempt outputs.
+## Output Verification & Stop Conditions
 
-## Configurable execution boundary
+- **Required checks:** Report both batch-mixing and biological-conservation metrics (e.g., iLISI/cLISI or ASW batch vs celltype), finite latent tensors, and positive GPU activity for neural integrators.
+- **Stop / reject:** Stop if biological condition is confounded with `batch_key` (over-correction risk) or if `scVI` is fed log-transformed floats instead of raw counts.
 
-This optional profile contains site-use instructions only. Supply host, reusable-session settings, account, partition/QOS, executable/container, read roots, output root, caches, thread limits and resources through explicit current configuration. No user/account/host paths, historical results, native wrapper or credentials are bundled. Check the current site documentation and host policy before use.
+## Site Playbooks
 
-Stage in a new authorized attempt directory; direct temporary files, package/JIT/plotting caches and container state there. Do not modify shared runtimes, scientific source inputs or a skills release. Run compute only inside an authorized allocation. Record input/output hashes, exact settings and actual warnings/errors. Check process exit, expected native artifacts, keyed identity/values and scientific scope independently. No install, paid service, weight download, new login, job submission or cancellation is authorized merely by reading this profile.
+Apply [Palmetto Slurm Jobs](../../../sites/jobs/palmetto-slurm-jobs/SKILL.md) for `#SBATCH` preflight, CPU-before-GPU dependency chaining, and the 1,200 s GPU watchdog, and [Palmetto Result Handoff](../../../sites/results/palmetto-result-handoff/SKILL.md) for `sacct`, SHA-256 digests, and NFS readback handling.
 
 [Usage and qualification](../../../../../USAGE.md) · [Sources and attribution](../../../../../citations/by-skill/palmetto-single-cell-real-batch-integration.md)

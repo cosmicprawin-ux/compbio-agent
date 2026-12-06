@@ -87,8 +87,18 @@ def main():
     link_count = 0
     github_roots = {}
     for repo in (scientific, agent):
-        origin = subprocess.check_output(['git', '-C', str(repo), 'remote', 'get-url', 'origin'], text=True).strip()
-        github_roots[urlsplit(origin.removesuffix('.git')).path + '/blob/main/'] = repo
+        if not (repo / '.git').exists():
+            continue
+        try:
+            origin = subprocess.check_output(
+                ['git', '-C', str(repo), 'remote', 'get-url', 'origin'],
+                text=True,
+                stderr=subprocess.DEVNULL,
+            ).strip()
+        except (OSError, subprocess.CalledProcessError):
+            continue
+        if origin:
+            github_roots[urlsplit(origin.removesuffix('.git')).path + '/blob/main/'] = repo
     for repo in (scientific, agent):
         for path in repo.rglob('*.md'):
             if any(part in {'.git', '.venv', 'build', 'dist'} or part.endswith('.egg-info') for part in path.relative_to(repo).parts):
