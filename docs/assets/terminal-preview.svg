@@ -49,7 +49,7 @@
   <text x="24" y="182" class="mono">
     <tspan class="cyan-b">You › </tspan><tspan class="text">Fetch human DHFR (UniProt P00374, PDB 1U72) and methotrexate (CID 126941),</tspan>
   </text>
-  <text x="72" y="202" class="mono text">check what needs attention at pH 7.4, and stage a 500-step OpenMM minimization on Slurm.</text>
+  <text x="72" y="202" class="mono text">check protonation and cofactors at pH 7.4, and stage a 500-step OpenMM minimization on Slurm.</text>
 
   <!-- Assistant Turn 1 (Header + Real Tool Steps + Concise Representative Output) -->
   <text x="24" y="236" class="mono green-b">CompBio</text>
