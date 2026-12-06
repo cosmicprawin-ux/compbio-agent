@@ -397,6 +397,7 @@ def make_tools(policy, catalog, scheduler=None, docs=None, *,
                 "scheduler": payload.get("scheduler"),
                 "submission_status": submission_status,
                 "job_id": job_id,
+                "after_plan_id": payload.get("after_plan_id"),
                 "mtime_utc": datetime.fromtimestamp(mtime, timezone.utc).isoformat(),
             })
             if len(rows) >= limit:
@@ -476,8 +477,8 @@ def make_tools(policy, catalog, scheduler=None, docs=None, *,
             '{"schema":1,"job_name":"run1","script":"scripts/run.py","interpreter":"/abs/path/to/python",'
             '"inputs":{"in.pdb":"<readable_file>"},"resources":{"cpus":2,"memory_gb":4,"minutes":15,"gpus":0},'
             '"outputs":[{"path":"result.json","format":"json","checks":[{"field":"ok","op":"eq","value":true}]}]} '
-            "Optional keys: script_content, script_name, interpreter, arguments, inputs, inputs_from_plan, gpu_type, "
-            "constraint, prepared_inputs (true if gpus>0), clean_env, dependency_afterok, array_spec, qos, signal, log_checks."
+            "Optional keys: script_content, script_name, interpreter, arguments, inputs, inputs_from_plan, after_plan_id, "
+            "gpu_type, constraint, prepared_inputs (true if gpus>0), clean_env, dependency_afterok, array_spec, qos, signal, log_checks."
         ),
         params={
             "job_name": {"description": "Short alphanumeric/hyphen/underscore job name (1-48 chars, default 'compbio-science')."},
@@ -487,7 +488,9 @@ def make_tools(policy, catalog, scheduler=None, docs=None, *,
                     "Inline JSON object string matching the exact schema-1 template in description (mutually exclusive with spec_path). "
                     "Required keys: schema (1), either script (readable/workspace path) OR script_content (inline script text), "
                     "and outputs ([{path, format?, min_bytes?, checks?}]). Optional keys: script_name, interpreter (defaults to configured Python), "
-                    "job_name, arguments, inputs, inputs_from_plan, resources ({cpus, memory_gb, minutes, gpus, gpu_type, constraint}), "
+                    "job_name, arguments, inputs, inputs_from_plan (dict mapping filename -> {plan_id, artifact} ONLY for already-completed plans; never boolean), "
+                    "after_plan_id (64-hex prerequisite plan ID for not-yet-run chained jobs; auto-wires --dependency=afterok and COMPBIO_PREV_WORK_DIR on /approve), "
+                    "resources ({cpus, memory_gb, minutes, gpus, gpu_type, constraint}), "
                     "prepared_inputs (must be true if gpus>0), clean_env, dependency_afterok, array_spec, qos, signal, log_checks."
                 )
             },
@@ -495,7 +498,7 @@ def make_tools(policy, catalog, scheduler=None, docs=None, *,
         error_hint=(
             "Provide exactly one of spec_path or spec_json. Exact required keys: schema(1), either script OR script_content, "
             "outputs([{path,format,min_bytes,checks}]). Optional keys: script_name, interpreter (abs path, defaults to site Python), "
-            "job_name, arguments, inputs, inputs_from_plan, resources(cpus,memory_gb,minutes,gpus,gpu_type,constraint), "
+            "job_name, arguments, inputs, inputs_from_plan, after_plan_id, resources(cpus,memory_gb,minutes,gpus,gpu_type,constraint), "
             "prepared_inputs, clean_env, dependency_afterok, array_spec, qos, signal, log_checks."
         ),
     )
@@ -562,6 +565,34 @@ def make_tools(policy, catalog, scheduler=None, docs=None, *,
         error_hint=f"source must be one of {list(bio_tools.BIO_API_SOURCES)} and identifier must match its clean ID format.",
     )
 
+    def download_bio_file(source: str, identifier: str, relative_path: str = "", overwrite: bool = True) -> dict:
+        """Download a public PDB/mmCIF structure, FASTA sequence, or PubChem SDF directly into the session workspace."""
+        if not isinstance(overwrite, bool):
+            raise ValueError("overwrite must be a boolean")
+        return bio_tools.download_bio_file(
+            policy,
+            source,
+            identifier,
+            relative_path,
+            overwrite=overwrite,
+            enabled=bio_api_enabled,
+        )
+
+    _annotate(
+        download_bio_file,
+        layer="public-api",
+        params={
+            "source": {
+                "description": "Approved public bio file source.",
+                "enum": list(bio_tools.BIO_FILE_SOURCES),
+            },
+            "identifier": {"description": "Clean record identifier (e.g. PDB '1U72', UniProt 'P00374', PubChem CID '126941')."},
+            "relative_path": {"description": "Optional relative destination inside the session workspace (e.g. 'inputs/1u72.pdb'); defaults to '<id>.<ext>'."},
+            "overwrite": {"description": "Replace existing workspace file if true (default true)."},
+        },
+        error_hint=f"source must be one of {list(bio_tools.BIO_FILE_SOURCES)} and identifier must match its clean ID format.",
+    )
+
     registry = RecipeRegistry(recipes_dir) if recipes_dir is not None else RecipeRegistry(None)
 
     def list_recipes(domain: str = "") -> dict:
@@ -605,6 +636,8 @@ def make_tools(policy, catalog, scheduler=None, docs=None, *,
         tools.extend((list_public_docs, read_public_doc))
     if bio_api_enabled:
         tools.append(fetch_bio_record)
+        if "write_workspace" in policy.allowed_actions:
+            tools.append(download_bio_file)
     if policy.readable_roots or "write_workspace" in policy.allowed_actions:
         tools.extend((list_readable_files, inspect_artifact, inspect_structure, inspect_md_log, inspect_table, inspect_fasta))
     if "write_workspace" in policy.allowed_actions:

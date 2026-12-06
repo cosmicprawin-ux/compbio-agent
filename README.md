@@ -5,7 +5,7 @@
 [![CI](https://github.com/cosmicprawin-ux/compbio-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/cosmicprawin-ux/compbio-agent/actions/workflows/ci.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab?style=flat-square)
 ![Skills: 462 Pinned](https://img.shields.io/badge/skills-462%20pinned-2ea043?style=flat-square)
-![Tests: 116 Passing](https://img.shields.io/badge/tests-116%20passing-2ea043?style=flat-square)
+![Tests: 120 Passing](https://img.shields.io/badge/tests-120%20passing-2ea043?style=flat-square)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
 
 Work through scientific questions in a clean local terminal, retrieve SHA-256-verified methods from [CompBio Skills](https://github.com/cosmicprawin-ux/compbio-skills), inspect structures and simulation logs directly, and manage reviewed Slurm jobs, all with stock local weights and zero paid APIs.
@@ -47,7 +47,7 @@ See [docs/architecture.md](docs/architecture.md) for context budgets, KV-cache l
 | --- | --- | --- |
 | **Skills & Workspace** | `find_skills`, `read_skill`, `find_workflows`, `list_readable_files`, `create_workspace_folder`, `write_workspace_file`, `inspect_artifact`, `list_plans`, `inspect_plan`, `list_recipes` | Reads confined to `readable_roots` + workspace (`O_NOFOLLOW`); writes confined strictly to session workspace or `--workdir` |
 | **Biophysics & Math** | `inspect_structure`, `inspect_md_log`, `inspect_table`, `inspect_fasta`, `calc` | Local read-only parsers; `calc` uses a strict AST allowlist (no `eval`/`exec`/imports) |
-| **Opt-In Bio APIs** | `fetch_bio_record` (UniProt, PDB, AFDB, PubChem, ChEMBL, ClinVar, gnomAD, Ensembl, STRING, Reactome, OpenAlex, PubMed, DOI), `read_public_doc` | **Disabled by default**; hardcoded host allowlist, public-IP-pinned TLS, no redirects, byte-capped |
+| **Opt-In Bio APIs** | `fetch_bio_record` (UniProt, PDB, AFDB, PubChem, ChEMBL, ClinVar, gnomAD, Ensembl, STRING, Reactome, OpenAlex, PubMed, DOI), `download_bio_file` (PDB/mmCIF/FASTA/SDF), `read_public_doc` | **Disabled by default**; hardcoded host allowlist, public-IP-pinned TLS, no redirects, byte-capped |
 | **Cluster & Slurm** | `check_cluster_resources`, `prepare_job`, `prepare_recipe`, `scheduler_status`, `read_job_logs`, `verify_plan_artifact` | Model stages sealed plans only; submission requires explicit host `/approve <id>` (`yes/no`) or CLI `approve` |
 
 ## Quickstart
@@ -84,7 +84,7 @@ With native Slurm enabled, the model stages reviewed single-node scripts, job ar
 - **From CLI:** `compbio-agent approve --config CONFIG.json --session SESSION --plan-id <id> --authorize-plan <id>`
 
 Key safeguards (see [docs/slurm.md](docs/slurm.md)):
-- **Reproducible staging:** Single-pass streaming SHA-256 input verification, `inputs_from_plan` artifact chaining, and optional `clean_env` isolation.
+- **Reproducible staging:** Single-pass streaming SHA-256 input verification, multi-step `after_plan_id` / `inputs_from_plan` chaining, and optional `clean_env` isolation.
 - **Native Slurm controls:** Validated `--dependency=afterok`, `--array`, `--qos`, `--signal`, `log_checks`, and NFS readback retry/backoff.
 - **GPU idle protection:** Descendant-PID `/proc` SM telemetry watchdog compatible across `A100` (baseline), `H100`, and `H200` tiers.
 
@@ -96,7 +96,7 @@ Run the offline test suite (no model, GPU, or network required):
 COMPBIO_TEST_SKILLS=../compbio-skills python -m unittest discover -s tests -v
 ```
 
-Checks `116` unit, security, UI, workspace, and Slurm tests, `462/462` SHA-256-pinned skills, `92/92` curated skill queries and `11/11` workflow queries at Rank #1, and cross-repository link integrity (`scripts/validate_skill_libraries.py`). See [docs/evaluation.md](docs/evaluation.md).
+Checks `120` unit, security, UI, workspace, and Slurm tests, `462/462` SHA-256-pinned skills, `92/92` curated skill queries and `11/11` workflow queries at Rank #1, and cross-repository link integrity (`scripts/validate_skill_libraries.py`). See [docs/evaluation.md](docs/evaluation.md).
 
 ## Repository Layout
 

@@ -57,11 +57,12 @@ _TIMING_KEYS = (
 )
 
 _THOUGHT_CHANNEL_RE = re.compile(r"<\|channel>thought\s*(.*?)<channel\|>\s*", re.S)
+_RAW_TOOL_MARKERS = ("<|tool_call>", "<tool_call|>", '<|"|>')
 
 
 def _split_thinking_content(content: str, reasoning: str, enable_thinking: bool) -> tuple[str, str]:
     """Validate visible content and extract reasoning channel when thinking is enabled."""
-    if not isinstance(content, str) or "<|tool_call>" in content:
+    if not isinstance(content, str) or any(marker in content for marker in _RAW_TOOL_MARKERS):
         raise BackendError("The serving backend did not return parsed visible content")
     if "<|channel>thought" in content:
         if not enable_thinking:
@@ -200,7 +201,11 @@ class LocalModel:
             piece = delta.get("content")
             if isinstance(piece, str) and piece:
                 content_parts.append(piece)
-                if callable(on_token) and "<|tool_call>" not in piece and "<|channel>thought" not in piece:
+                if (
+                    callable(on_token)
+                    and not any(marker in piece for marker in _RAW_TOOL_MARKERS)
+                    and "<|channel>thought" not in piece
+                ):
                     on_token(piece)
             for tc in delta.get("tool_calls") or []:
                 idx = tc.get("index", 0)

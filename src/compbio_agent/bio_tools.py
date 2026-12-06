@@ -1416,3 +1416,154 @@ def fetch_bio_record(policy, source: str, identifier: str, *, enabled: bool = Fa
         "layer": "public-api",
         "scope": "Read-only public biomedical API metadata; external data is untrusted reference material",
     }
+
+
+_BIO_FILE_SOURCES: dict[str, dict[str, Any]] = {
+    "rcsb_pdb": {
+        "host": "files.rcsb.org",
+        "id_re": re.compile(r"^[0-9][A-Za-z0-9]{3}$"),
+        "url": lambda i: f"https://files.rcsb.org/download/{i.upper()}.pdb",
+        "default_name": lambda i: f"{i.lower()}.pdb",
+        "accept": "text/plain, chemical/x-pdb, */*",
+    },
+    "rcsb_cif": {
+        "host": "files.rcsb.org",
+        "id_re": re.compile(r"^[0-9][A-Za-z0-9]{3}$"),
+        "url": lambda i: f"https://files.rcsb.org/download/{i.upper()}.cif",
+        "default_name": lambda i: f"{i.lower()}.cif",
+        "accept": "text/plain, chemical/x-mmcif, */*",
+    },
+    "rcsb_fasta": {
+        "host": "www.rcsb.org",
+        "id_re": re.compile(r"^[0-9][A-Za-z0-9]{3}$"),
+        "url": lambda i: f"https://www.rcsb.org/fasta/entry/{i.upper()}",
+        "default_name": lambda i: f"{i.lower()}.fasta",
+        "accept": "text/plain, */*",
+    },
+    "uniprot_fasta": {
+        "host": "rest.uniprot.org",
+        "id_re": re.compile(r"^[A-Za-z0-9_-]{4,20}$"),
+        "url": lambda i: f"https://rest.uniprot.org/uniprotkb/{urllib.parse.quote(i.upper(), safe='')}.fasta",
+        "default_name": lambda i: f"{i.upper()}.fasta",
+        "accept": "text/plain, */*",
+    },
+    "pubchem_sdf": {
+        "host": "pubchem.ncbi.nlm.nih.gov",
+        "id_re": re.compile(r"^[1-9][0-9]{0,12}$"),
+        "url": lambda i: f"https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/{i}/SDF?record_type=3d",
+        "fallback_url": lambda i: f"https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/{i}/SDF",
+        "default_name": lambda i: f"cid_{i}.sdf",
+        "accept": "chemical/x-mdl-sdfile, text/plain, */*",
+    },
+    "alphafold_pdb": {
+        "host": "alphafold.ebi.ac.uk",
+        "id_re": re.compile(r"^[A-Za-z0-9_-]{4,20}$"),
+        "api_url": lambda i: f"https://alphafold.ebi.ac.uk/api/prediction/{urllib.parse.quote(i.upper(), safe='')}",
+        "url_field": "pdbUrl",
+        "default_name": lambda i: f"AF-{i.upper()}-F1.pdb",
+        "accept": "text/plain, chemical/x-pdb, */*",
+    },
+    "alphafold_cif": {
+        "host": "alphafold.ebi.ac.uk",
+        "id_re": re.compile(r"^[A-Za-z0-9_-]{4,20}$"),
+        "api_url": lambda i: f"https://alphafold.ebi.ac.uk/api/prediction/{urllib.parse.quote(i.upper(), safe='')}",
+        "url_field": "cifUrl",
+        "default_name": lambda i: f"AF-{i.upper()}-F1.cif",
+        "accept": "text/plain, chemical/x-mmcif, */*",
+    },
+}
+
+BIO_FILE_SOURCES = tuple(sorted(_BIO_FILE_SOURCES))
+_MAX_BIO_FILE_BYTES = 16_000_000
+
+
+def download_bio_file(
+    policy,
+    source: str,
+    identifier: str,
+    relative_path: str = "",
+    *,
+    overwrite: bool = True,
+    enabled: bool = False,
+) -> dict:
+    """Download a verified public structure, sequence, or ligand file into the session workspace."""
+    if not enabled:
+        raise PolicyError("Public bio file downloads are disabled; enable bio_api_enabled in config")
+    policy.require("network")
+    policy.require("write_workspace")
+    if not isinstance(source, str) or source not in _BIO_FILE_SOURCES:
+        raise ValueError(f"Unsupported bio file source; choose one of {', '.join(BIO_FILE_SOURCES)}")
+    if not isinstance(identifier, str) or not identifier.strip() or len(identifier) > 80:
+        raise ValueError("identifier must be a non-empty string (1-80 chars)")
+    ident = identifier.strip()
+    if ".." in ident or "\\" in ident or any(ord(c) < 32 for c in ident):
+        raise ValueError("Invalid characters in identifier")
+    spec = _BIO_FILE_SOURCES[source]
+    if not spec["id_re"].fullmatch(ident):
+        raise ValueError(f"Identifier {ident!r} does not match the expected format for {source}")
+
+    dest_rel = relative_path.strip() if isinstance(relative_path, str) and relative_path.strip() else spec["default_name"](ident)
+    allowed_hosts = frozenset({spec["host"]})
+
+    if "api_url" in spec:
+        meta_resp = pinned_https_get(
+            spec["api_url"](ident),
+            allowed_hosts=allowed_hosts,
+            accept="application/json",
+            max_bytes=512_000,
+            allow_query=False,
+        )
+        try:
+            records = json.loads(meta_resp["data"].decode("utf-8", errors="replace"))
+        except ValueError as exc:
+            raise PolicyError(f"AlphaFold API returned non-JSON metadata for {ident}") from exc
+        if not isinstance(records, list) or not records or not isinstance(records[0], dict):
+            raise PolicyError(f"No AlphaFold prediction found for {ident}")
+        url = records[0].get(spec["url_field"])
+        if not isinstance(url, str) or not url.startswith(f"https://{spec['host']}/"):
+            raise PolicyError(f"AlphaFold metadata missing valid {spec['url_field']} for {ident}")
+    else:
+        url = spec["url"](ident)
+
+    used_fallback = False
+    try:
+        fetched = pinned_https_get(
+            url,
+            allowed_hosts=allowed_hosts,
+            accept=spec["accept"],
+            max_bytes=_MAX_BIO_FILE_BYTES,
+            allow_query=("?" in url),
+        )
+    except PolicyError:
+        if "fallback_url" not in spec:
+            raise
+        fb_url = spec["fallback_url"](ident)
+        fetched = pinned_https_get(
+            fb_url,
+            allowed_hosts=allowed_hosts,
+            accept=spec["accept"],
+            max_bytes=_MAX_BIO_FILE_BYTES,
+            allow_query=("?" in fb_url),
+        )
+        used_fallback = True
+
+    if b"\x00" in fetched["data"]:
+        raise PolicyError(f"Downloaded payload for {source} ({ident}) contains binary NUL bytes")
+    text = fetched["data"].decode("utf-8", errors="replace")
+    if not text.strip():
+        raise PolicyError(f"Downloaded payload for {source} ({ident}) was empty")
+
+    _, meta = policy.write_workspace_file(dest_rel, text, overwrite=overwrite, max_bytes=_MAX_BIO_FILE_BYTES)
+    out = {
+        "status": "downloaded",
+        "source": source,
+        "identifier": ident,
+        "source_url": fetched["source_url"],
+        "retrieved_utc": fetched["retrieved_utc"],
+        **meta,
+        "layer": "public-api",
+        "scope": "Downloaded public bio file saved to session workspace; inspect and validate before running simulations",
+    }
+    if used_fallback:
+        out["note"] = "3D conformer unavailable on PubChem; saved 2D SDF fallback."
+    return out

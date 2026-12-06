@@ -25,7 +25,7 @@ from .scheduler import (
 
 _ALLOWED_SPEC_FIELDS = frozenset({
     'schema', 'script', 'script_content', 'script_name', 'interpreter', 'arguments', 'inputs', 'inputs_from_plan',
-    'resources', 'outputs', 'job_name', 'prepared_inputs', 'clean_env',
+    'after_plan_id', 'resources', 'outputs', 'job_name', 'prepared_inputs', 'clean_env',
     'dependency_afterok', 'array_spec', 'qos', 'signal', 'log_checks', 'gpu_idle_seconds',
 })
 
@@ -192,6 +192,16 @@ def prepare(executor, spec):
         raise PolicyError('clean_env must be a boolean')
     gpu_idle_seconds = integer(spec.get('gpu_idle_seconds', 1200), 'gpu_idle_seconds', 60, 7200)
     deps = validate_dependency_afterok(spec['dependency_afterok']) if spec.get('dependency_afterok') is not None else None
+    after_plan_id = spec.get('after_plan_id')
+    after_plan_work_dir = None
+    if after_plan_id is not None:
+        if not isinstance(after_plan_id, str) or not re.fullmatch(r'[a-f0-9]{64}', after_plan_id):
+            raise PolicyError('after_plan_id must be a 64-character lowercase SHA-256 hex plan ID')
+        prior_payload = executor._plan(after_plan_id)
+        if prior_payload.get('work_dir'):
+            after_plan_work_dir = str(Path(prior_payload['work_dir']).resolve())
+        elif prior_payload.get('attempt_dir'):
+            after_plan_work_dir = str(Path(prior_payload['attempt_dir']).resolve())
     array_spec = validate_array_spec(spec['array_spec']) if spec.get('array_spec') is not None else None
     qos = validate_qos(spec['qos']) if spec.get('qos') is not None else None
     sig = validate_signal(spec['signal']) if spec.get('signal') is not None else None
@@ -275,6 +285,10 @@ def prepare(executor, spec):
         payload['inputs_from_plan'] = plan_inputs_prov
     if deps is not None:
         payload['dependency_afterok'] = deps
+    if after_plan_id is not None:
+        payload['after_plan_id'] = after_plan_id
+        if after_plan_work_dir is not None:
+            payload['after_plan_work_dir'] = after_plan_work_dir
     if array_spec is not None:
         payload['array_spec'] = array_spec
     if qos is not None:
@@ -298,6 +312,10 @@ def prepare(executor, spec):
     lines += [
         'set -euo pipefail', 'umask 077',
         'export OMP_NUM_THREADS=' + str(r['cpus']),
+    ]
+    if after_plan_work_dir is not None:
+        lines.append('export COMPBIO_PREV_WORK_DIR=' + shlex.quote(after_plan_work_dir))
+    lines += [
         'exec ' + ' '.join(shlex.quote(x) for x in [executor.python, '-B', str(attempt / 'job-worker.py'), str(launch), payload['launch_sha256']]), '',
     ]
     run = attempt / 'run.sbatch'

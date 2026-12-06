@@ -397,6 +397,8 @@ def format_plan_card(
         lines.append(f"{bar} {t.bold('Script name:')} {payload['script_name']}")
     if payload.get("script_path"):
         lines.append(f"{bar} {t.bold('Script:')}      {payload['script_path']}")
+    if payload.get("after_plan_id"):
+        lines.append(f"{bar} {t.bold('After plan:')}  {t.accent(str(payload['after_plan_id'])[:12])} {t.muted('(approve prerequisite first; auto --dependency=afterok)')}")
     lines.append(f"{bar} {t.bold('Resources:')}   " + " | ".join(res_parts))
     if staged_inputs:
         preview = ", ".join(staged_inputs[:6]) + (f" (+{len(staged_inputs) - 6} more)" if len(staged_inputs) > 6 else "")

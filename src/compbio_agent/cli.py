@@ -482,7 +482,8 @@ def handle_repl_command(
         lines = [f"Sealed plans ({len(plans)}, newest first):"]
         for p in plans:
             job_str = f" job={p['job_id']}" if p.get("job_id") else ""
-            lines.append(f"  {p['plan_id'][:12]}  {p.get('job_name', '?')}  [{p.get('submission_status')}]{job_str}")
+            after_str = f" after={str(p['after_plan_id'])[:12]}" if p.get("after_plan_id") else ""
+            lines.append(f"  {p['plan_id'][:12]}  {p.get('job_name', '?')}  [{p.get('submission_status')}]{job_str}{after_str}")
         return False, "\n".join(lines)
 
     if cmd == "inspect":
@@ -562,10 +563,40 @@ def handle_repl_command(
             info = current.scheduler.status(args[0])
         except Exception as exc:
             return False, f"Status lookup failed: {exc}"
-        lines = [t.bold(f"Job {args[0]} status:")]
-        for key, val in info.items():
-            if val not in (None, "", [], {}):
-                lines.append(f"  {t.bold(str(key) + ':')} {val}")
+        sched = info.get("scheduler") or "slurm"
+        lines = [t.bold(f"Job {args[0]} status ({sched}):")]
+        obs = info.get("scheduler_observations")
+        parsed_any = False
+        if isinstance(obs, list):
+            for row in obs:
+                if not isinstance(row, dict):
+                    continue
+                argv = row.get("argv") or []
+                stdout = str(row.get("stdout") or "").strip()
+                if not argv or not stdout:
+                    continue
+                first_line = stdout.splitlines()[0].strip()
+                cols = [c.strip() for c in first_line.split("|")]
+                if argv[0] == "squeue" and len(cols) >= 4:
+                    lines.append(f"  {t.bold('Queue state:')} {cols[2]} ({cols[3]})")
+                    parsed_any = True
+                elif argv[0] == "sacct" and len(cols) >= 5:
+                    state_str = cols[2]
+                    exit_str = cols[3]
+                    elapsed_str = cols[4]
+                    tres_str = cols[5] if len(cols) > 5 and cols[5] else ""
+                    lines.append(f"  {t.bold('State:')}       {state_str} (exit {exit_str})  ·  {t.bold('Elapsed:')} {elapsed_str}")
+                    if tres_str:
+                        lines.append(f"  {t.bold('Resources:')}   {tres_str}")
+                    parsed_any = True
+        if not parsed_any:
+            for key, val in info.items():
+                if key == "scheduler_observations":
+                    continue
+                if val not in (None, "", [], {}):
+                    lines.append(f"  {t.bold(str(key) + ':')} {val}")
+        else:
+            lines.append(f"  {t.muted('Scheduler/accounting only; verify logs or outputs for scientific validity.')}")
         return False, "\n".join(lines)
 
     if cmd == "skills":

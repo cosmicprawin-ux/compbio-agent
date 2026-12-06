@@ -146,6 +146,19 @@ def main():
         raise ValueError('Scientific workspace must be fresh; create a new plan for a restart')
     env = build_child_env(os.environ, plan, root, work, array_task_id=array_task_id)
     (work / 'tmp').mkdir(mode=0o700)
+    # Expose staged read-only inputs directly in work/ as well as $COMPBIO_INPUT_DIR
+    # so scripts opening relative input filenames (e.g. "1u72.pdb") work out of the box.
+    inputs_dir = root / 'inputs'
+    if inputs_dir.is_dir():
+        for name in plan.get('files', {}):
+            if not name.startswith('inputs/'):
+                continue
+            rel = Path(name[len('inputs/'):])
+            src = inputs_dir / rel
+            dst = work / rel
+            if src.is_file() and not dst.exists() and not dst.is_symlink():
+                dst.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+                dst.symlink_to(src)
     started = datetime.datetime.now(datetime.timezone.utc).isoformat()
     child = subprocess.Popen([plan['interpreter'], str(root / 'job-script'), *plan['arguments']],
                              cwd=work, env=env, start_new_session=True)

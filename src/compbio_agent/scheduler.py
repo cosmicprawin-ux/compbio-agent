@@ -330,6 +330,22 @@ class SlurmExecutor:
         if plan_id not in self.policy.authorized_plan_ids:
             raise PolicyError("This exact plan has no host submission authorization")
         payload = self._plan(plan_id)
+        after_plan_id = payload.get("after_plan_id")
+        after_plan_job_id = None
+        if after_plan_id:
+            prev_receipt_path = self.policy.run_root / "submissions" / f"{after_plan_id}.json"
+            if not prev_receipt_path.is_file() or prev_receipt_path.is_symlink():
+                raise PolicyError(
+                    f"Prerequisite plan {after_plan_id[:12]} must be approved and submitted first "
+                    f"(run /approve {after_plan_id[:12]})"
+                )
+            prev_receipt = json.loads(prev_receipt_path.read_text())
+            prev_job = str(prev_receipt.get("job_id") or "").strip()
+            if not re.fullmatch(r"[1-9][0-9]*", prev_job):
+                raise PolicyError(
+                    f"Prerequisite plan {after_plan_id[:12]} does not have a confirmed Slurm job ID yet"
+                )
+            after_plan_job_id = prev_job
         lock = self.policy.output("submissions/" + plan_id + ".lock")
         fd = os.open(lock, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
         try:
@@ -343,12 +359,22 @@ class SlurmExecutor:
                        "created_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                        "owner": getpass.getuser(), "scheduler": self.mode,
                        "script_sha256": payload["script_sha256"], "scientific_status": "unestablished"}
+            if after_plan_id and after_plan_job_id:
+                receipt["after_plan_id"] = after_plan_id
+                receipt["after_plan_job_id"] = after_plan_job_id
             self.policy.create_json("submissions/" + plan_id + ".json", receipt)
             attempt = Path(payload["attempt_dir"])
             log_pattern = "slurm-%A_%a" if payload.get("array_spec") else "slurm-%j"
             args = ["sbatch", "--parsable", "--comment=compbio:" + plan_id[:24],
                     "--chdir=" + str(attempt), "--output=" + str(attempt / f"{log_pattern}.out"),
-                    "--error=" + str(attempt / f"{log_pattern}.err"), payload["script_path"]]
+                    "--error=" + str(attempt / f"{log_pattern}.err")]
+            if after_plan_job_id:
+                dep_ids = [after_plan_job_id]
+                for existing_dep in payload.get("dependency_afterok") or []:
+                    if str(existing_dep) not in dep_ids:
+                        dep_ids.append(str(existing_dep))
+                args.append("--dependency=afterok:" + ":".join(dep_ids))
+            args.append(payload["script_path"])
             try:
                 p = self._run(args, timeout=30)
                 receipt.update({"argv": args, "exit_code": p.returncode, "stdout": p.stdout[:8000], "stderr": p.stderr[:4000]})

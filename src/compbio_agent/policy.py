@@ -172,6 +172,7 @@ class Policy:
         content: str,
         *,
         overwrite: bool = True,
+        max_bytes: int | None = None,
     ) -> tuple[Path, dict]:
         self.require("write_workspace")
         if not isinstance(content, str):
@@ -179,8 +180,9 @@ class Policy:
         if "\x00" in content:
             raise PolicyError("Binary NUL bytes are not permitted in workspace text files")
         encoded = content.encode("utf-8")
-        if len(encoded) > self.max_write_bytes:
-            raise PolicyError(f"Workspace file exceeds {self.max_write_bytes} bytes")
+        cap = self.max_write_bytes if max_bytes is None else min(max(1, int(max_bytes)), 16_000_000)
+        if len(encoded) > cap:
+            raise PolicyError(f"Workspace file exceeds {cap} bytes")
         rel = _normalize_workspace_relpath(relative_path)
         parent = self._ensure_safe_workspace_dir(rel.parts[:-1])
         target = parent / rel.parts[-1]
