@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 356" width="1020" height="356" role="img" aria-label="CompBio Agent architecture: Terminal CLI connects to the LangGraph Controller backed by 462 verified skills, driving local Gemma 4 31B with workspace and bio tools plus host-approved Slurm job pipelines on A100, H100, and H200 GPUs.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 356" width="1020" height="356" role="img" aria-label="CompBio Agent architecture: Terminal CLI connects to the LangGraph Controller backed by 462 verified skills, driving local Gemma 4 31B with workspace and bio tools plus optional host-approved Slurm job pipelines on local GPUs and HPC clusters.">
   <defs>
     <style>
       .canvas { fill: #0d1117; stroke: #30363d; stroke-width: 1.2; }
@@ -56,7 +56,7 @@
   <text x="526" y="99" class="sans-sm">• Runs locally on your GPU</text>
   <text x="526" y="122" class="sans-sm">• Stock open-weight model</text>
   <text x="526" y="145" class="sans-sm">• Up to 65K+ context window</text>
-  <text x="526" y="168" class="sans-sm">• Plans jobs; never submits</text>
+  <text x="526" y="168" class="sans-sm">• Works fully offline</text>
 
   <!-- Column 4 Top: Workspace & Bio Tools -->
   <rect x="756" y="24" width="242" height="79" rx="9" ry="9" class="card"/>
@@ -80,9 +80,9 @@
 
   <!-- Bottom Right: Cluster & GPU Support (receives Sealed Slurm Plans straight down) -->
   <rect x="652" y="238" width="346" height="92" rx="9" ry="9" class="card"/>
-  <text x="668" y="261" class="tag-a">CLUSTER &amp; GPU SUPPORT</text>
-  <text x="668" y="284" class="sans-b">A100 · H100 · H200 GPUs</text>
-  <text x="668" y="308" class="sans-sm">Single-node, array &amp; chained Slurm jobs</text>
+  <text x="668" y="261" class="tag-a">LOCAL &amp; CLUSTER SUPPORT</text>
+  <text x="668" y="284" class="sans-b">Local GPUs &amp; Slurm Clusters</text>
+  <text x="668" y="308" class="sans-sm">Single-node, array &amp; chained job pipelines</text>
 
   <!-- Clean Straight Connecting Arrows -->
   <line x1="232" y1="108" x2="256" y2="108" class="arrow" marker-start="url(#ah)" marker-end="url(#ah)"/>
