@@ -768,9 +768,9 @@ def run_init(
 
     env_path_str: str | None = None
     if environments_file is not None:
-        env_resolved = environments_file.expanduser().resolve(strict=True)
-        load_environments_file(env_resolved)
-        env_path_str = str(env_resolved)
+        raw_env = environments_file.expanduser()
+        load_environments_file(raw_env)
+        env_path_str = str(raw_env.resolve(strict=True))
 
     resolved_run_root = run_root.expanduser().resolve()
     if mode == "local":
@@ -972,7 +972,7 @@ def run_doctor(
         add("catalogs", "warn", "No --config or --skills-root supplied; skipped paired catalog pin check")
 
     # 4. Proxy hygiene
-    proxy_vars = [k for k in ("HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy", "ALL_PROXY") if env_map.get(k)]
+    proxy_vars = [k for k in ("HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy", "ALL_PROXY", "all_proxy") if env_map.get(k)]
     no_proxy = env_map.get("NO_PROXY") or env_map.get("no_proxy") or ""
     if proxy_vars and "127.0.0.1" not in no_proxy:
         add(

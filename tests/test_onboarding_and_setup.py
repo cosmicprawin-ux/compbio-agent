@@ -421,13 +421,28 @@ class InitAndDoctorTests(unittest.TestCase):
         self.assertEqual(cfg["site"]["scheduler"], "disabled")
         self.assertFalse(cfg["model"]["send_chat_template_kwargs"])
 
-        # Refuses overwrite without --force, and refuses symlink output even with --force
+        # Refuses overwrite without --force, and refuses symlink output or symlink environments_file
         with self.assertRaisesRegex(ValueError, "overwrite"):
             run_init(mode="local", skills_root=sci_root, output=out_local, checked_catalog_fn=checked_catalog)
         sym_cfg = self.root / "sym.json"
         sym_cfg.symlink_to(out_local)
         with self.assertRaisesRegex(ValueError, "symlink"):
             run_init(mode="local", skills_root=sci_root, output=sym_cfg, force=True, checked_catalog_fn=checked_catalog)
+        real_envs = self.root / "real_envs.json"
+        real_envs.write_text(
+            json.dumps({"schema_version": 1, "environments": [], "caches": {}, "modules": []}),
+            encoding="utf-8",
+        )
+        sym_envs = self.root / "sym_envs.json"
+        sym_envs.symlink_to(real_envs)
+        with self.assertRaisesRegex(ValueError, "symlink"):
+            run_init(
+                mode="local",
+                skills_root=sci_root,
+                output=self.root / "via_sym_env.json",
+                environments_file=sym_envs,
+                checked_catalog_fn=checked_catalog,
+            )
 
         # Slurm mode with --force
         out_slurm = self.root / "compbio.slurm.json"

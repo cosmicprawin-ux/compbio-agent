@@ -98,7 +98,7 @@ Run the offline test suite (no model, GPU, or network required):
 COMPBIO_TEST_SKILLS=../compbio-skills python -m unittest discover -s tests -v
 ```
 
-Checks `133` unit, security, onboarding, UI, workspace, and Slurm tests, `469/469` SHA-256-pinned skills, `92/92` curated scientific queries, `7/7` setup queries, and `13/13` workflow queries at Rank #1, plus cross-repository link and compliance checks (`scripts/validate_skill_libraries.py`). See [docs/evaluation.md](docs/evaluation.md).
+Checks `133` unit, security, onboarding, UI, workspace, and Slurm tests, `469/469` SHA-256-pinned skills, `91/91` curated scientific queries, `7/7` setup queries, and `13/13` workflow queries at Rank #1, plus cross-repository link and compliance checks (`scripts/validate_skill_libraries.py`). See [docs/evaluation.md](docs/evaluation.md).
 
 ## Repository Layout
 

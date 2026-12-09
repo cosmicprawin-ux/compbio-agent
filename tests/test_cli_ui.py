@@ -81,7 +81,7 @@ class BannerProgressAndMarkdownTests(unittest.TestCase):
             model_name="gemma-4-31b-it",
             scheduler_mode="mock",
             site_profile="none",
-            skill_count=462,
+            skill_count=469,
             theme=plain,
         )
         lines = new_banner.splitlines()
@@ -90,7 +90,7 @@ class BannerProgressAndMarkdownTests(unittest.TestCase):
         self.assertNotIn("v0.5.0", new_banner)
         self.assertIn("my-project (new)", lines[1])
         self.assertIn("Chat (read-only)", lines[2])
-        self.assertIn("Skills: 462", lines[2])
+        self.assertIn("Skills: 469", lines[2])
         self.assertNotIn("\033", new_banner)
 
         colored = Theme(enabled=True)
@@ -100,7 +100,7 @@ class BannerProgressAndMarkdownTests(unittest.TestCase):
             model_name="gemma-4-31b-it",
             scheduler_mode="slurm",
             site_profile="palmetto",
-            skill_count=462,
+            skill_count=469,
             active_objective="Continue 1UBI GROMACS simulation on A100",
             readable_roots=(Path("/tmp/work/1ubi-handoff"),),
             pending_plans=2,
