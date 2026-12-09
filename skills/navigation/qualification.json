@@ -160,6 +160,25 @@
       "material_claim_ledger": "citations/refinement-review.json"
     },
     {
+      "id": "compbio-agent-onboarding-and-serving",
+      "path": "execution/shared/setup/compbio-agent-onboarding-and-serving/SKILL.md",
+      "layer": "execution",
+      "subject": "shared",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-12-09",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/compbio-agent-onboarding-and-serving.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
       "id": "complex-preparation-execution",
       "path": "execution/general-execution/molecular-dynamics/complex-preparation-execution/SKILL.md",
       "layer": "execution",
@@ -236,6 +255,25 @@
       "material_claim_ledger": "citations/refinement-review.json"
     },
     {
+      "id": "docking-and-cheminformatics-setup",
+      "path": "execution/shared/setup/docking-and-cheminformatics-setup/SKILL.md",
+      "layer": "execution",
+      "subject": "shared",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-12-09",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/docking-and-cheminformatics-setup.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
       "id": "endpoint-binding-energy-execution",
       "path": "execution/scientific-workflows/molecular-dynamics/endpoint-binding-energy-execution/SKILL.md",
       "layer": "execution",
@@ -271,6 +309,25 @@
         "material_source_review": "source-verified-revised"
       },
       "public_references": "citations/by-skill/ensemble-numerical-controls.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "environment-isolation-and-packaging-setup",
+      "path": "execution/shared/setup/environment-isolation-and-packaging-setup/SKILL.md",
+      "layer": "execution",
+      "subject": "shared",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-12-09",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/environment-isolation-and-packaging-setup.md",
       "material_claim_ledger": "citations/refinement-review.json"
     },
     {
@@ -578,6 +635,25 @@
       "material_claim_ledger": "citations/refinement-review.json"
     },
     {
+      "id": "licensed-compbio-software-navigation",
+      "path": "execution/shared/setup/licensed-compbio-software-navigation/SKILL.md",
+      "layer": "execution",
+      "subject": "shared",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-12-09",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/licensed-compbio-software-navigation.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
       "id": "manifest-task-binding",
       "path": "execution/shared/agent-workflows/manifest-task-binding/SKILL.md",
       "layer": "execution",
@@ -594,6 +670,25 @@
         "material_source_review": "source-verified-retained"
       },
       "public_references": "citations/by-skill/manifest-task-binding.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "md-engines-environment-setup",
+      "path": "execution/shared/setup/md-engines-environment-setup/SKILL.md",
+      "layer": "execution",
+      "subject": "shared",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-12-09",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/md-engines-environment-setup.md",
       "material_claim_ledger": "citations/refinement-review.json"
     },
     {
@@ -1604,6 +1699,25 @@
       "material_claim_ledger": "citations/refinement-review.json"
     },
     {
+      "id": "structure-prediction-and-plm-weights-setup",
+      "path": "execution/shared/setup/structure-prediction-and-plm-weights-setup/SKILL.md",
+      "layer": "execution",
+      "subject": "shared",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-12-09",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/structure-prediction-and-plm-weights-setup.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
       "id": "structure-runtime-and-parameter-provenance",
       "path": "execution/shared/model-runtimes/structure-runtime-and-parameter-provenance/SKILL.md",
       "layer": "execution",
@@ -1677,6 +1791,25 @@
         "material_source_review": "source-verified-retained"
       },
       "public_references": "citations/by-skill/ternary-complex-evidence-intake.md",
+      "material_claim_ledger": "citations/refinement-review.json"
+    },
+    {
+      "id": "transcriptomics-r-python-setup",
+      "path": "execution/shared/setup/transcriptomics-r-python-setup/SKILL.md",
+      "layer": "execution",
+      "subject": "shared",
+      "recorded_catalog_qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-12-09",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "public_references": "citations/by-skill/transcriptomics-r-python-setup.md",
       "material_claim_ledger": "citations/refinement-review.json"
     },
     {

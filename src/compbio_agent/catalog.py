@@ -123,6 +123,20 @@ _METHOD_ALIASES: dict[str, tuple[str, ...]] = {
     "hdx": ("hdx-ms-peptide-uptake-review",),
     "nmr": ("nmr-chemical-shift-mapping", "nmr-ensemble-restraint-review"),
     "gaff2": ("gaff2-ligand-parameterization",),
+    "micromamba": ("environment-isolation-and-packaging-setup",),
+    "mamba": ("environment-isolation-and-packaging-setup",),
+    "apptainer": ("environment-isolation-and-packaging-setup",),
+    "singularity": ("environment-isolation-and-packaging-setup",),
+    "spack": ("environment-isolation-and-packaging-setup",),
+    "lmod": ("environment-isolation-and-packaging-setup",),
+    "gguf": ("compbio-agent-onboarding-and-serving",),
+    "llamacpp": ("compbio-agent-onboarding-and-serving",),
+    "ollama": ("compbio-agent-onboarding-and-serving",),
+    "lmstudio": ("compbio-agent-onboarding-and-serving",),
+    "mlxlm": ("compbio-agent-onboarding-and-serving",),
+    "eula": ("licensed-compbio-software-navigation",),
+    "schrodinger": ("licensed-compbio-software-navigation",),
+    "maestro": ("licensed-compbio-software-navigation",),
 }
 
 # Lightweight query-time synonym expansion (applied with reduced weight).
@@ -173,7 +187,9 @@ _PROTECTED_SUFFIX_ENDINGS = ("ss", "us", "is", "ics", "os", "as")
 _OPS_QUERY_TERMS = frozenset(
     "palmetto slurm sbatch squeue sacct cluster hpc partition work1 a100 h100 h200 "
     "icelake ssh execute execution submit submission receipt receipts lifecycle "
-    "handoff queue job jobs gpu scratch module conda preflight".split()
+    "handoff queue job jobs gpu scratch module conda preflight "
+    "install installer mamba micromamba pip uv venv apptainer singularity docker "
+    "container spack lmod cmake nvcc gguf llamacpp doctor onboarding license licensed eula".split()
 )
 _COMPOUND_RE = re.compile(r"[a-z0-9]+(?:[-_/][a-z0-9]+)+")
 _ALPHA_DIGIT_RE = re.compile(r"^([a-z]{3,})([0-9]{1,2})$")

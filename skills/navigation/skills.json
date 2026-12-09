@@ -178,6 +178,30 @@
       "reference_metadata": "citations/by-skill/checked-scientific-handoff.md"
     },
     {
+      "id": "compbio-agent-onboarding-and-serving",
+      "display_name": "CompBio Agent onboarding and local LLM serving",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "shared",
+      "domain_label": "Shared",
+      "topic": "setup",
+      "family": "setup",
+      "path": "execution/shared/setup/compbio-agent-onboarding-and-serving/SKILL.md",
+      "description": "Install CompBio Agent, verify paired catalog SHA-256 pins with init and doctor, and serve a local OpenAI-compatible LLM (llama.cpp CUDA/Metal, Ollama, LM Studio, MLX-LM, vLLM) without proxies or redistributed weights.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Bootstrap CompBio Agent",
+        "Local LLM serving with llama-server Ollama LM Studio MLX-LM vLLM",
+        "compbio-agent init and doctor"
+      ],
+      "workflow_ids": [
+        "bootstrap-agent-and-local-llm"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/compbio-agent-onboarding-and-serving.md"
+    },
+    {
       "id": "complex-preparation-execution",
       "display_name": "Complex preparation execution",
       "layer": "execution",
@@ -268,6 +292,29 @@
       "reference_metadata": "citations/by-skill/database-provenance-packaging.md"
     },
     {
+      "id": "docking-and-cheminformatics-setup",
+      "display_name": "Docking and cheminformatics setup",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "shared",
+      "domain_label": "Shared",
+      "topic": "setup",
+      "family": "setup",
+      "path": "execution/shared/setup/docking-and-cheminformatics-setup/SKILL.md",
+      "description": "Set up isolated conda-forge and bioconda environments for RDKit, Meeko, AutoDock Vina, Smina, GNINA, OpenBabel, PROPKA, PoseBusters, HADDOCK3, and DiffDock with clear CPU vs GPU separation.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Install RDKit Meeko AutoDock Vina GNINA OpenBabel environment",
+        "Docking cheminformatics conda-forge bioconda"
+      ],
+      "workflow_ids": [
+        "provision-scientific-environment"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/docking-and-cheminformatics-setup.md"
+    },
+    {
       "id": "endpoint-binding-energy-execution",
       "display_name": "Endpoint binding energy execution",
       "layer": "execution",
@@ -312,6 +359,30 @@
       "reference_notes": [],
       "qualification_link": "QUALIFICATION.md#execution",
       "reference_metadata": "citations/by-skill/ensemble-numerical-controls.md"
+    },
+    {
+      "id": "environment-isolation-and-packaging-setup",
+      "display_name": "Environment isolation and packaging setup",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "shared",
+      "domain_label": "Shared",
+      "topic": "setup",
+      "family": "setup",
+      "path": "execution/shared/setup/environment-isolation-and-packaging-setup/SKILL.md",
+      "description": "Design isolated scientific environments with micromamba, mamba, conda, uv, venv, Lmod modules, Spack, Apptainer, Singularity, or Docker, and inventory existing host tools with compbio-agent discover-envs.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Isolate scientific environments with micromamba conda uv Apptainer Lmod",
+        "Host tool discovery with discover-envs"
+      ],
+      "workflow_ids": [
+        "bootstrap-agent-and-local-llm",
+        "provision-scientific-environment"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/environment-isolation-and-packaging-setup.md"
     },
     {
       "id": "enzyme-learning-and-inference-execution",
@@ -664,6 +735,29 @@
       "reference_metadata": "citations/by-skill/generated-ligand-artifact-intake.md"
     },
     {
+      "id": "licensed-compbio-software-navigation",
+      "display_name": "Licensed compbio software navigation",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "shared",
+      "domain_label": "Shared",
+      "topic": "setup",
+      "family": "setup",
+      "path": "execution/shared/setup/licensed-compbio-software-navigation/SKILL.md",
+      "description": "Navigate commercial, academic-licensed, and EULA-gated computational biology software (Amber pmemd, NAMD, VMD, Rosetta, PyRosetta, Schrodinger, Maestro, MOE, Gaussian, ORCA, MODELLER, AlphaFold 3) via official portals and open-source alternatives.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Official portals and open-source alternatives for licensed compbio software",
+        "EULA commercial academic license navigation"
+      ],
+      "workflow_ids": [
+        "provision-scientific-environment"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/licensed-compbio-software-navigation.md"
+    },
+    {
       "id": "manifest-task-binding",
       "display_name": "Manifest task binding",
       "layer": "execution",
@@ -682,6 +776,29 @@
       "reference_notes": [],
       "qualification_link": "QUALIFICATION.md#execution",
       "reference_metadata": "citations/by-skill/manifest-task-binding.md"
+    },
+    {
+      "id": "md-engines-environment-setup",
+      "display_name": "MD engines environment setup",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "shared",
+      "domain_label": "Shared",
+      "topic": "setup",
+      "family": "setup",
+      "path": "execution/shared/setup/md-engines-environment-setup/SKILL.md",
+      "description": "Draft reviewable Conda/Mamba, CMake/CUDA, Lmod, or Apptainer setups for OpenMM, GROMACS, AmberTools, PLUMED, and trajectory libraries while directing licensed Amber pmemd or NAMD requests to official portals.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Install OpenMM GROMACS AmberTools PLUMED environment",
+        "Compile GROMACS CUDA CMake SIMD"
+      ],
+      "workflow_ids": [
+        "provision-scientific-environment"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/md-engines-environment-setup.md"
     },
     {
       "id": "membrane-protein-preparation-execution",
@@ -1866,6 +1983,29 @@
       "reference_metadata": "citations/by-skill/stage-evidence-reconciliation.md"
     },
     {
+      "id": "structure-prediction-and-plm-weights-setup",
+      "display_name": "Structure prediction and PLM weights setup",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "shared",
+      "domain_label": "Shared",
+      "topic": "setup",
+      "family": "setup",
+      "path": "execution/shared/setup/structure-prediction-and-plm-weights-setup/SKILL.md",
+      "description": "Configure isolated Python/PyTorch/JAX environments and read-only local model weight caches for AlphaFold 3, ColabFold, Boltz-2, Chai-1, ESMFold, ESM-2, ESM3, RFdiffusion, and LigandMPNN via official upstream portals.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Configure AlphaFold3 Boltz-2 Chai-1 ColabFold ESM-2 cache and environment",
+        "HF_HOME TORCH_HOME offline model cache"
+      ],
+      "workflow_ids": [
+        "provision-scientific-environment"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/structure-prediction-and-plm-weights-setup.md"
+    },
+    {
       "id": "structure-runtime-and-parameter-provenance",
       "display_name": "Structure runtime and parameter provenance",
       "layer": "execution",
@@ -1971,6 +2111,29 @@
       "reference_metadata": "citations/by-skill/ternary-complex-evidence-intake.md"
     },
     {
+      "id": "transcriptomics-r-python-setup",
+      "display_name": "Transcriptomics R and Python setup",
+      "layer": "execution",
+      "layer_label": "Portable execution",
+      "domain": "shared",
+      "domain_label": "Shared",
+      "topic": "setup",
+      "family": "setup",
+      "path": "execution/shared/setup/transcriptomics-r-python-setup/SKILL.md",
+      "description": "Provision separate Python (Scanpy, AnnData, Salmon, CellTypist) and R/Bioconductor (DESeq2, edgeR, tximport, SoupX, miloR) environments with conda-forge and bioconda to prevent shared-library ABI clashes.",
+      "material_source_review": "source-verified-retained",
+      "search_aliases": [
+        "Separate Python Scanpy and R Bioconductor DESeq2 conda environments",
+        "Bioconductor R_LIBS_USER isolation"
+      ],
+      "workflow_ids": [
+        "provision-scientific-environment"
+      ],
+      "reference_notes": [],
+      "qualification_link": "QUALIFICATION.md#execution",
+      "reference_metadata": "citations/by-skill/transcriptomics-r-python-setup.md"
+    },
+    {
       "id": "typed-evidence-tool-review",
       "display_name": "Typed evidence tool review",
       "layer": "execution",
@@ -2008,17 +2171,17 @@
       "topic": "chemical-analysis",
       "family": "chemical-analysis",
       "path": "execution/general-execution/chemical-analysis/variant-drug-evidence-intake/SKILL.md",
-      "description": "Assemble a portable variant\u2013compound evidence ledger with reference, background, assay, source-lineage and prediction provenance before drug-response interpretation.",
+      "description": "Assemble a portable variant–compound evidence ledger with reference, background, assay, source-lineage and prediction provenance before drug-response interpretation.",
       "material_source_review": "source-verified-retained",
       "search_aliases": [
-        "Intake variant\u2013drug evidence",
-        "Variant\u2013drug intake: local interchange fields and missingness"
+        "Intake variant–drug evidence",
+        "Variant–drug intake: local interchange fields and missingness"
       ],
       "workflow_ids": [],
       "reference_notes": [
         {
           "path": "references/guide-64ef614c506862dc.md",
-          "display_name": "Variant\u2013drug intake: local interchange fields and missingness"
+          "display_name": "Variant–drug intake: local interchange fields and missingness"
         }
       ],
       "qualification_link": "QUALIFICATION.md#execution",

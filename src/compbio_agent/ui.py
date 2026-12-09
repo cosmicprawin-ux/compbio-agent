@@ -423,6 +423,7 @@ def format_help(theme: Theme | None = None) -> str:
     t = theme or Theme(enabled=False)
     rows = [
         ("/status", "Show session state, mode, active objective, and Project Brief"),
+        ("/env [filter]", "Show discovered read-only environments from environments_file"),
         ("/files [pattern]", "List readable workspace files"),
         ("/plans", "List sealed plans in this session (newest first)"),
         ("/inspect <id>", "Show Plan Summary Card for a full ID or 8+ hex prefix"),

@@ -6,9 +6,84 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 from urllib.parse import unquote, urlsplit
+
+FORBIDDEN_SECRET_KEYS = ('license_key', 'api_key', 'token', 'secret', 'password', 'key_modeller')
+UNOFFICIAL_MIRROR_RE = re.compile(
+    r'(?:https?://(?:www\.)?(?:mega\.nz|drive\.google\.com|dropbox\.com|mediafire\.com|'
+    r'1fichier\.com|anonfiles\.com|pan\.baidu\.com)|magnet:\?)',
+    re.I,
+)
+YAML_SECRET_KEY_RE = re.compile(
+    r'^\s*(?:-\s*)?[\'"]?(?:[A-Za-z0-9_-]*(?:license_key|licensekey|api_key|apikey|key_modeller|modeller_key)[A-Za-z0-9_-]*|'
+    r'(?:[A-Za-z0-9]+[_-])*(?:token|secret|password|passwd)(?:[_-][A-Za-z0-9]+)*)[\'"]?\s*:',
+    re.I | re.M,
+)
+
+
+def _is_forbidden_key(key: str) -> bool:
+    norm = str(key).strip().lower().replace('-', '_')
+    if norm in FORBIDDEN_SECRET_KEYS:
+        return True
+    if any(
+        compound in norm
+        for compound in ('license_key', 'licensekey', 'api_key', 'apikey', 'key_modeller', 'modeller_key')
+    ):
+        return True
+    parts = set(norm.split('_'))
+    return bool(parts & {'token', 'secret', 'password', 'passwd'})
+
+
+def _check_json_secret_keys(obj, rel_path: str, errors: list[str], key_path: str = '') -> None:
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            loc = f'{key_path}.{k}' if key_path else str(k)
+            if _is_forbidden_key(str(k)):
+                errors.append(f'Forbidden credential/license-key field in {rel_path}: {loc}')
+            _check_json_secret_keys(v, rel_path, errors, loc)
+    elif isinstance(obj, list):
+        for idx, item in enumerate(obj):
+            _check_json_secret_keys(item, rel_path, errors, f'{key_path}[{idx}]')
+
+
+def check_repo_compliance(agent: Path) -> list[str]:
+    """Reject credential/license-key config fields and unofficial weight mirrors."""
+    errors: list[str] = []
+    # 1. JSON configs/inventories under examples/ and repo root
+    json_targets = list((agent / 'examples').rglob('*.json')) if (agent / 'examples').is_dir() else []
+    json_targets.extend(p for p in agent.glob('environments*.json') if p.is_file())
+    for jpath in json_targets:
+        try:
+            payload = json.loads(jpath.read_text(encoding='utf-8'))
+        except (OSError, ValueError) as exc:
+            errors.append(f'Unreadable JSON in compliance check ({jpath.relative_to(agent)}): {exc}')
+            continue
+        _check_json_secret_keys(payload, str(jpath.relative_to(agent)), errors)
+
+    # 2. YAML templates under examples/
+    if (agent / 'examples').is_dir():
+        for ext in ('*.yml', '*.yaml'):
+            for ypath in (agent / 'examples').rglob(ext):
+                text = ypath.read_text(encoding='utf-8', errors='replace')
+                if YAML_SECRET_KEY_RE.search(text):
+                    errors.append(f'Forbidden credential/license-key field in {ypath.relative_to(agent)}')
+
+    # 3. Unofficial weight mirrors across skills, examples, docs, README, and WORKFLOWS
+    scan_dirs = [agent / d for d in ('skills', 'examples', 'docs') if (agent / d).is_dir()]
+    scan_files = [agent / name for name in ('README.md', 'WORKFLOWS.md') if (agent / name).is_file()]
+    for folder in scan_dirs:
+        for fpath in folder.rglob('*'):
+            if fpath.is_file() and fpath.suffix in {'.md', '.json', '.yml', '.yaml', '.sh', '.sbatch'}:
+                scan_files.append(fpath)
+    for fpath in scan_files:
+        text = fpath.read_text(encoding='utf-8', errors='replace')
+        match = UNOFFICIAL_MIRROR_RE.search(text)
+        if match:
+            errors.append(f'Unofficial weight/software mirror URL in {fpath.relative_to(agent)}: {match.group(0)}')
+    return errors
 
 
 def main():
@@ -126,6 +201,7 @@ def main():
                 elif url.fragment and target.suffix == '.md':
                     if unquote(url.fragment) not in helpers.markdown_anchors(helpers.MARKDOWN_FENCES.sub('', target.read_text())):
                         errors.append(f'Missing anchor: {path.relative_to(repo)}: {link}')
+    errors.extend(check_repo_compliance(agent))
     if errors:
         print('\n'.join(errors), file=sys.stderr)
         return 1

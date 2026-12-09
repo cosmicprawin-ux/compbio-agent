@@ -1,0 +1,12 @@
+name: compbio-docking-chem
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - rdkit
+  - vina
+  - meeko
+  - openbabel
+  - propka
+  - scipy
+  - pandas

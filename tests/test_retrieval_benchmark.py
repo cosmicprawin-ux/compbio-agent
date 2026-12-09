@@ -237,8 +237,8 @@ class PairedCatalogRetrievalBenchmark(unittest.TestCase):
         report = self.catalog.verify()
         self.assertTrue(report["ok"], f"Catalog integrity failures: {report['failures'][:5]}")
         self.assertEqual(report["catalogs"]["scientific"]["verified"], 372)
-        self.assertEqual(report["catalogs"]["agent"]["verified"], 90)
-        self.assertEqual(report["total"], 462)
+        self.assertEqual(report["catalogs"]["agent"]["verified"], 97)
+        self.assertEqual(report["total"], 469)
 
     def test_all_curated_retrieval_queries(self):
         failures = []

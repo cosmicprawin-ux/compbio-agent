@@ -3,9 +3,9 @@
   "release": "0.4.0",
   "status": "CompBio Agent execution and Palmetto skills catalog",
   "counts": {
-    "entries": 90,
+    "entries": 97,
     "layers": {
-      "execution": 58,
+      "execution": 65,
       "palmetto": 32
     }
   },
@@ -287,6 +287,45 @@
       ]
     },
     {
+      "id": "compbio-agent-onboarding-and-serving",
+      "name": "compbio-agent-onboarding-and-serving",
+      "layer": "execution",
+      "subject": "shared",
+      "topic": "setup",
+      "family": "setup",
+      "path": "execution/shared/setup/compbio-agent-onboarding-and-serving/SKILL.md",
+      "description": "Install CompBio Agent, verify paired catalog SHA-256 pins with init and doctor, and serve a local OpenAI-compatible LLM (llama.cpp CUDA/Metal, Ollama, LM Studio, MLX-LM, vLLM) without proxies or redistributed weights.",
+      "sha256": "e5e1cb1c0d1043add12fec83f8b75fe041039831289ec210a38145fc710c241d",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-12-09",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "keywords": [
+        "onboarding",
+        "install",
+        "init",
+        "doctor",
+        "llama-server",
+        "llamacpp",
+        "gguf",
+        "ollama",
+        "lmstudio",
+        "mlxlm",
+        "vllm",
+        "serving",
+        "proxy",
+        "loopback",
+        "metal"
+      ]
+    },
+    {
       "id": "complex-preparation-execution",
       "name": "complex-preparation-execution",
       "layer": "execution",
@@ -427,6 +466,44 @@
       ]
     },
     {
+      "id": "docking-and-cheminformatics-setup",
+      "name": "docking-and-cheminformatics-setup",
+      "layer": "execution",
+      "subject": "shared",
+      "topic": "setup",
+      "family": "setup",
+      "path": "execution/shared/setup/docking-and-cheminformatics-setup/SKILL.md",
+      "description": "Set up isolated conda-forge and bioconda environments for RDKit, Meeko, AutoDock Vina, Smina, GNINA, OpenBabel, PROPKA, PoseBusters, HADDOCK3, and DiffDock with clear CPU vs GPU separation.",
+      "sha256": "6fa6144350ec13d346693e168d801ff853ca5a12edee55d0d03894dc1ccf4394",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-12-09",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "keywords": [
+        "install",
+        "conda",
+        "bioconda",
+        "mamba",
+        "apptainer",
+        "rdkit",
+        "meeko",
+        "vina",
+        "smina",
+        "gnina",
+        "openbabel",
+        "posebusters",
+        "haddock3",
+        "diffdock"
+      ]
+    },
+    {
       "id": "endpoint-binding-energy-execution",
       "name": "endpoint-binding-energy-execution",
       "layer": "execution",
@@ -492,6 +569,45 @@
         "numerical",
         "controls",
         "execution"
+      ]
+    },
+    {
+      "id": "environment-isolation-and-packaging-setup",
+      "name": "environment-isolation-and-packaging-setup",
+      "layer": "execution",
+      "subject": "shared",
+      "topic": "setup",
+      "family": "setup",
+      "path": "execution/shared/setup/environment-isolation-and-packaging-setup/SKILL.md",
+      "description": "Design isolated scientific environments with micromamba, mamba, conda, uv, venv, Lmod modules, Spack, Apptainer, Singularity, or Docker, and inventory existing host tools with compbio-agent discover-envs.",
+      "sha256": "b75928ed38b35c71d761cdd03018fa74fe6aeab1f019d0835dc879fad6112178",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-12-09",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "keywords": [
+        "install",
+        "micromamba",
+        "mamba",
+        "conda",
+        "uv",
+        "venv",
+        "apptainer",
+        "singularity",
+        "docker",
+        "container",
+        "spack",
+        "lmod",
+        "cmake",
+        "nvcc",
+        "discover-envs"
       ]
     },
     {
@@ -1081,6 +1197,46 @@
       ]
     },
     {
+      "id": "licensed-compbio-software-navigation",
+      "name": "licensed-compbio-software-navigation",
+      "layer": "execution",
+      "subject": "shared",
+      "topic": "setup",
+      "family": "setup",
+      "path": "execution/shared/setup/licensed-compbio-software-navigation/SKILL.md",
+      "description": "Navigate commercial, academic-licensed, and EULA-gated computational biology software (Amber pmemd, NAMD, VMD, Rosetta, PyRosetta, Schrodinger, Maestro, MOE, Gaussian, ORCA, MODELLER, AlphaFold 3) via official portals and open-source alternatives.",
+      "sha256": "ef80b8eeed66e5691d2bea28136173031fe8b5073ddc0e63fb019bf34b4a76b3",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-12-09",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "keywords": [
+        "license",
+        "licensed",
+        "eula",
+        "commercial",
+        "academic",
+        "portal",
+        "schrodinger",
+        "maestro",
+        "moe",
+        "gaussian",
+        "orca",
+        "modeller",
+        "amber",
+        "namd",
+        "vmd",
+        "rosetta"
+      ]
+    },
+    {
       "id": "manifest-task-binding",
       "name": "manifest-task-binding",
       "layer": "execution",
@@ -1110,6 +1266,43 @@
         "task",
         "binding",
         "execution"
+      ]
+    },
+    {
+      "id": "md-engines-environment-setup",
+      "name": "md-engines-environment-setup",
+      "layer": "execution",
+      "subject": "shared",
+      "topic": "setup",
+      "family": "setup",
+      "path": "execution/shared/setup/md-engines-environment-setup/SKILL.md",
+      "description": "Draft reviewable Conda/Mamba, CMake/CUDA, Lmod, or Apptainer setups for OpenMM, GROMACS, AmberTools, PLUMED, and trajectory libraries while directing licensed Amber pmemd or NAMD requests to official portals.",
+      "sha256": "76af627653f866694b3f809b8c113fb5704fdd509726a918ba2c33361c6a65b4",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-12-09",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "keywords": [
+        "install",
+        "conda",
+        "mamba",
+        "cmake",
+        "nvcc",
+        "apptainer",
+        "openmm",
+        "gromacs",
+        "ambertools",
+        "plumed",
+        "namd",
+        "simd",
+        "cuda"
       ]
     },
     {
@@ -2989,6 +3182,46 @@
       ]
     },
     {
+      "id": "structure-prediction-and-plm-weights-setup",
+      "name": "structure-prediction-and-plm-weights-setup",
+      "layer": "execution",
+      "subject": "shared",
+      "topic": "setup",
+      "family": "setup",
+      "path": "execution/shared/setup/structure-prediction-and-plm-weights-setup/SKILL.md",
+      "description": "Configure isolated Python/PyTorch/JAX environments and read-only local model weight caches for AlphaFold 3, ColabFold, Boltz-2, Chai-1, ESMFold, ESM-2, ESM3, RFdiffusion, and LigandMPNN via official upstream portals.",
+      "sha256": "85a2f919be3b3a533361061815e154e8d7b10da826a2d872f9847a67d75c8c41",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-12-09",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "keywords": [
+        "install",
+        "conda",
+        "mamba",
+        "apptainer",
+        "cache",
+        "hf_home",
+        "torch_home",
+        "offline",
+        "cuda",
+        "pytorch",
+        "jax",
+        "colabfold",
+        "boltz2",
+        "chai1",
+        "esm2",
+        "esm3"
+      ]
+    },
+    {
       "id": "structure-runtime-and-parameter-provenance",
       "name": "structure-runtime-and-parameter-provenance",
       "layer": "execution",
@@ -3131,6 +3364,45 @@
       ]
     },
     {
+      "id": "transcriptomics-r-python-setup",
+      "name": "transcriptomics-r-python-setup",
+      "layer": "execution",
+      "subject": "shared",
+      "topic": "setup",
+      "family": "setup",
+      "path": "execution/shared/setup/transcriptomics-r-python-setup/SKILL.md",
+      "description": "Provision separate Python (Scanpy, AnnData, Salmon, CellTypist) and R/Bioconductor (DESeq2, edgeR, tximport, SoupX, miloR) environments with conda-forge and bioconda to prevent shared-library ABI clashes.",
+      "sha256": "15a938da985a448670aa0df6f23a4e3020e2e045d521aad1244bf5bfb6d01f4f",
+      "qualification": {
+        "scope": "instructional_procedure_only",
+        "bundled_executable_helpers": false,
+        "native_validation": "not_established_by_this_public_package",
+        "scientific_or_agent_benefit": "not_established_by_packaging",
+        "currency_review": {
+          "cutoff": "2026-12-09",
+          "version_sensitive_update_retained": false
+        },
+        "material_source_review": "source-verified-retained"
+      },
+      "keywords": [
+        "install",
+        "conda",
+        "bioconda",
+        "mamba",
+        "r-base",
+        "bioconductor",
+        "deseq2",
+        "edger",
+        "tximport",
+        "soupx",
+        "milor",
+        "scanpy",
+        "anndata",
+        "salmon",
+        "r_libs_user"
+      ]
+    },
+    {
       "id": "typed-evidence-tool-review",
       "name": "typed-evidence-tool-review",
       "layer": "execution",
@@ -3171,7 +3443,7 @@
       "topic": "chemical-analysis",
       "family": "chemical-analysis",
       "path": "execution/general-execution/chemical-analysis/variant-drug-evidence-intake/SKILL.md",
-      "description": "Assemble a portable variant\u2013compound evidence ledger with reference, background, assay, source-lineage and prediction provenance before drug-response interpretation.",
+      "description": "Assemble a portable variant–compound evidence ledger with reference, background, assay, source-lineage and prediction provenance before drug-response interpretation.",
       "sha256": "b6e4906072c534c42f47900ca4fd112528b7bc2b4f9003ac00128cb35fc120bf",
       "qualification": {
         "scope": "instructional_procedure_only",

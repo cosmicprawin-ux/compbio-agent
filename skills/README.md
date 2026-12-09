@@ -1,6 +1,6 @@
 # CompBio Agent skills
 
-CompBio Agent bundles a catalog of 58 general execution skills and 32 optional Clemson Palmetto skills. These operational guides cover environment checks, job and file procedures, and artifact verification. Scientific methods come from the separately pinned CompBio Skills checkout.
+CompBio Agent bundles a catalog of 65 general execution skills (including 7 setup and licensing guides) and 32 optional Clemson Palmetto skills. These operational guides cover environment setup, host readiness, job and file procedures, and artifact verification. Scientific methods come from the separately pinned CompBio Skills checkout.
 
 | Guidance | Where to start |
 | --- | --- |

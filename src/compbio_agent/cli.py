@@ -24,6 +24,15 @@ from . import __version__
 from .backends import DemoModel, LocalModel
 from .catalog import SkillCatalog
 from .graph import build_graph
+from .onboarding import (
+    discover_environments,
+    format_doctor_report,
+    format_env_brief_line,
+    format_env_repl,
+    load_environments_file,
+    run_doctor,
+    run_init,
+)
 from .policy import Policy, PolicyError
 from .public_docs import PublicDocs
 from .scheduler import MockScheduler, SlurmExecutor
@@ -43,7 +52,7 @@ from .ui import (
 
 
 SCIENTIFIC_CATALOG_SHA256 = "ee9f828c37c6eff10711c9dd4101c54e04e7c2f663f634646511b5f3ccf43f24"
-PACKAGED_AGENT_CATALOG_SHA256 = "a5ec97968663469f60f41abb5aa3561930696c1f484dd31d73a3ee0f0cb321b7"
+PACKAGED_AGENT_CATALOG_SHA256 = "7044ca67412ceeaeea0b75eb5a47232bbdb9bc5b27add494e52a296f6619d8c2"
 
 
 @dataclass
@@ -59,6 +68,8 @@ class Runtime:
     bio_api_enabled: bool = False
     enable_real_submission: bool = False
     config_path: Path | None = None
+    env_inventory: dict | None = None
+    environments_file: Path | None = None
 
 
 def resolve_path(value, base: Path) -> Path:
@@ -105,7 +116,8 @@ def checked_catalog(root: Path, expected: str | None = None, include_site: bool 
 
 
 def _construct_tools(policy, catalog, scheduler, docs, *, recipes_dir: Path | None = None,
-                     bio_api_enabled: bool = False) -> dict:
+                     bio_api_enabled: bool = False, allow_job_prep: bool = True,
+                     env_inventory: dict | None = None) -> dict:
     """Safely wire tools via build_tools/make_tools regardless of optional parameter support."""
     factory = getattr(_tools_mod, "build_tools", None) or _tools_mod.make_tools
     kwargs = {}
@@ -118,6 +130,10 @@ def _construct_tools(policy, catalog, scheduler, docs, *, recipes_dir: Path | No
         kwargs["recipes_dir"] = recipes_dir
     if "bio_api_enabled" in params or has_varkw:
         kwargs["bio_api_enabled"] = bio_api_enabled
+    if "allow_job_prep" in params or has_varkw:
+        kwargs["allow_job_prep"] = allow_job_prep
+    if env_inventory is not None and ("env_inventory" in params or has_varkw):
+        kwargs["env_inventory"] = env_inventory
     return factory(policy, catalog, scheduler, docs, **kwargs)
 
 
@@ -161,6 +177,15 @@ def runtime(config, session: str, base: Path, *, approval: str | None = None,
         actions.add("network")
     recipes_cfg = config.get("recipes_dir")
     recipes_dir = resolve_path(recipes_cfg, base) if isinstance(recipes_cfg, str) and recipes_cfg.strip() else None
+    env_file_cfg = config.get("environments_file")
+    environments_file: Path | None = None
+    env_inventory: dict | None = None
+    if env_file_cfg is not None:
+        if not isinstance(env_file_cfg, str) or not env_file_cfg.strip():
+            raise ValueError("environments_file must be a non-empty file path string")
+        raw_env_path = base / Path(env_file_cfg).expanduser()
+        env_inventory = load_environments_file(raw_env_path)
+        environments_file = raw_env_path.resolve()
     scheduler_mode = site.get("scheduler", "mock")
     if scheduler_mode not in {"mock", "slurm", "disabled"}:
         raise ValueError("site.scheduler must be mock, slurm, or disabled")
@@ -197,11 +222,19 @@ def runtime(config, session: str, base: Path, *, approval: str | None = None,
             temperature=model_cfg.get("temperature", 0.0),
             top_p=model_cfg.get("top_p"),
             enable_thinking=bool(model_cfg.get("enable_thinking", False)),
+            send_chat_template_kwargs=model_cfg.get("send_chat_template_kwargs", True),
         )
     else:
         raise ValueError("model.kind must be none or local")
     built_tools = _construct_tools(
-        policy, catalog, scheduler, docs, recipes_dir=recipes_dir, bio_api_enabled=bio_api_enabled
+        policy,
+        catalog,
+        scheduler,
+        docs,
+        recipes_dir=recipes_dir,
+        bio_api_enabled=bio_api_enabled,
+        allow_job_prep=(scheduler_mode == "slurm"),
+        env_inventory=env_inventory,
     )
     return Runtime(
         catalog,
@@ -215,6 +248,8 @@ def runtime(config, session: str, base: Path, *, approval: str | None = None,
         bio_api_enabled=bio_api_enabled,
         enable_real_submission=bool(site.get("enable_real_submission") is True),
         config_path=config_path,
+        env_inventory=env_inventory,
+        environments_file=environments_file,
     )
 
 
@@ -261,7 +296,7 @@ def build_workspace_brief(current: Runtime) -> dict:
             recipe_ids = [str(r.get("id")) for r in (r_out.get("recipes") or []) if isinstance(r, dict) and r.get("id")]
         except Exception:
             recipe_ids = []
-    return {
+    brief = {
         "scheduler": current.scheduler_mode,
         "profile": current.site_profile,
         "bio_api_enabled": current.bio_api_enabled,
@@ -272,6 +307,9 @@ def build_workspace_brief(current: Runtime) -> dict:
         "recipes": recipe_ids,
         "pending_plans": pending_plans,
     }
+    if current.env_inventory is not None:
+        brief["env_summary"] = format_env_brief_line(current.env_inventory)
+    return brief
 
 
 def format_plan_summary_card(
@@ -455,6 +493,9 @@ def handle_repl_command(
             project_brief_md=brief_md or None,
             theme=t,
         )
+
+    if cmd in ("env", "envs"):
+        return False, format_env_repl(current.env_inventory, " ".join(args))
 
     if cmd == "files":
         if "list_readable_files" not in current.tools:
@@ -834,6 +875,33 @@ def parser() -> argparse.ArgumentParser:
     skills.add_argument("--sha256", help="Expected SHA-256 of an alternate scientific release")
     skills.add_argument("--agent-skills-root", type=Path, help="Optional alternative to packaged Agent skills")
     skills.add_argument("--agent-sha256", help="Expected SHA-256, required with --agent-skills-root")
+
+    init_cmd = commands.add_parser("init", help="Generate a validated compbio.local.json for local or Slurm mode")
+    init_cmd.add_argument("--mode", choices=("local", "slurm", "palmetto"), default="local")
+    init_cmd.add_argument("--skills-root", type=Path, help="Path to the companion CompBio Skills checkout")
+    init_cmd.add_argument("--output", type=Path, default=Path("compbio.local.json"))
+    init_cmd.add_argument("--run-root", type=Path, default=Path("./run"))
+    init_cmd.add_argument("--model-kind", choices=("local", "none"), default="local")
+    init_cmd.add_argument("--model-url", default="http://127.0.0.1:8080/v1")
+    init_cmd.add_argument("--model-name", default="gemma-4-31b-it")
+    init_cmd.add_argument("--no-chat-template-kwargs", action="store_true",
+                          help="Omit chat_template_kwargs for Ollama, LM Studio, MLX-LM, or vLLM compatibility")
+    init_cmd.add_argument("--account", default="REPLACE_WITH_ACCOUNT")
+    init_cmd.add_argument("--partition", default="REPLACE_WITH_PARTITION")
+    init_cmd.add_argument("--environments-file", type=Path, help="Optional validated environments.json path")
+    init_cmd.add_argument("--force", action="store_true", help="Overwrite an existing config file")
+    init_cmd.add_argument("--json", action="store_true")
+
+    doctor_cmd = commands.add_parser("doctor", help="Check Python, catalog pins, local model server, proxy, hardware, Slurm, and environments_file")
+    doctor_cmd.add_argument("--config", type=Path, help="Optional config JSON file to diagnose")
+    doctor_cmd.add_argument("--skills-root", type=Path, help="Optional CompBio Skills root if --config is omitted")
+    doctor_cmd.add_argument("--skip-model", action="store_true", help="Skip live HTTP check of the local model server")
+    doctor_cmd.add_argument("--json", action="store_true")
+
+    disc_cmd = commands.add_parser("discover-envs", help="Perform a read-only L0/L1 scan of local/HPC tools and write environments.json")
+    disc_cmd.add_argument("--output", type=Path, default=Path("environments.json"))
+    disc_cmd.add_argument("--env-roots", nargs="+", type=Path, help="Optional extra directories containing Conda/Mamba or venv environments")
+    disc_cmd.add_argument("--json", action="store_true")
     for action in ("chat", "prepare-smoke", "prepare-job", "inspect-plan", "job-logs", "approve", "status", "verify-artifact"):
         item = commands.add_parser(action)
         item.add_argument("--config", required=True, type=Path)
@@ -874,6 +942,73 @@ def main(argv=None) -> int:
                                      agent_expected=args.agent_sha256).verify()
             display(result)
             return int(not result["ok"])
+        if args.command == "init":
+            result = run_init(
+                mode=args.mode,
+                skills_root=args.skills_root,
+                output=args.output,
+                run_root=args.run_root,
+                model_kind=args.model_kind,
+                model_url=args.model_url,
+                model_name=args.model_name,
+                send_chat_template_kwargs=not args.no_chat_template_kwargs,
+                account=args.account,
+                partition=args.partition,
+                environments_file=args.environments_file,
+                force=args.force,
+                checked_catalog_fn=checked_catalog,
+                scientific_sha=SCIENTIFIC_CATALOG_SHA256,
+            )
+            if args.json:
+                display(result)
+            else:
+                print(
+                    f"Initialized {result['mode']} config at {result['config_path']}\n"
+                    f"  Skills verified: {result['scientific_skills']} scientific + {result['operational_skills']} operational\n"
+                    f"  Next steps:\n"
+                    f"    {result['next_steps'][0]}\n"
+                    f"    {result['next_steps'][1]}"
+                )
+            return 0
+        if args.command == "doctor":
+            report = run_doctor(
+                config_path=args.config,
+                skills_root=args.skills_root,
+                skip_model=args.skip_model,
+                checked_catalog_fn=checked_catalog,
+            )
+            display(report if args.json else format_doctor_report(report))
+            return int(not report["ok"])
+        if args.command == "discover-envs":
+            raw_out = args.output.expanduser()
+            if raw_out.is_symlink():
+                raise ValueError(f"Refusing to write environment inventory through a symlink: {raw_out}")
+            inventory = discover_environments(env_roots=args.env_roots)
+            out_path = raw_out.resolve()
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_path.write_text(json.dumps(inventory, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            try:
+                os.chmod(out_path, 0o600)
+            except OSError:
+                pass
+            summary = {
+                "status": "discovered",
+                "output": str(out_path),
+                "environments_count": len(inventory["environments"]),
+                "gpu_status": inventory["gpu_status"],
+                "caches_count": len(inventory["caches"]),
+                "modules_count": len(inventory["modules"]),
+            }
+            if args.json:
+                display(summary)
+            else:
+                print(
+                    f"Wrote read-only environment inventory to {out_path}\n"
+                    f"  Environments: {summary['environments_count']} | Caches: {summary['caches_count']} | "
+                    f"Modules: {summary['modules_count']} | GPU status: {summary['gpu_status']}\n"
+                    f'  Add "environments_file": "{out_path}" to your config JSON to enable /env and list_environments.'
+                )
+            return 0
         approval = None
         if args.command == "approve":
             if args.plan_id != args.authorize_plan:

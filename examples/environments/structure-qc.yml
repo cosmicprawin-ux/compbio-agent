@@ -1,0 +1,12 @@
+name: compbio-structure-qc
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - biopython
+  - biotite
+  - gemmi
+  - mdtraj
+  - numpy
+  - pandas

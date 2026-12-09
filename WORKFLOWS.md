@@ -4,7 +4,7 @@ Use the [MD task index](MD_TASK_INDEX.md) for detailed cross-links across MD tas
 
 Start with the question and the artifacts already available. Each route connects selected scientific decisions to portable execution contracts and optional Palmetto profiles. The lists are choices, not a command sequence; enter at the matching branch and keep the scope of each linked skill. Read [usage](skills/USAGE.md) and [qualification](skills/VALIDATION.md) before claiming a calculation or scientific result.
 
-The 20 examples complement the complete [skills tree](skills/TREE.md). The [machine-readable routes](skills/navigation/workflows.json) use stable skill IDs. The Agent catalog resolves execution and Palmetto IDs; the companion scientific catalog resolves scientific IDs.
+The 22 examples complement the complete [skills tree](skills/TREE.md). The [machine-readable routes](skills/navigation/workflows.json) use stable skill IDs. The Agent catalog resolves execution and Palmetto IDs; the companion scientific catalog resolves scientific IDs.
 
 | Task | Starting question |
 | --- | --- |
@@ -28,6 +28,8 @@ The 20 examples complement the complete [skills tree](skills/TREE.md). The [mach
 | [Assemble assay and ADMET evidence for a research decision](#review-assays-and-lead-evidence) | Compound-level observations need comparable endpoints, identities and transparent missingness. |
 | [Review target engagement and induced proximity](#review-target-engagement-or-proximity) | Thermal/chemoproteomic measurements or ternary/degradation artifacts need endpoint-specific interpretation. |
 | [Collect a bounded set of scientific source records](#collect-bounded-source-records) | Missing documentation or a few public records are explicitly requested before evidence curation. |
+| [Bootstrap CompBio Agent and local LLM serving](#bootstrap-agent-and-local-llm) | Installing CompBio Agent, verifying paired catalogs with init/doctor, or starting a local OpenAI-compatible LLM server. |
+| [Provision isolated scientific environments and navigate software licenses](#provision-scientific-environment) | Drafting reviewable Conda/Mamba/container setups for MD, structure prediction, docking, or transcriptomics, or finding official portals and open-source alternatives for licensed tools. |
 
 ## Shared execution and site boundaries
 
@@ -480,5 +482,52 @@ Missing documentation or a few public records are explicitly requested before ev
 **Handoff evidence:** Declared source/query/page/byte/rate budget and actual release/retrieval dates; Source rights, exact record/passage identities, raw/normalized fields and failed/blocked receipts.
 
 **Boundary:** Documentation/few-record collection is not database mirroring. The optional Palmetto profile is documentation collection only; it does not broaden provider or user permissions.
+
+[Back to workflow choices](#workflow-maps)
+
+<a id="bootstrap-agent-and-local-llm"></a>
+## Bootstrap CompBio Agent and local LLM serving
+
+Installing CompBio Agent, verifying paired catalogs with `init`/`doctor`, configuring local `llama-server` (CUDA or Apple Silicon Metal) or Ollama/LM Studio/MLX-LM/vLLM, or checking proxy hygiene.
+
+**Scientific choices:** Operational onboarding route only (`scientific_skill_ids: []`).
+
+**Portable execution, when needed:** [compbio-agent-onboarding-and-serving](skills/execution/shared/setup/compbio-agent-onboarding-and-serving/SKILL.md), [environment-isolation-and-packaging-setup](skills/execution/shared/setup/environment-isolation-and-packaging-setup/SKILL.md), [scientific-runtime-readiness](skills/execution/shared/environments/scientific-runtime-readiness/SKILL.md)
+
+**Optional Palmetto profiles:** [palmetto-session-access](skills/sites/palmetto/sites/access/palmetto-session-access/SKILL.md), [palmetto-slurm-jobs](skills/sites/palmetto/sites/jobs/palmetto-slurm-jobs/SKILL.md)
+
+| Choose this branch when | Read |
+| --- | --- |
+| Local workstation or macOS Apple Silicon bootstrap | [compbio-agent-onboarding-and-serving](skills/execution/shared/setup/compbio-agent-onboarding-and-serving/SKILL.md), [environment-isolation-and-packaging-setup](skills/execution/shared/setup/environment-isolation-and-packaging-setup/SKILL.md) |
+| HPC Slurm compute-node model serving and preflight | [compbio-agent-onboarding-and-serving](skills/execution/shared/setup/compbio-agent-onboarding-and-serving/SKILL.md), [scientific-runtime-readiness](skills/execution/shared/environments/scientific-runtime-readiness/SKILL.md), [palmetto-slurm-jobs](skills/sites/palmetto/sites/jobs/palmetto-slurm-jobs/SKILL.md) |
+
+**Handoff evidence:** Verified `compbio.local.json` and catalog SHA-256 check from `verify-skills` / `doctor`; reachable loopback `127.0.0.1` OpenAI-compatible server with user-supplied weights.
+
+**Boundary:** Operational onboarding route only. CompBio Agent never executes unattended installs or supplies model weights.
+
+[Back to workflow choices](#workflow-maps)
+
+<a id="provision-scientific-environment"></a>
+## Provision isolated scientific environments and navigate software licenses
+
+Drafting reviewable Conda/Mamba/container environment YAMLs for MD, structure prediction, docking, or transcriptomics, running `discover-envs`, or finding official portals and open-source alternatives for licensed tools.
+
+**Scientific choices:** Operational environment setup route (`scientific_skill_ids: []`).
+
+**Portable execution, when needed:** [environment-isolation-and-packaging-setup](skills/execution/shared/setup/environment-isolation-and-packaging-setup/SKILL.md), [md-engines-environment-setup](skills/execution/shared/setup/md-engines-environment-setup/SKILL.md), [structure-prediction-and-plm-weights-setup](skills/execution/shared/setup/structure-prediction-and-plm-weights-setup/SKILL.md), [docking-and-cheminformatics-setup](skills/execution/shared/setup/docking-and-cheminformatics-setup/SKILL.md), [transcriptomics-r-python-setup](skills/execution/shared/setup/transcriptomics-r-python-setup/SKILL.md), [licensed-compbio-software-navigation](skills/execution/shared/setup/licensed-compbio-software-navigation/SKILL.md), [scientific-runtime-capability-contracts](skills/execution/shared/environments/scientific-runtime-capability-contracts/SKILL.md)
+
+**Optional Palmetto profiles:** [palmetto-slurm-jobs](skills/sites/palmetto/sites/jobs/palmetto-slurm-jobs/SKILL.md)
+
+| Choose this branch when | Read |
+| --- | --- |
+| Molecular dynamics engines (OpenMM, GROMACS, AmberTools, PLUMED, NAMD) | [environment-isolation-and-packaging-setup](skills/execution/shared/setup/environment-isolation-and-packaging-setup/SKILL.md), [md-engines-environment-setup](skills/execution/shared/setup/md-engines-environment-setup/SKILL.md), [scientific-runtime-capability-contracts](skills/execution/shared/environments/scientific-runtime-capability-contracts/SKILL.md) |
+| Structure prediction and PLM weight caches | [environment-isolation-and-packaging-setup](skills/execution/shared/setup/environment-isolation-and-packaging-setup/SKILL.md), [structure-prediction-and-plm-weights-setup](skills/execution/shared/setup/structure-prediction-and-plm-weights-setup/SKILL.md) |
+| Docking and cheminformatics (RDKit, Meeko, AutoDock Vina, GNINA) | [environment-isolation-and-packaging-setup](skills/execution/shared/setup/environment-isolation-and-packaging-setup/SKILL.md), [docking-and-cheminformatics-setup](skills/execution/shared/setup/docking-and-cheminformatics-setup/SKILL.md) |
+| Transcriptomics Python (Scanpy/Salmon) and R/Bioconductor (DESeq2/edgeR) | [environment-isolation-and-packaging-setup](skills/execution/shared/setup/environment-isolation-and-packaging-setup/SKILL.md), [transcriptomics-r-python-setup](skills/execution/shared/setup/transcriptomics-r-python-setup/SKILL.md) |
+| Commercial, academic-licensed, or EULA-gated software navigation | [licensed-compbio-software-navigation](skills/execution/shared/setup/licensed-compbio-software-navigation/SKILL.md) |
+
+**Handoff evidence:** Reviewable environment YAML or container build definition written to workspace; post-install backend verification on target host (compute node for GPU tools).
+
+**Boundary:** Operational environment setup route. Users review and run setup commands themselves and obtain licensed tools or gated weights directly from official upstream portals.
 
 [Back to workflow choices](#workflow-maps)

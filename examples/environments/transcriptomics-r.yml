@@ -1,0 +1,14 @@
+name: compbio-transcriptomics-r
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - r-base>=4.3
+  - bioconductor-deseq2
+  - bioconductor-edger
+  - bioconductor-tximport
+  - bioconductor-apeglm
+  - r-soupx
+  - bioconductor-milor
+  - r-data.table
+  - r-ggplot2

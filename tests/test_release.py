@@ -169,7 +169,7 @@ class ReleaseContracts(unittest.TestCase):
         report = catalog.verify()
         self.assertTrue(report['ok'])
         self.assertEqual(report['catalogs']['scientific']['verified'], 372)
-        self.assertEqual(report['catalogs']['agent']['verified'], 90)
+        self.assertEqual(report['catalogs']['agent']['verified'], 97)
         continuation = catalog.load('gromacs-continuation')
         self.assertEqual(continuation['catalog'], 'scientific')
         self.assertEqual(continuation['source_path'],

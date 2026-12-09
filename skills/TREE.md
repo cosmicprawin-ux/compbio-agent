@@ -1,6 +1,6 @@
 # Browse execution and Palmetto skills
 
-90 stable skill IDs. Each link opens its owning instruction file.
+97 stable skill IDs. Each link opens its owning instruction file.
 
 Use Find to search by method, tool, task, or stable skill ID.
 
@@ -54,13 +54,18 @@ Use Find to search by method, tool, task, or stable skill ID.
 - [observable-fit-review-execution](execution/scientific-workflows/scientific-analysis/observable-fit-review-execution/SKILL.md) — Reproduce supplied binding or SAXS evidence reviews with pinned arrays, explicit units and isolated outputs; keep scientific fit interpretation in its method skill.
 - [profile-search-result-intake](execution/scientific-workflows/sequence-analysis/profile-search-result-intake/SKILL.md) — Intake existing HMMER 3.4 protein tblout and domtblout results with explicit program direction, typed field contracts, coordinate and database provenance, completion evidence and safe output/runtime boundaries.
 
-### Shared (16)
+### Shared (23)
 
 - [archived-scientific-result-reuse](execution/shared/provenance/archived-scientific-result-reuse/SKILL.md) — Decide whether an existing scientific run or artifact can answer a new request before repeating work. Use for archive lookup, exact attempt selection, and reuse of completed or partially supported evidence.
 - [checked-scientific-handoff](execution/shared/agent-workflows/checked-scientific-handoff/SKILL.md) — Use typed scientific receipts to resolve an identity, verify a workflow handoff, and cite only matching archive evidence.
+- [compbio-agent-onboarding-and-serving](execution/shared/setup/compbio-agent-onboarding-and-serving/SKILL.md) - Install CompBio Agent, verify paired catalog SHA-256 pins with init and doctor, and serve a local OpenAI-compatible LLM (llama.cpp CUDA/Metal, Ollama, LM Studio, MLX-LM, vLLM) without proxies or redistributed weights.
+- [docking-and-cheminformatics-setup](execution/shared/setup/docking-and-cheminformatics-setup/SKILL.md) - Set up isolated conda-forge and bioconda environments for RDKit, Meeko, AutoDock Vina, Smina, GNINA, OpenBabel, PROPKA, PoseBusters, HADDOCK3, and DiffDock with clear CPU vs GPU separation.
+- [environment-isolation-and-packaging-setup](execution/shared/setup/environment-isolation-and-packaging-setup/SKILL.md) - Design isolated scientific environments with micromamba, mamba, conda, uv, venv, Lmod modules, Spack, Apptainer, Singularity, or Docker, and inventory existing host tools with compbio-agent discover-envs.
 - [execute-native-plm-resume-check](execution/shared/model-runtimes/execute-native-plm-resume-check/SKILL.md) — Run and inspect the bounded native fair-esm CPU checkpoint-continuation in its existing runtime, preserving controls, hashes and raw failures.
 - [frozen-label-role-guard](execution/shared/provenance/frozen-label-role-guard/SKILL.md) — Validate frozen mutation records with a registry loaded from a pinned authoritative source, complete mutation identity and protected role checks. Use to reject caller relabeling and coherent alternate substitutions before archival evaluation.
+- [licensed-compbio-software-navigation](execution/shared/setup/licensed-compbio-software-navigation/SKILL.md) - Navigate commercial, academic-licensed, and EULA-gated computational biology software (Amber pmemd, NAMD, VMD, Rosetta, PyRosetta, Schrodinger, Maestro, MOE, Gaussian, ORCA, MODELLER, AlphaFold 3) via official portals and open-source alternatives.
 - [manifest-task-binding](execution/shared/agent-workflows/manifest-task-binding/SKILL.md) — Bind immutable task IDs to array indexes or strided shards before running a scientific batch.
+- [md-engines-environment-setup](execution/shared/setup/md-engines-environment-setup/SKILL.md) - Draft reviewable Conda/Mamba, CMake/CUDA, Lmod, or Apptainer setups for OpenMM, GROMACS, AmberTools, PLUMED, and trajectory libraries while directing licensed Amber pmemd or NAMD requests to official portals.
 - [plm-offline-runtime-reuse](execution/shared/model-runtimes/plm-offline-runtime-reuse/SKILL.md) — Reuse cached protein model assets in a compatible environment with explicit offline loading, package versions and bounded smoke tests.
 - [scientific-agent-tool-contracts](execution/shared/agent-workflows/scientific-agent-tool-contracts/SKILL.md) — Execute and assess scientific tool-use tasks with exact artifact contracts, evidence statuses and matched retrieval/input modes.
 - [scientific-job-lifecycle](execution/shared/jobs/scientific-job-lifecycle/SKILL.md) — Coordinate a scientific job from method selection and preflight through an authorized submission, monitoring, validation and result handoff on a selected compute site.
@@ -70,7 +75,9 @@ Use Find to search by method, tool, task, or stable skill ID.
 - [scientific-runtime-readiness](execution/shared/environments/scientific-runtime-readiness/SKILL.md) — Check scientific runtime compatibility before execution, including Python, engine versions, libraries, hardware, model caches and isolated write locations.
 - [scientific-skill-artifact-evaluation](execution/shared/validation/scientific-skill-artifact-evaluation/SKILL.md) — Compare scientific skill revisions through bounded model-selected tool tasks, independent artifact checks and matched runtime settings without conflating execution with scientific acceptance.
 - [stage-evidence-reconciliation](execution/shared/agent-workflows/stage-evidence-reconciliation/SKILL.md) — Reconcile attempt-specific plans, scheduler/process outcomes and scientific acceptance before releasing a workflow stage.
+- [structure-prediction-and-plm-weights-setup](execution/shared/setup/structure-prediction-and-plm-weights-setup/SKILL.md) - Configure isolated Python/PyTorch/JAX environments and read-only local model weight caches for AlphaFold 3, ColabFold, Boltz-2, Chai-1, ESMFold, ESM-2, ESM3, RFdiffusion, and LigandMPNN via official upstream portals.
 - [structure-runtime-and-parameter-provenance](execution/shared/model-runtimes/structure-runtime-and-parameter-provenance/SKILL.md) — Check structure-model code, checkpoint, chemical dictionary, MSA/template assets and execution environment as a compatible release.
+- [transcriptomics-r-python-setup](execution/shared/setup/transcriptomics-r-python-setup/SKILL.md) - Provision separate Python (Scanpy, AnnData, Salmon, CellTypist) and R/Bioconductor (DESeq2, edgeR, tximport, SoupX, miloR) environments with conda-forge and bioconda to prevent shared-library ABI clashes.
 - [typed-evidence-tool-review](execution/shared/agent-workflows/typed-evidence-tool-review/SKILL.md) — Execute bounded read-only scientific reviews with typed requests, current-attempt evidence binding and validated final JSON.
 
 ## Optional Palmetto profiles

@@ -76,6 +76,12 @@
       "citation_status": "bibliography_not_required"
     },
     {
+      "skill_id": "compbio-agent-onboarding-and-serving",
+      "source_ids": [],
+      "citation_file": "citations/by-skill/compbio-agent-onboarding-and-serving.md",
+      "citation_status": "bibliography_not_required"
+    },
+    {
       "skill_id": "complex-preparation-execution",
       "source_ids": [
         "ref-079567840d512b6d0a1c"
@@ -127,6 +133,12 @@
       "citation_status": "references_assigned"
     },
     {
+      "skill_id": "docking-and-cheminformatics-setup",
+      "source_ids": [],
+      "citation_file": "citations/by-skill/docking-and-cheminformatics-setup.md",
+      "citation_status": "bibliography_not_required"
+    },
+    {
       "skill_id": "endpoint-binding-energy-execution",
       "source_ids": [
         "ref-079567840d512b6d0a1c",
@@ -148,6 +160,12 @@
       ],
       "citation_file": "citations/by-skill/ensemble-numerical-controls.md",
       "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "environment-isolation-and-packaging-setup",
+      "source_ids": [],
+      "citation_file": "citations/by-skill/environment-isolation-and-packaging-setup.md",
+      "citation_status": "bibliography_not_required"
     },
     {
       "skill_id": "enzyme-learning-and-inference-execution",
@@ -350,9 +368,21 @@
       "citation_status": "references_assigned"
     },
     {
+      "skill_id": "licensed-compbio-software-navigation",
+      "source_ids": [],
+      "citation_file": "citations/by-skill/licensed-compbio-software-navigation.md",
+      "citation_status": "bibliography_not_required"
+    },
+    {
       "skill_id": "manifest-task-binding",
       "source_ids": [],
       "citation_file": "citations/by-skill/manifest-task-binding.md",
+      "citation_status": "bibliography_not_required"
+    },
+    {
+      "skill_id": "md-engines-environment-setup",
+      "source_ids": [],
+      "citation_file": "citations/by-skill/md-engines-environment-setup.md",
       "citation_status": "bibliography_not_required"
     },
     {
@@ -1048,6 +1078,12 @@
       "citation_status": "bibliography_not_required"
     },
     {
+      "skill_id": "structure-prediction-and-plm-weights-setup",
+      "source_ids": [],
+      "citation_file": "citations/by-skill/structure-prediction-and-plm-weights-setup.md",
+      "citation_status": "bibliography_not_required"
+    },
+    {
       "skill_id": "structure-runtime-and-parameter-provenance",
       "source_ids": [
         "ref-34474cf965e14f052e84"
@@ -1091,6 +1127,12 @@
       ],
       "citation_file": "citations/by-skill/ternary-complex-evidence-intake.md",
       "citation_status": "references_assigned"
+    },
+    {
+      "skill_id": "transcriptomics-r-python-setup",
+      "source_ids": [],
+      "citation_file": "citations/by-skill/transcriptomics-r-python-setup.md",
+      "citation_status": "bibliography_not_required"
     },
     {
       "skill_id": "typed-evidence-tool-review",

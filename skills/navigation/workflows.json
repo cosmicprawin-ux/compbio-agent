@@ -851,6 +851,103 @@
         "Source rights, exact record/passage identities, raw/normalized fields and failed/blocked receipts"
       ],
       "scope": "Documentation/few-record collection is not database mirroring. The optional Palmetto profile is documentation collection only; it does not broaden provider or user permissions."
+    },
+    {
+      "id": "bootstrap-agent-and-local-llm",
+      "title": "Bootstrap CompBio Agent and local LLM serving",
+      "when_to_use": "Installing CompBio Agent, verifying paired catalogs with init/doctor, configuring local llama-server (CUDA or Apple Silicon Metal) or Ollama/LM Studio/MLX-LM/vLLM, or checking proxy hygiene.",
+      "scientific_skill_ids": [],
+      "execution_skill_ids": [
+        "compbio-agent-onboarding-and-serving",
+        "environment-isolation-and-packaging-setup",
+        "scientific-runtime-readiness"
+      ],
+      "palmetto_skill_ids": [
+        "palmetto-session-access",
+        "palmetto-slurm-jobs"
+      ],
+      "branches": [
+        {
+          "when": "Local workstation or macOS Apple Silicon bootstrap",
+          "skill_ids": [
+            "compbio-agent-onboarding-and-serving",
+            "environment-isolation-and-packaging-setup"
+          ]
+        },
+        {
+          "when": "HPC Slurm compute-node model serving and preflight",
+          "skill_ids": [
+            "compbio-agent-onboarding-and-serving",
+            "scientific-runtime-readiness",
+            "palmetto-slurm-jobs"
+          ]
+        }
+      ],
+      "handoff_evidence": [
+        "Verified compbio.local.json and catalog SHA-256 check from verify-skills / doctor",
+        "Reachable loopback 127.0.0.1 OpenAI-compatible server with user-supplied weights"
+      ],
+      "scope": "Operational onboarding route only. CompBio Agent never executes unattended installs or supplies model weights."
+    },
+    {
+      "id": "provision-scientific-environment",
+      "title": "Provision isolated scientific environments and navigate software licenses",
+      "when_to_use": "Drafting reviewable Conda/Mamba/container environment YAMLs for MD, structure prediction, docking, or transcriptomics, running discover-envs, or finding official portals and open-source alternatives for licensed tools.",
+      "scientific_skill_ids": [],
+      "execution_skill_ids": [
+        "environment-isolation-and-packaging-setup",
+        "md-engines-environment-setup",
+        "structure-prediction-and-plm-weights-setup",
+        "docking-and-cheminformatics-setup",
+        "transcriptomics-r-python-setup",
+        "licensed-compbio-software-navigation",
+        "scientific-runtime-capability-contracts"
+      ],
+      "palmetto_skill_ids": [
+        "palmetto-slurm-jobs"
+      ],
+      "branches": [
+        {
+          "when": "Molecular dynamics engines (OpenMM, GROMACS, AmberTools, PLUMED, NAMD)",
+          "skill_ids": [
+            "environment-isolation-and-packaging-setup",
+            "md-engines-environment-setup",
+            "scientific-runtime-capability-contracts"
+          ]
+        },
+        {
+          "when": "Structure prediction and PLM weight caches (AlphaFold 3, Boltz-2, Chai-1, ColabFold, ESM)",
+          "skill_ids": [
+            "environment-isolation-and-packaging-setup",
+            "structure-prediction-and-plm-weights-setup"
+          ]
+        },
+        {
+          "when": "Docking and cheminformatics (RDKit, Meeko, AutoDock Vina, GNINA)",
+          "skill_ids": [
+            "environment-isolation-and-packaging-setup",
+            "docking-and-cheminformatics-setup"
+          ]
+        },
+        {
+          "when": "Transcriptomics Python (Scanpy/Salmon) and R/Bioconductor (DESeq2/edgeR)",
+          "skill_ids": [
+            "environment-isolation-and-packaging-setup",
+            "transcriptomics-r-python-setup"
+          ]
+        },
+        {
+          "when": "Commercial, academic-licensed, or EULA-gated software navigation",
+          "skill_ids": [
+            "licensed-compbio-software-navigation"
+          ]
+        }
+      ],
+      "handoff_evidence": [
+        "Reviewable environment YAML or container build definition written to workspace",
+        "Post-install backend verification on target host (compute node for GPU tools)"
+      ],
+      "scope": "Operational environment setup route. Users review and run setup commands themselves and obtain licensed tools or gated weights directly from official upstream portals."
     }
   ],
   "external_catalog": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/catalog.json"

@@ -127,6 +127,7 @@ class LocalModel:
         temperature: float = 0.0,
         top_p: float | None = None,
         enable_thinking: bool = False,
+        send_chat_template_kwargs: bool = True,
     ):
         url = urllib.parse.urlsplit(base_url)
         if (url.scheme != "http" or url.hostname not in {"127.0.0.1", "::1"}
@@ -141,6 +142,8 @@ class LocalModel:
             raise ValueError("timeout_seconds must be an integer between 1 and 600")
         if not isinstance(enable_thinking, bool):
             raise ValueError("enable_thinking must be a boolean")
+        if not isinstance(send_chat_template_kwargs, bool):
+            raise ValueError("send_chat_template_kwargs must be a boolean")
         self.endpoint = base_url.rstrip("/") + "/chat/completions"
         self.model = model
         self.max_tokens = max_tokens
@@ -148,6 +151,7 @@ class LocalModel:
         self.temperature = _validate_temperature(temperature)
         self.top_p = _validate_top_p(top_p)
         self.enable_thinking = enable_thinking
+        self.send_chat_template_kwargs = send_chat_template_kwargs
         self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect())
 
     def _consume_sse(
@@ -257,8 +261,9 @@ class LocalModel:
             "max_tokens": self.max_tokens,
             "stream": use_stream,
             "seed": 42,
-            "chat_template_kwargs": {"enable_thinking": eff_thinking},
         }
+        if self.send_chat_template_kwargs:
+            body["chat_template_kwargs"] = {"enable_thinking": eff_thinking}
         if eff_top_p is not None:
             body["top_p"] = eff_top_p
         if use_stream:

@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 
 from . import bio_tools
+from .onboarding import query_environments
 from .policy import PolicyError, error_result
 from .recipes import RecipeRegistry
 
@@ -55,7 +56,8 @@ def _parse_optional_dict(value, label: str) -> dict | None:
 
 
 def make_tools(policy, catalog, scheduler=None, docs=None, *,
-               recipes_dir=None, bio_api_enabled: bool = False):
+               recipes_dir=None, bio_api_enabled: bool = False,
+               allow_job_prep: bool = True, env_inventory: dict | None = None):
     def find_skills(query: str, layer: str = "") -> dict:
         """Search the local skill catalog by keywords and optional skill layer."""
         policy.require("inspect")
@@ -629,9 +631,27 @@ def make_tools(policy, catalog, scheduler=None, docs=None, *,
         error_hint="Call list_recipes first to inspect recipe_id, required_params, and gpu_tiers.",
     )
 
+    def list_environments(domain: str = "", tool: str = "", limit: int = 15) -> dict:
+        """Inspect discovered read-only local/HPC environments, tools, and cache paths from environments_file."""
+        policy.require("inspect")
+        return query_environments(env_inventory, domain=domain, tool=tool, limit=limit)
+
+    _annotate(
+        list_environments,
+        layer="local-tool",
+        params={
+            "domain": {"description": "Optional domain filter (e.g. 'md', 'docking', 'structure', 'transcriptomics', 'ml')."},
+            "tool": {"description": "Optional binary or package filter (e.g. 'openmm', 'gmx', 'vina', 'scanpy', 'deseq2')."},
+            "limit": {"description": "Maximum environments to return (1-30, default 15)."},
+        },
+        error_hint="Provide optional short domain/tool filters and integer limit between 1 and 30.",
+    )
+
     tools = [find_skills, read_skill, calc]
     if catalog is not None:
         tools.append(find_workflows)
+    if env_inventory is not None:
+        tools.append(list_environments)
     if docs is not None:
         tools.extend((list_public_docs, read_public_doc))
     if bio_api_enabled:
@@ -643,10 +663,13 @@ def make_tools(policy, catalog, scheduler=None, docs=None, *,
     if "write_workspace" in policy.allowed_actions:
         tools.extend((create_workspace_folder, write_workspace_file))
     if scheduler is not None:
-        tools.extend([check_cluster_resources, list_plans, inspect_plan, scheduler_status, prepare_job, verify_plan_artifact, read_job_logs])
+        sched_tools = [check_cluster_resources, list_plans, inspect_plan, scheduler_status, verify_plan_artifact, read_job_logs]
+        if allow_job_prep:
+            sched_tools.insert(4, prepare_job)
+        tools.extend(sched_tools)
     if recipes_dir is not None:
         tools.append(list_recipes)
-        if scheduler is not None:
+        if scheduler is not None and allow_job_prep:
             tools.append(prepare_recipe)
     return {tool.__name__: tool for tool in tools}
 

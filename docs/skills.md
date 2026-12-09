@@ -5,7 +5,7 @@ CompBio Agent uses two independently pinned catalogs. Each catalog keeps stable 
 | Catalog | Contents | Location |
 | --- | --- | --- |
 | Scientific | 372 skills across 35 curated workflows for method choice, assumptions, interpretation, and scientific acceptance | Companion CompBio Skills release, under [`skills/`](https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/README.md) |
-| Operational | 58 general execution skills and 32 optional Clemson Palmetto skills | Bundled with CompBio Agent, under [`skills/`](../skills/README.md) in the checkout |
+| Operational | 65 general execution skills (including 7 setup and licensing guides) and 32 optional Clemson Palmetto skills | Bundled with CompBio Agent, under [`skills/`](../skills/README.md) in the checkout |
 
 General execution skills describe environment checks, job and file procedures, and the evidence to inspect after a run. The Palmetto profile makes Clemson-specific skills discoverable and readable during chat. The Agent implements the executable tools, scheduler adapters, and exact-plan approval. Its [three CLI operating skills](../skills/README.md#operate-the-agent) provide separate guides that users select directly.
 
@@ -24,7 +24,7 @@ compbio-agent verify-skills --skills-root ../compbio-skills \
   --sha256 ee9f828c37c6eff10711c9dd4101c54e04e7c2f663f634646511b5f3ccf43f24
 ```
 
-The command verifies the supplied scientific digest, the installed operational pin, and every indexed entrypoint in both catalogs (`462` combined entries: `372` scientific + `90` operational). If the scientific digest is omitted, the Agent uses the scientific digest shown above. The bundled operational catalog `0.4.0` has SHA-256 `a5ec97968663469f60f41abb5aa3561930696c1f484dd31d73a3ee0f0cb321b7`. Verification includes the optional Palmetto entries.
+The command verifies the supplied scientific digest, the installed operational pin, and every indexed entrypoint in both catalogs (`469` combined entries: `372` scientific + `97` operational). If the scientific digest is omitted, the Agent uses the scientific digest shown above. The bundled operational catalog has SHA-256 `7044ca67412ceeaeea0b75eb5a47232bbdb9bc5b27add494e52a296f6619d8c2`. Verification includes the optional Palmetto entries.
 
 To use a separately reviewed operational checkout, specify both `agent_skills_root` and `agent_skills_catalog_sha256` in the configuration. The verifier accepts the corresponding `--agent-skills-root` and `--agent-sha256` options.
 

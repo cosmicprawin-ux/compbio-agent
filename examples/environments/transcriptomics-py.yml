@@ -1,0 +1,15 @@
+name: compbio-transcriptomics-py
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - scanpy
+  - anndata
+  - leidenalg
+  - python-igraph
+  - salmon
+  - fastp
+  - multiqc
+  - scipy
+  - pandas

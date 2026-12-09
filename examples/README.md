@@ -7,6 +7,8 @@ Use the configuration matching your environment. Copy it to a local configuratio
 | [Local configuration](config/local.example.json) | Chat with a local Gemma service using the scientific and execution libraries. |
 | [Generic Slurm configuration](config/slurm.example.json) | Connect an existing Slurm environment and review its job settings. |
 | [Clemson Palmetto configuration](config/palmetto.example.json) | Enable Clemson site guidance and configure its scheduler connection. |
+| [Starter scientific environments](environments/README.md) | Minimal `conda-forge`/`bioconda` YAMLs for OpenMM MD, docking, structure QC, and Python/R transcriptomics. |
+| [Starter local LLM serving scripts](serving/README.md) | Loopback `llama-server` scripts for HPC Slurm, Linux GPU workstations, and macOS Apple Silicon Metal. |
 | [Scripted conversation](conversation.py) | Reproduce the offline skill-read and follow-up exchange. |
 
 Start with [local setup](../docs/setup.md) or the [Slurm guide](../docs/slurm.md). The [conversation walkthrough](../docs/example-conversation.md) records the example script's output and explains its scope.

@@ -233,16 +233,18 @@ class BannerProgressAndMarkdownTests(unittest.TestCase):
         import tempfile
         from compbio_agent.cli import handle_repl_command, runtime
 
+        raw_skills = os.environ.get("COMPBIO_TEST_SKILLS", "").strip()
+        if not raw_skills:
+            self.skipTest("COMPBIO_TEST_SKILLS not set")
+        resolved_skills = Path(raw_skills).expanduser().resolve()
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             cfg = {
-                "skills_root": str(os.environ.get("COMPBIO_TEST_SKILLS", "")),
+                "skills_root": str(resolved_skills),
                 "run_root": str(root / "runs"),
                 "model": {"kind": "none"},
                 "site": {"profile": "none", "scheduler": "mock"},
             }
-            if not cfg["skills_root"]:
-                self.skipTest("COMPBIO_TEST_SKILLS not set")
             rt = runtime(cfg, "approve-test", root)
             prepared = rt.scheduler.prepare("cpu_smoke", "demo-job")
             pid = prepared["plan_id"]

@@ -162,6 +162,13 @@
       "shared_source_references": []
     },
     {
+      "id": "compbio-agent-onboarding-and-serving",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
       "id": "complex-preparation-execution",
       "method_status": "source-verified-retained",
       "source_references": [],
@@ -187,6 +194,13 @@
     },
     {
       "id": "database-provenance-packaging",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "docking-and-cheminformatics-setup",
       "method_status": "source-verified-retained",
       "source_references": [],
       "additional_public_source_urls": [],
@@ -343,6 +357,13 @@
           "skill_url": "https://github.com/cosmicprawin-ux/compbio-skills/blob/main/skills/molecular-dynamics/02-run-or-resume/well-tempered-metadynamics/SKILL.md"
         }
       ]
+    },
+    {
+      "id": "environment-isolation-and-packaging-setup",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
     },
     {
       "id": "enzyme-learning-and-inference-execution",
@@ -693,6 +714,13 @@
       "shared_source_references": []
     },
     {
+      "id": "licensed-compbio-software-navigation",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
       "id": "manifest-task-binding",
       "method_status": "source-verified-retained",
       "source_references": [
@@ -706,6 +734,13 @@
       "additional_public_source_urls": [
         "https://slurm.schedmd.com/job_array.html"
       ],
+      "shared_source_references": []
+    },
+    {
+      "id": "md-engines-environment-setup",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
       "shared_source_references": []
     },
     {
@@ -1601,6 +1636,13 @@
       "shared_source_references": []
     },
     {
+      "id": "structure-prediction-and-plm-weights-setup",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
       "id": "structure-runtime-and-parameter-provenance",
       "method_status": "source-verified-retained",
       "source_references": [],
@@ -1625,6 +1667,13 @@
     },
     {
       "id": "ternary-complex-evidence-intake",
+      "method_status": "source-verified-retained",
+      "source_references": [],
+      "additional_public_source_urls": [],
+      "shared_source_references": []
+    },
+    {
+      "id": "transcriptomics-r-python-setup",
       "method_status": "source-verified-retained",
       "source_references": [],
       "additional_public_source_urls": [],

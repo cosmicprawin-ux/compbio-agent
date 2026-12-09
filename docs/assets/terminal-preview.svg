@@ -38,7 +38,7 @@
     <tspan class="text">Session:   </tspan><tspan class="bold">dhfr-1u72</tspan><tspan class="dim"> (new)</tspan>
   </text>
   <text x="24" y="106" class="mono">
-    <tspan class="text">Model:     gemma-4-31b-it</tspan><tspan class="dim">  ·  </tspan><tspan class="text">Mode: Slurm</tspan><tspan class="dim">  ·  </tspan><tspan class="text">Skills: 462</tspan>
+    <tspan class="text">Model:     gemma-4-31b-it</tspan><tspan class="dim">  ·  </tspan><tspan class="text">Mode: Slurm</tspan><tspan class="dim">  ·  </tspan><tspan class="text">Skills: 469</tspan>
   </text>
   <text x="24" y="126" class="mono">
     <tspan class="text">Workspace: </tspan><tspan class="cyan">dhfr-project</tspan>
