@@ -15,6 +15,17 @@ EXTRA_ARGS=()
 if [[ -n "${COMPBIO_API_KEY_FILE:-}" ]]; then
   EXTRA_ARGS+=(--api-key-file "$COMPBIO_API_KEY_FILE")
 fi
+if [[ -n "${COMPBIO_KV_CACHE_TYPE:-}" ]]; then
+  case "${COMPBIO_KV_CACHE_TYPE}" in
+    f16|q8_0|f8_e4m3)
+      EXTRA_ARGS+=(--cache-type-k "$COMPBIO_KV_CACHE_TYPE" --cache-type-v "$COMPBIO_KV_CACHE_TYPE")
+      ;;
+    *)
+      echo "Unsupported COMPBIO_KV_CACHE_TYPE=${COMPBIO_KV_CACHE_TYPE} (expected f16, q8_0, or f8_e4m3)" >&2
+      exit 2
+      ;;
+  esac
+fi
 
 exec "$LLAMA_SERVER" \
   --model "$COMPBIO_GEMMA_MODEL" \

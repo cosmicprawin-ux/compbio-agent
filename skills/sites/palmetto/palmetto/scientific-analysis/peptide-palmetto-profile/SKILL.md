@@ -7,7 +7,7 @@ description: "Palmetto CPU/GPU profile for peptide-protein docking, cyclic/modif
 
 ## Palmetto Resource Profile
 
-- **Compute tier:** CPU-only (`work1`) for prep/docking scoring; `A100` (`work1`, `--constraint=cpu_gen_icelake`) for MD/structure refinement
+- **Compute tier:** CPU-only (`work1`) for prep/docking scoring; `A100` (`work1`, `--constraint="gpu_type_a100_80gb&extension_avx512"`) for MD/structure refinement
 - **Typical sizing:** Prep/docking: 4–8 CPUs, 8–32 GiB RAM, 1–4 h; GPU refinement: 1× `A100`, 4 CPUs, 16 GiB RAM, 1–4 h chained via `--dependency=afterok`
 - **Staging & isolation:** Verify non-canonical residues, terminal caps (`ACE`/`NME`), disulfide/cyclic bonds, and force-field patches during CPU prep before allocating GPU time.
 

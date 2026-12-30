@@ -26,7 +26,7 @@ from .scheduler import (
 _ALLOWED_SPEC_FIELDS = frozenset({
     'schema', 'script', 'script_content', 'script_name', 'interpreter', 'arguments', 'inputs', 'inputs_from_plan',
     'after_plan_id', 'resources', 'outputs', 'job_name', 'prepared_inputs', 'clean_env',
-    'dependency_afterok', 'array_spec', 'qos', 'signal', 'log_checks', 'gpu_idle_seconds',
+    'dependency_afterok', 'array_spec', 'qos', 'signal', 'requeue', 'log_checks', 'gpu_idle_seconds',
 })
 
 
@@ -205,6 +205,9 @@ def prepare(executor, spec):
     array_spec = validate_array_spec(spec['array_spec']) if spec.get('array_spec') is not None else None
     qos = validate_qos(spec['qos']) if spec.get('qos') is not None else None
     sig = validate_signal(spec['signal']) if spec.get('signal') is not None else None
+    requeue = spec.get('requeue', False)
+    if not isinstance(requeue, bool):
+        raise PolicyError('requeue must be a boolean')
     log_checks = validate_log_checks(spec['log_checks']) if spec.get('log_checks') is not None else None
 
     resources = spec.get('resources', {})
@@ -295,6 +298,8 @@ def prepare(executor, spec):
         payload['qos'] = qos
     if sig is not None:
         payload['signal'] = sig
+    if requeue:
+        payload['requeue'] = True
     if log_checks is not None:
         payload['log_checks'] = log_checks
 
@@ -308,6 +313,7 @@ def prepare(executor, spec):
         nodes=r['nodes'], tasks=r['tasks'], constraint=constraint,
         gpus=r['gpus'], gpu_type=gpu_type,
         dependency_afterok=deps, array_spec=array_spec, qos=qos, signal=sig,
+        requeue=requeue,
     )
     lines += [
         'set -euo pipefail', 'umask 077',

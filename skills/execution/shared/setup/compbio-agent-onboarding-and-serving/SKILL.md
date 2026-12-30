@@ -29,7 +29,18 @@ CompBio Agent connects strictly to a user-started loopback OpenAI-compatible ser
 | `llama-server` (`llama.cpp` Metal) | macOS Apple Silicon unified memory | `send_chat_template_kwargs: true`; size `--ctx-size` to RAM |
 | Ollama, LM Studio, MLX-LM, vLLM | Local workstation or compute node | Set `"send_chat_template_kwargs": false` (or `init --no-chat-template-kwargs`) |
 
-Starter serving scripts live under `examples/serving/`.
+For long-context `llama-server` runs, set `COMPBIO_KV_CACHE_TYPE=q8_0` or `COMPBIO_KV_CACHE_TYPE=f8_e4m3` to quantize KV cache memory without changing model weights. Starter serving scripts live under `examples/serving/`.
+
+## Opt-In Local Workspace RAG (EmbeddingGemma 2)
+
+Core skill retrieval always runs on zero-dependency local BM25. For semantic search over local project notes, scripts, logs, and Markdown docs inside `readable_roots`, users may optionally serve **EmbeddingGemma 2** (`google/embeddinggemma-2` or `ggml-org/embeddinggemma-2-GGUF`, Apache 2.0; downloaded directly from Hugging Face and SHA-256 verified) via `llama-server --embedding` on loopback `127.0.0.1:8081`:
+
+```sh
+COMPBIO_EMBEDDINGS_MODEL=/path/to/embeddinggemma-2-BF16.gguf bash examples/serving/llama-server-embeddings-cpu.sh
+compbio-agent index-docs --config compbio.local.json
+```
+
+Add an opt-in `"embeddings"` block (`"enabled": true`, `"base_url": "http://127.0.0.1:8081/v1"`, `"model": "embeddinggemma-2"`) to `compbio.local.json` to expose the read-only `search_workspace_docs` hybrid BM25 + cosine tool.
 
 ## Proxy Hygiene and Security Boundaries
 

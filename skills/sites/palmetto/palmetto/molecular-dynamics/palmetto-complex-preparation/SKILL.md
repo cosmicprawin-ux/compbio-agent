@@ -9,7 +9,7 @@ description: "Palmetto CPU staging profile for protein-ligand and protein-protei
 
 - **Compute tier:** CPU-only (`work1`) before GPU production
 - **Typical sizing:** 2–4 CPUs, 4–16 GiB RAM, 15–60 min walltime (0 GPUs); chain GPU equilibration/MD via `--dependency=afterok:<prep_id>`
-- **Staging & isolation:** Stage input `.pdb`/`.sdf`/`.mol2` files in a fresh attempt directory; redirect force-field and OpenMM/Amber temporary caches locally. Use `--constraint=cpu_gen_icelake` if invoking AVX-512 GROMACS binaries for `grompp` or CPU minimization.
+- **Staging & isolation:** Stage input `.pdb`/`.sdf`/`.mol2` files in a fresh attempt directory; redirect force-field and OpenMM/Amber temporary caches locally. Use `--constraint=extension_avx512` if invoking AVX-512 GROMACS binaries for `grompp` or CPU minimization.
 
 ## Output Verification & Stop Conditions
 

@@ -134,6 +134,9 @@ RETRIEVAL_CASES: list[tuple[str, set[str], int]] = [
     ("Citation relevance and database evidence integration", {"citation-relevance", "database-evidence-integration"}, 2),
     ("Literature and citation verification DOI PMID retraction via OpenAlex CrossRef PubMed", {"literature-and-citation-verification"}, 1),
     ("AlphaGenome regulatory non-coding variant effect review hg38", {"alphagenome-regulatory-variant-review"}, 1),
+    ("AlphaFold Kinome Ser/Thr phosphorylation ETD@10 confidence tier kinase substrate", {"alphafold-kinome-phosphorylation-review"}, 1),
+    ("BoltzGen all-atom binder design YAML protocol protein-anything nanobody cyclic peptide", {"boltzgen-binder-design"}, 1),
+    ("RFdiffusion3 RFD3 RosettaCommons Foundry all-atom diffusion enzyme active site", {"rfdiffusion3-all-atom-design"}, 1),
     ("Biophysics database API lookup RCSB PDB UniProt PubChem ChEMBL ClinVar gnomAD", {"biophysics-database-api-lookup"}, 1),
     # --- Execution & Palmetto Operational (4) ---
     ("Submit a GPU job on Palmetto work1 with A100", {"palmetto-slurm-jobs"}, 1),
@@ -236,9 +239,9 @@ class PairedCatalogRetrievalBenchmark(unittest.TestCase):
         self.assertGreaterEqual(len(RETRIEVAL_CASES), 90)
         report = self.catalog.verify()
         self.assertTrue(report["ok"], f"Catalog integrity failures: {report['failures'][:5]}")
-        self.assertEqual(report["catalogs"]["scientific"]["verified"], 372)
+        self.assertEqual(report["catalogs"]["scientific"]["verified"], 375)
         self.assertEqual(report["catalogs"]["agent"]["verified"], 97)
-        self.assertEqual(report["total"], 469)
+        self.assertEqual(report["total"], 472)
 
     def test_all_curated_retrieval_queries(self):
         failures = []

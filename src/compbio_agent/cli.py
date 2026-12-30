@@ -38,6 +38,7 @@ from .public_docs import PublicDocs
 from .scheduler import MockScheduler, SlurmExecutor
 from .state import StateStore, compact_history, format_project_brief_markdown
 from . import tools as _tools_mod
+from .workspace_rag import WorkspaceDocIndex, parse_embeddings_config
 from .ui import (
     StreamingMarkdownWriter,
     Theme,
@@ -51,8 +52,8 @@ from .ui import (
 )
 
 
-SCIENTIFIC_CATALOG_SHA256 = "ee9f828c37c6eff10711c9dd4101c54e04e7c2f663f634646511b5f3ccf43f24"
-PACKAGED_AGENT_CATALOG_SHA256 = "7044ca67412ceeaeea0b75eb5a47232bbdb9bc5b27add494e52a296f6619d8c2"
+SCIENTIFIC_CATALOG_SHA256 = "d6b0d3c1651353cfcdab4f97e3da127320e26e3b2b76de9de45252348ce57d01"
+PACKAGED_AGENT_CATALOG_SHA256 = "35994c63d2193949e0e5b6740a2b4ce5803d7e20a8ef9d11210467469ab00ad3"
 
 
 @dataclass
@@ -70,6 +71,7 @@ class Runtime:
     config_path: Path | None = None
     env_inventory: dict | None = None
     environments_file: Path | None = None
+    doc_index: WorkspaceDocIndex | None = None
 
 
 def resolve_path(value, base: Path) -> Path:
@@ -117,7 +119,7 @@ def checked_catalog(root: Path, expected: str | None = None, include_site: bool 
 
 def _construct_tools(policy, catalog, scheduler, docs, *, recipes_dir: Path | None = None,
                      bio_api_enabled: bool = False, allow_job_prep: bool = True,
-                     env_inventory: dict | None = None) -> dict:
+                     env_inventory: dict | None = None, doc_index=None) -> dict:
     """Safely wire tools via build_tools/make_tools regardless of optional parameter support."""
     factory = getattr(_tools_mod, "build_tools", None) or _tools_mod.make_tools
     kwargs = {}
@@ -134,6 +136,8 @@ def _construct_tools(policy, catalog, scheduler, docs, *, recipes_dir: Path | No
         kwargs["allow_job_prep"] = allow_job_prep
     if env_inventory is not None and ("env_inventory" in params or has_varkw):
         kwargs["env_inventory"] = env_inventory
+    if doc_index is not None and ("doc_index" in params or has_varkw):
+        kwargs["doc_index"] = doc_index
     return factory(policy, catalog, scheduler, docs, **kwargs)
 
 
@@ -226,6 +230,8 @@ def runtime(config, session: str, base: Path, *, approval: str | None = None,
         )
     else:
         raise ValueError("model.kind must be none or local")
+    embeddings_cfg = parse_embeddings_config(config.get("embeddings"))
+    doc_index = WorkspaceDocIndex(policy, embeddings_cfg, index_root=root) if embeddings_cfg.enabled else None
     built_tools = _construct_tools(
         policy,
         catalog,
@@ -235,6 +241,7 @@ def runtime(config, session: str, base: Path, *, approval: str | None = None,
         bio_api_enabled=bio_api_enabled,
         allow_job_prep=(scheduler_mode == "slurm"),
         env_inventory=env_inventory,
+        doc_index=doc_index,
     )
     return Runtime(
         catalog,
@@ -250,6 +257,7 @@ def runtime(config, session: str, base: Path, *, approval: str | None = None,
         config_path=config_path,
         env_inventory=env_inventory,
         environments_file=environments_file,
+        doc_index=doc_index,
     )
 
 
@@ -902,6 +910,12 @@ def parser() -> argparse.ArgumentParser:
     disc_cmd.add_argument("--output", type=Path, default=Path("environments.json"))
     disc_cmd.add_argument("--env-roots", nargs="+", type=Path, help="Optional extra directories containing Conda/Mamba or venv environments")
     disc_cmd.add_argument("--json", action="store_true")
+
+    idx_cmd = commands.add_parser("index-docs", help="Build or refresh the opt-in local SQLite hybrid RAG index over readable workspace documents")
+    idx_cmd.add_argument("--config", required=True, type=Path)
+    idx_cmd.add_argument("--session", default="default")
+    idx_cmd.add_argument("--force", action="store_true", help="Re-embed all readable files from scratch")
+    idx_cmd.add_argument("--json", action="store_true")
     for action in ("chat", "prepare-smoke", "prepare-job", "inspect-plan", "job-logs", "approve", "status", "verify-artifact"):
         item = commands.add_parser(action)
         item.add_argument("--config", required=True, type=Path)
@@ -1021,6 +1035,20 @@ def main(argv=None) -> int:
         current = runtime(config, args.session, config_path.parent, approval=approval, config_path=config_path)
         if args.command == "chat":
             return _chat(current, args.message, args.json, config.get("controller"), no_color=args.no_color)
+        if args.command == "index-docs":
+            if current.doc_index is None:
+                raise PolicyError("Workspace RAG is disabled; set embeddings.enabled=true in config first")
+            result = current.doc_index.index_workspace(force=bool(args.force))
+            if args.json:
+                display(result)
+            else:
+                print(
+                    f"Indexed local workspace documents ({result['model']}, dim={result['embedding_dim']})\n"
+                    f"  Files indexed: {result['files_indexed']} | Unchanged: {result['files_skipped_unchanged']} | "
+                    f"Removed: {result['files_removed']} | Total chunks: {result['chunks_total']}\n"
+                    f"  SQLite index: {result['index_path']}"
+                )
+            return 0
         if current.scheduler is None:
             raise PolicyError("The configured scheduler is disabled")
         if args.command == "prepare-smoke":

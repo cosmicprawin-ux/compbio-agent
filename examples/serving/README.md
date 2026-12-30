@@ -4,9 +4,22 @@ Starter loopback (`127.0.0.1`) launch scripts for `llama-server` (`llama.cpp`). 
 
 | Script | Target hardware | Notes |
 | --- | --- | --- |
-| [llama-server-hpc-slurm.sbatch](llama-server-hpc-slurm.sbatch) | HPC Slurm GPU compute node (CUDA) | Replace `--account` and `--partition`; clears cluster proxies automatically |
-| [llama-server-linux-gpu.sh](llama-server-linux-gpu.sh) | Single-GPU Linux workstation (CUDA) | Adjust `COMPBIO_CTX_SIZE` to available GPU VRAM |
-| [llama-server-macos-metal.sh](llama-server-macos-metal.sh) | macOS Apple Silicon (Metal) | Size quantization and `COMPBIO_CTX_SIZE` to unified memory |
+| [llama-server-hpc-slurm.sbatch](llama-server-hpc-slurm.sbatch) | HPC Slurm GPU compute node (CUDA) | Replace `--account` and `--partition`; supports optional `COMPBIO_KV_CACHE_TYPE=f8_e4m3` or `q8_0` |
+| [llama-server-linux-gpu.sh](llama-server-linux-gpu.sh) | Single-GPU Linux workstation (CUDA) | Adjust `COMPBIO_CTX_SIZE` and optional `COMPBIO_KV_CACHE_TYPE=f8_e4m3` or `q8_0` to available GPU VRAM |
+| [llama-server-macos-metal.sh](llama-server-macos-metal.sh) | macOS Apple Silicon (Metal) | Size quantization, `COMPBIO_CTX_SIZE`, and optional `COMPBIO_KV_CACHE_TYPE` to unified memory |
+| [llama-server-embeddings-cpu.sh](llama-server-embeddings-cpu.sh) | Local CPU or HPC compute node | Opt-in loopback `/v1/embeddings` server for EmbeddingGemma 2 (`compbio-agent index-docs` + `search_workspace_docs`) |
+
+## Opt-In Local Workspace RAG with EmbeddingGemma 2
+
+Core skill lookup stays on zero-dependency BM25. To enable hybrid BM25 + semantic search over local plain-text project notes and scripts inside `readable_roots`, download the Apache 2.0 GGUF (`embeddinggemma-2-BF16.gguf` or `embeddinggemma-2-Q8_0.gguf`) from `ggml-org/embeddinggemma-2-GGUF`, start `llama-server-embeddings-cpu.sh` on `127.0.0.1:8081`, enable `"embeddings"` in your config JSON, and run `compbio-agent index-docs --config compbio.local.json`:
+
+```json
+"embeddings": {
+  "enabled": true,
+  "base_url": "http://127.0.0.1:8081/v1",
+  "model": "embeddinggemma-2"
+}
+```
 
 ## Using Ollama, LM Studio, MLX-LM, or vLLM
 

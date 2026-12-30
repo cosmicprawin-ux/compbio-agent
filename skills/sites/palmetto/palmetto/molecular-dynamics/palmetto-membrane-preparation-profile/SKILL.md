@@ -7,7 +7,7 @@ description: "Palmetto CPU/GPU split profile for protein-bilayer assembly, orien
 
 ## Palmetto Resource Profile
 
-- **Compute tier:** CPU-only (`work1`) for assembly; `A100` (`work1`, `--constraint=cpu_gen_icelake`) for staged MD relaxation
+- **Compute tier:** CPU-only (`work1`) for assembly; `A100` (`work1`, `--constraint="gpu_type_a100_80gb&extension_avx512"`) for staged MD relaxation
 - **Typical sizing:** Prep: 4–8 CPUs, 16–32 GiB RAM, 1–2 h; Relaxation: 1× `A100`, 4–8 CPUs, 16–32 GiB RAM, 2–6 h chained via `--dependency=afterok`
 - **Staging & isolation:** Keep CHARMM-GUI/Lipid21 force-field inputs immutable; stage built `.gro`/`.psf`/`.top`/`.ndx` files in `${SCRATCH:-/tmp}` and verify CPU ISA compatibility before running GROMACS.
 

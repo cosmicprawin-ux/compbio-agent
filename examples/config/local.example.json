@@ -1,6 +1,6 @@
 {
   "skills_root": "../../../compbio-skills",
-  "skills_catalog_sha256": "ee9f828c37c6eff10711c9dd4101c54e04e7c2f663f634646511b5f3ccf43f24",
+  "skills_catalog_sha256": "d6b0d3c1651353cfcdab4f97e3da127320e26e3b2b76de9de45252348ce57d01",
   "run_root": "./run",
   "readable_roots": [],
   "model": {

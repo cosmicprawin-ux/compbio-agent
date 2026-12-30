@@ -20,7 +20,7 @@ _STD_OVERRIDE_KEYS = frozenset({
     "job_name", "cpus", "mem_gb", "memory_gb", "minutes", "time",
     "gpus", "gpu_type", "constraint", "clean_env", "prepared_inputs",
     "inputs", "inputs_from_plan", "arguments", "outputs",
-    "dependency_afterok", "array_spec", "qos", "signal", "log_checks",
+    "dependency_afterok", "array_spec", "qos", "signal", "requeue", "log_checks",
     "gpu_idle_seconds",
 })
 
@@ -267,7 +267,7 @@ class RecipeRegistry:
         if prepared_inputs or gpus:
             if prepared_inputs is True:
                 spec["prepared_inputs"] = True
-        for opt_key in ("inputs_from_plan", "dependency_afterok", "array_spec", "qos", "signal", "log_checks", "gpu_idle_seconds"):
+        for opt_key in ("inputs_from_plan", "dependency_afterok", "array_spec", "qos", "signal", "requeue", "log_checks", "gpu_idle_seconds"):
             val = params.get(opt_key, d.get(opt_key))
             if val is not None:
                 spec[opt_key] = val

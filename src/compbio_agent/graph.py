@@ -153,6 +153,7 @@ def _human_tool_label(name: str, arguments: dict | None = None) -> str:
         "read_skill": f"Reading skill ({short_target})" if short_target else "Reading skill",
         "find_workflows": "Finding workflow routes",
         "list_environments": "Checking discovered environments",
+        "search_workspace_docs": "Searching workspace docs",
         "calc": "Running calculation",
         "list_readable_files": "Listing workspace files",
         "create_workspace_folder": f"Creating folder ({short_target})" if short_target else "Creating workspace folder",

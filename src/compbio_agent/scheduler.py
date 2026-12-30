@@ -62,8 +62,10 @@ def sbatch_directives(*, job_name: str, account: str, partition: str, cpus: int,
                       gpus: int = 0, gpu_type: str | None = None,
                       dependency_afterok: list[str] | None = None,
                       array_spec: str | None = None, qos: str | None = None,
-                      signal: str | None = None) -> list[str]:
+                      signal: str | None = None, requeue: bool = False) -> list[str]:
     """Build strictly validated #SBATCH header lines."""
+    if not isinstance(requeue, bool):
+        raise PolicyError("requeue must be a boolean")
     lines = [
         "#!/bin/bash",
         f"#SBATCH --job-name={job_name}",
@@ -91,6 +93,8 @@ def sbatch_directives(*, job_name: str, account: str, partition: str, cpus: int,
         lines.append("#SBATCH --array=" + validate_array_spec(array_spec))
     if signal is not None:
         lines.append("#SBATCH --signal=" + validate_signal(signal))
+    if requeue:
+        lines.append("#SBATCH --requeue")
     return lines
 
 
@@ -251,12 +255,15 @@ class SlurmExecutor:
         return logs(self, plan_id)
 
     def prepare(self, task_kind="cpu_smoke", job_name="scientific-smoke", *,
-                dependency_afterok=None, array_spec=None, qos=None, signal=None):
+                dependency_afterok=None, array_spec=None, qos=None, signal=None,
+                requeue: bool = False):
         self.policy.require("prepare")
         if task_kind != "cpu_smoke":
             raise PolicyError("prepare-smoke accepts only cpu_smoke; use prepare-job for a reviewed scientific specification")
         if not isinstance(job_name, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,48}", job_name):
             raise PolicyError("Invalid job name")
+        if not isinstance(requeue, bool):
+            raise PolicyError("requeue must be a boolean")
         if not self.account or not self.partition:
             raise PolicyError("Configure the actual site account and partition first")
         deps = validate_dependency_afterok(dependency_afterok) if dependency_afterok is not None else None
@@ -278,12 +285,14 @@ class SlurmExecutor:
             payload["qos"] = qos_val
         if sig_val is not None:
             payload["signal"] = sig_val
+        if requeue:
+            payload["requeue"] = True
         result = {"schema": 1, "task_kind": "controller-cpu-smoke", "attempt_seed": seed, "scientific_status": "unestablished"}
         program = "import json,platform;from pathlib import Path;v=" + repr(result) + ";v['python']=platform.python_version();Path('result.json').write_text(json.dumps(v,indent=2)+chr(10));print(json.dumps(v))"
         lines = sbatch_directives(
             job_name=payload["job_name"], account=self.account, partition=self.partition,
             cpus=1, memory_gb=2, minutes=2, dependency_afterok=deps,
-            array_spec=arr, qos=qos_val, signal=sig_val,
+            array_spec=arr, qos=qos_val, signal=sig_val, requeue=requeue,
         ) + [
             "set -euo pipefail", "umask 077", "export PYTHONDONTWRITEBYTECODE=1",
             "cd -- " + shlex.quote(str(attempt)),

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "id": "cellgemma-perturb",
+  "title": "CellGemma (google/cellgemma-e4b) Single-Cell Perturbation Inference",
+  "description": "Run Stage 1 residual DEG generation and Stage 2 ExpressionDecoder reconstruction using a local Apache 2.0 CellGemma checkpoint (user-supplied weights outside this repository).",
+  "domain": "transcriptomics",
+  "gpu_tiers": [
+    "a100",
+    "h100",
+    "h200"
+  ],
+  "defaults": {
+    "runtime": "REPLACE_WITH_PYTHON_WITH_TRANSFORMERS_5",
+    "script": "REPLACE_WITH_PATH_TO_CELLGEMMA_INFER_PY",
+    "cpus": 6,
+    "mem_gb": 32,
+    "minutes": 30,
+    "gpus": 1,
+    "gpu_type": "a100",
+    "constraint": "gpu_type_a100_80gb",
+    "prepared_inputs": true,
+    "requeue": false,
+    "arguments": [
+      "--model-dir",
+      "{model_dir}",
+      "--dataset",
+      "{dataset}",
+      "--perturbation",
+      "{perturbation_text}",
+      "--cell-idx",
+      "{cell_idx}",
+      "--max-new-tokens",
+      "{max_new_tokens}",
+      "--output",
+      "cellgemma_prediction.json"
+    ],
+    "dataset": "tahoe",
+    "cell_idx": 0,
+    "max_new_tokens": 1024,
+    "outputs": [
+      {
+        "path": "cellgemma_prediction.json",
+        "format": "json",
+        "min_bytes": 64,
+        "checks": [
+          {
+            "field": "n_genes",
+            "op": "gt",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "log_checks": {
+      "must_contain": [
+        "CELLGEMMA_PREDICTION_OK"
+      ],
+      "must_not_contain": [
+        "Traceback",
+        "CUDA out of memory",
+        "NaN"
+      ]
+    }
+  },
+  "required_params": [
+    "model_dir",
+    "perturbation_text"
+  ],
+  "optional_params": [
+    "dataset",
+    "cell_idx",
+    "max_new_tokens",
+    "gpu_type",
+    "constraint",
+    "minutes",
+    "cpus",
+    "mem_gb"
+  ]
+}

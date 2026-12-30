@@ -57,23 +57,142 @@ _TIMING_KEYS = (
 )
 
 _THOUGHT_CHANNEL_RE = re.compile(r"<\|channel>thought\s*(.*?)<channel\|>\s*", re.S)
+_THINK_TAG_RE = re.compile(r"<think>\s*(.*?)</think>\s*", re.S)
 _RAW_TOOL_MARKERS = ("<|tool_call>", "<tool_call|>", '<|"|>')
+_THOUGHT_TAG_PAIRS = (
+    ("<|channel>thought", "<channel|>"),
+    ("<think>", "</think>"),
+)
+_STREAM_OPEN_HOLD_TAGS = tuple(open_tag for open_tag, _ in _THOUGHT_TAG_PAIRS) + _RAW_TOOL_MARKERS
+
+
+def _longest_prefix_suffix(text: str, needles: tuple[str, ...]) -> int:
+    """Return length of the longest suffix of text that is a proper prefix of any needle."""
+    if not text:
+        return 0
+    best = 0
+    for needle in needles:
+        max_len = min(len(text), len(needle) - 1)
+        for length in range(max_len, best, -1):
+            if text.endswith(needle[:length]):
+                best = length
+                break
+    return best
+
+
+class _ThinkingStreamFilter:
+    """Stateful SSE token filter suppressing thought blocks and raw tool markers across chunk boundaries."""
+
+    def __init__(self) -> None:
+        self.in_thought = False
+        self.close_tag = ""
+        self.pending = ""
+        self.trim_leading_ws = False
+        self.suppressed = False
+
+    def feed(self, piece: str) -> str:
+        if not piece or self.suppressed:
+            return ""
+        self.pending += piece
+        emitted: list[str] = []
+        while self.pending:
+            if self.in_thought:
+                idx = self.pending.find(self.close_tag)
+                if idx != -1:
+                    self.pending = self.pending[idx + len(self.close_tag):]
+                    self.in_thought = False
+                    self.close_tag = ""
+                    self.trim_leading_ws = True
+                    continue
+                hold = _longest_prefix_suffix(self.pending, (self.close_tag,))
+                self.pending = self.pending[-hold:] if hold else ""
+                break
+
+            if self.trim_leading_ws:
+                stripped = self.pending.lstrip()
+                if not stripped:
+                    self.pending = ""
+                    break
+                self.pending = stripped
+                self.trim_leading_ws = False
+
+            earliest_pos = None
+            earliest_kind = None
+            earliest_tag = ""
+            earliest_close = ""
+            for open_tag, close_tag in _THOUGHT_TAG_PAIRS:
+                pos = self.pending.find(open_tag)
+                if pos != -1 and (earliest_pos is None or pos < earliest_pos):
+                    earliest_pos = pos
+                    earliest_kind = "thought"
+                    earliest_tag = open_tag
+                    earliest_close = close_tag
+            for marker in _RAW_TOOL_MARKERS:
+                pos = self.pending.find(marker)
+                if pos != -1 and (earliest_pos is None or pos < earliest_pos):
+                    earliest_pos = pos
+                    earliest_kind = "tool_marker"
+                    earliest_tag = marker
+
+            if earliest_pos is not None:
+                if earliest_pos > 0:
+                    emitted.append(self.pending[:earliest_pos])
+                if earliest_kind == "thought":
+                    self.pending = self.pending[earliest_pos + len(earliest_tag):]
+                    self.in_thought = True
+                    self.close_tag = earliest_close
+                    continue
+                self.pending = ""
+                self.suppressed = True
+                break
+
+            hold = _longest_prefix_suffix(self.pending, _STREAM_OPEN_HOLD_TAGS)
+            if hold:
+                safe = self.pending[:-hold]
+                if safe:
+                    emitted.append(safe)
+                self.pending = self.pending[-hold:]
+            else:
+                emitted.append(self.pending)
+                self.pending = ""
+            break
+        return "".join(emitted)
+
+    def flush(self) -> str:
+        if self.in_thought or self.suppressed or not self.pending:
+            self.pending = ""
+            return ""
+        out = self.pending.lstrip() if self.trim_leading_ws else self.pending
+        self.pending = ""
+        self.trim_leading_ws = False
+        if any(m in out for m in _RAW_TOOL_MARKERS):
+            return ""
+        return out
 
 
 def _split_thinking_content(content: str, reasoning: str, enable_thinking: bool) -> tuple[str, str]:
-    """Validate visible content and extract reasoning channel when thinking is enabled."""
+    """Validate visible content and extract reasoning channels/tags (<|channel>thought and <think>)."""
     if not isinstance(content, str) or any(marker in content for marker in _RAW_TOOL_MARKERS):
         raise BackendError("The serving backend did not return parsed visible content")
-    if "<|channel>thought" in content:
+    extracted: list[str] = []
+    cleaned = content
+    if "<|channel>thought" in cleaned or "<channel|>" in cleaned:
         if not enable_thinking:
             raise BackendError("The serving backend did not return parsed visible content")
-        extracted = [m.strip() for m in _THOUGHT_CHANNEL_RE.findall(content) if m.strip()]
-        cleaned = _THOUGHT_CHANNEL_RE.sub("", content).strip()
-        if "<|channel>thought" in cleaned:
+        extracted.extend(m.strip() for m in _THOUGHT_CHANNEL_RE.findall(cleaned) if m.strip())
+        cleaned = _THOUGHT_CHANNEL_RE.sub("", cleaned).strip()
+        if "<|channel>thought" in cleaned or "<channel|>" in cleaned:
             raise BackendError("Incomplete thinking channel packet in model content")
-        merged_reasoning = "\n".join(part for part in [reasoning.strip(), *extracted] if part)
-        return cleaned, merged_reasoning
-    return content, reasoning.strip()
+    if "<think>" in cleaned or "</think>" in cleaned:
+        think_matches = _THINK_TAG_RE.findall(cleaned)
+        if any("<think>" in m or "</think>" in m for m in think_matches):
+            raise BackendError("Nested or unbalanced <think> block in model content")
+        extracted.extend(m.strip() for m in think_matches if m.strip())
+        cleaned = _THINK_TAG_RE.sub("", cleaned).strip()
+        if "<think>" in cleaned or "</think>" in cleaned:
+            raise BackendError("Incomplete <think> block in model content")
+    merged_reasoning = "\n".join(part for part in [reasoning.strip(), *extracted] if part)
+    return cleaned, merged_reasoning
 
 
 def _validate_tool_calls(raw_calls: list | None) -> list[dict]:
@@ -168,6 +287,7 @@ class LocalModel:
         finish_reason: str | None = None
         usage = None
         timings = None
+        stream_filter = _ThinkingStreamFilter()
 
         for raw_line in response:
             total_bytes += len(raw_line)
@@ -205,12 +325,10 @@ class LocalModel:
             piece = delta.get("content")
             if isinstance(piece, str) and piece:
                 content_parts.append(piece)
-                if (
-                    callable(on_token)
-                    and not any(marker in piece for marker in _RAW_TOOL_MARKERS)
-                    and "<|channel>thought" not in piece
-                ):
-                    on_token(piece)
+                if callable(on_token):
+                    visible_piece = stream_filter.feed(piece)
+                    if visible_piece:
+                        on_token(visible_piece)
             for tc in delta.get("tool_calls") or []:
                 idx = tc.get("index", 0)
                 if not isinstance(idx, int) or idx < 0 or idx > 64:
@@ -227,6 +345,10 @@ class LocalModel:
         raw_content = "".join(content_parts)
         raw_reasoning = "".join(reasoning_parts)
         content, reasoning = _split_thinking_content(raw_content, raw_reasoning, enable_thinking)
+        if callable(on_token):
+            tail_piece = stream_filter.flush()
+            if tail_piece:
+                on_token(tail_piece)
         ordered_calls = [tool_accum[i] for i in sorted(tool_accum)]
         proposals = _validate_tool_calls(ordered_calls)
         result: dict = {"content": content, "tool_calls": proposals, "finish_reason": finish_reason}

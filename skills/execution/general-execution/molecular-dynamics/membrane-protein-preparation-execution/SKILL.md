@@ -29,7 +29,7 @@ gmx grompp -f step6.0_minimization.mdp -c step5_input.gro -r step5_input.gro -p 
 | Pressure coupling | Semi-isotropic (`pcoupltype = semiisotropic` in GROMACS; `ntp = 2` in Amber) | Isotropic coupling distorting bilayer thickness/area |
 | Area per lipid (APL) | ~`60–68 Å²` for pure POPC at 300–310 K (lipid-dependent) | Rapid collapse (`< 45 Å²`) or tearing/void formation (`> 85 Å²`) |
 | Lipid/protein clashes | Zero ring piercings; decreasing potential energy during staged restraint release | `LINCS WARNING`, ring-pierced lipids, or `NaN` forces |
-| CPU ISA / runtime gate | Run builder/engine on compatible CPU instruction set (e.g., `cpu_gen_icelake` for AVX-512) | `SIGILL` is an environment gate, not invalid membrane input |
+| CPU ISA / runtime gate | Run builder/engine on compatible CPU instruction set (e.g., `extension_avx512` for AVX-512) | `SIGILL` is an environment gate, not invalid membrane input |
 
 ## Scope Boundary
 

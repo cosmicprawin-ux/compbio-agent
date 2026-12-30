@@ -4,15 +4,15 @@
 
 [![CI](https://github.com/cosmicprawin-ux/compbio-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/cosmicprawin-ux/compbio-agent/actions/workflows/ci.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab?style=flat-square)
-![Skills: 469 Pinned](https://img.shields.io/badge/skills-469%20pinned-2ea043?style=flat-square)
-![Tests: 133 Passing](https://img.shields.io/badge/tests-133%20passing-2ea043?style=flat-square)
+![Skills: 472 Pinned](https://img.shields.io/badge/skills-472%20pinned-2ea043?style=flat-square)
+![Tests: 144 Passing](https://img.shields.io/badge/tests-144%20passing-2ea043?style=flat-square)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
 
 Work through scientific questions in a clean local terminal, retrieve SHA-256-verified methods from [CompBio Skills](https://github.com/cosmicprawin-ux/compbio-skills), inspect structures and simulation logs directly, and manage reviewed Slurm jobs, all with stock local weights and zero paid APIs.
 
 CompBio Agent cleanly separates three layers so scientific methods stay portable while cluster operations remain explicit and auditable:
 
-1. **Scientific methods ([CompBio Skills](docs/skills.md)):** `372` verified scientific skills across `16` domains and `35` workflows in the companion repository.
+1. **Scientific methods ([CompBio Skills](docs/skills.md)):** `375` verified scientific skills across `16` domains and `35` workflows in the companion repository.
 2. **General execution skills ([`skills/execution/`](skills/execution/README.md)):** `65` portable skills for artifact inspection, environment setup and license navigation, job receipts, readiness checks, and reproducible execution.
 3. **Clemson Palmetto skills ([`skills/sites/palmetto/`](skills/sites/palmetto/INDEX.md)):** `32` opt-in site skills for Palmetto Slurm partitions, GPU tiers (`A100`, `H100`, `H200`), and cluster hygiene.
 
@@ -38,17 +38,18 @@ See [docs/architecture.md](docs/architecture.md) for BM25 retrieval scoring, KV-
 
 ## Features & Toolbelt
 
-- **Verified skill search & workflow routing:** Searches `469` checksum-verified skills (`372` scientific + `97` operational) and recommends curated multi-step workflows (`find_workflows`).
+- **Verified skill search & workflow routing:** Searches `472` checksum-verified skills (`375` scientific + `97` operational) and recommends curated multi-step workflows (`find_workflows`).
 - **Interactive terminal UX:** Live streamed answers, colored `You ›` / `CompBio` output (`--no-color`/`NO_COLOR` supported), clean Unicode math formatting, and instant local commands (`/help`, `/status`, `/env`, `/plans`, `/approve`, `/job`, `/compact`, `/think`, `/quit`).
 - **Host onboarding & environment awareness:** Generate validated local or Slurm configs (`compbio-agent init`), run one-command diagnostics (`compbio-agent doctor`), and scan existing Conda/Mamba/venv/module/PATH tools read-only (`compbio-agent discover-envs` + `list_environments`). Drafts reviewable setup scripts and YAMLs while never running unattended installs or supplying software binaries, model weights, or license keys.
 - **Local biophysics parsers & workspace tools:** Inspect PDB/mmCIF structures, MD logs, tables, and FASTA files locally, create project folders and scripts inside your workspace (`--workdir`), and run sandboxed unit and math calculations (`calc`).
-- **Opt-in public bio databases (off by default):** Query 14 public bio databases (`fetch_bio_record`), download structures and ligands directly into your workspace (`download_bio_file`), or read exact documentation URLs (`read_public_doc`) over allowlisted connections.
+- **Opt-in public bio databases (off by default):** Query 15 public bio databases (`fetch_bio_record`, including AlphaFold Kinome Ser/Thr predictions), download structures and ligands directly into your workspace (`download_bio_file`), or read exact documentation URLs (`read_public_doc`) over allowlisted connections.
+- **Opt-in local workspace RAG (off by default):** Index local plain-text project notes and scripts (`compbio-agent index-docs`) for hybrid BM25 + semantic search (`search_workspace_docs`) over loopback `llama-server /v1/embeddings` (e.g., Apache 2.0 EmbeddingGemma 2), while core skill lookup stays zero-dependency BM25.
 
 | Category | Tools | Safety Boundary |
 | --- | --- | --- |
-| **Skills & Workspace** | `find_skills`, `read_skill`, `find_workflows`, `list_environments`, `list_readable_files`, `create_workspace_folder`, `write_workspace_file`, `inspect_artifact`, `list_plans`, `inspect_plan`, `list_recipes` | Reads confined to `readable_roots` + workspace (`O_NOFOLLOW`); writes confined strictly to session workspace or `--workdir` |
+| **Skills & Workspace** | `find_skills`, `read_skill`, `find_workflows`, `list_environments`, `list_readable_files`, `search_workspace_docs`, `create_workspace_folder`, `write_workspace_file`, `inspect_artifact`, `list_plans`, `inspect_plan`, `list_recipes` | Reads confined to `readable_roots` + workspace (`O_NOFOLLOW`); writes confined strictly to session workspace or `--workdir` |
 | **Biophysics & Math** | `inspect_structure`, `inspect_md_log`, `inspect_table`, `inspect_fasta`, `calc` | Local read-only parsers; `calc` uses a strict AST allowlist (no `eval`/`exec`/imports) |
-| **Opt-In Bio APIs** | `fetch_bio_record` (UniProt, PDB, AFDB, PubChem, ChEMBL, ClinVar, gnomAD, Ensembl, STRING, Reactome, OpenAlex, PubMed, DOI), `download_bio_file` (PDB/mmCIF/FASTA/SDF), `read_public_doc` | **Disabled by default**; hardcoded host allowlist, public-IP-pinned TLS, no redirects, byte-capped |
+| **Opt-In Bio APIs** | `fetch_bio_record` (UniProt, PDB, AFDB, AlphaFold Kinome, PubChem, ChEMBL, ClinVar, gnomAD, Ensembl, STRING, Reactome, OpenAlex, PubMed, DOI), `download_bio_file` (PDB/mmCIF/FASTA/SDF), `read_public_doc` | **Disabled by default**; hardcoded host allowlist, public-IP-pinned TLS, no redirects, byte-capped |
 | **Cluster & Slurm** | `check_cluster_resources`, `prepare_job`, `prepare_recipe`, `scheduler_status`, `read_job_logs`, `verify_plan_artifact` | Model stages sealed plans only; submission requires explicit host `/approve <id>` (`yes/no`) or CLI `approve` |
 
 ## Quickstart
@@ -98,7 +99,7 @@ Run the offline test suite (no model, GPU, or network required):
 COMPBIO_TEST_SKILLS=../compbio-skills python -m unittest discover -s tests -v
 ```
 
-Checks `133` unit, security, onboarding, UI, workspace, and Slurm tests, `469/469` SHA-256-pinned skills, `91/91` curated scientific queries, `7/7` setup queries, and `13/13` workflow queries at Rank #1, plus cross-repository link and compliance checks (`scripts/validate_skill_libraries.py`). See [docs/evaluation.md](docs/evaluation.md).
+Checks `144` unit, security, onboarding, UI, workspace, and Slurm tests, `472/472` SHA-256-pinned skills, `94/94` curated scientific queries, `7/7` setup queries, and `13/13` workflow queries at Rank #1, plus cross-repository link and compliance checks (`scripts/validate_skill_libraries.py`). See [docs/evaluation.md](docs/evaluation.md).
 
 ## Repository Layout
 

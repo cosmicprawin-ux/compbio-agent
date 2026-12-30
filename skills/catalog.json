@@ -295,7 +295,7 @@
       "family": "setup",
       "path": "execution/shared/setup/compbio-agent-onboarding-and-serving/SKILL.md",
       "description": "Install CompBio Agent, verify paired catalog SHA-256 pins with init and doctor, and serve a local OpenAI-compatible LLM (llama.cpp CUDA/Metal, Ollama, LM Studio, MLX-LM, vLLM) without proxies or redistributed weights.",
-      "sha256": "e5e1cb1c0d1043add12fec83f8b75fe041039831289ec210a38145fc710c241d",
+      "sha256": "7bdbff5b702f9c08bcc5417ee409e7aee0d824a5fe7a31f76753c9f2f85f1779",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1314,7 +1314,7 @@
       "family": "molecular-dynamics",
       "path": "execution/general-execution/molecular-dynamics/membrane-protein-preparation-execution/SKILL.md",
       "description": "Prepare and verify protein-membrane MD systems with explicit lipid leaflet composition, orientation, periodic box geometry, and relaxation readback checks.",
-      "sha256": "62eb25b8e390a97b8024ad254b180beab020195d10b877a183bffbd3fb8e0cdb",
+      "sha256": "69ca44bbe9447a21925a2ff24f5d54a6bc9bff2b47ccbc59225ec778b8182f8d",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1686,7 +1686,7 @@
       "family": "molecular-dynamics",
       "path": "sites/palmetto/palmetto/molecular-dynamics/palmetto-complex-preparation/SKILL.md",
       "description": "Palmetto CPU staging profile for protein-ligand and protein-protein MD topology construction, solvation, neutralization, and pre-GPU minimization.",
-      "sha256": "98773d46601bebf00e88193acf7b5cd871df0b7347aca6360c5a0ccd7f5ca50d",
+      "sha256": "92a4ebb4ac2728e41f3cc1fb97381224132ae8e3b0b93abe12cd359ee8596957",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -1831,7 +1831,7 @@
       "family": "molecular-dynamics",
       "path": "sites/palmetto/palmetto/molecular-dynamics/palmetto-membrane-preparation-profile/SKILL.md",
       "description": "Palmetto CPU/GPU split profile for protein-bilayer assembly, orientation checks, and staged semi-isotropic membrane relaxation.",
-      "sha256": "bca0caa255afbcced23959fbd8b6a83bb83d7a75b7d5be2f749814ee4583db4e",
+      "sha256": "d3b0f8ff6048415fd7ae2e64646413dd4856ec55043b320c0802102cf84fea0c",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -2382,7 +2382,7 @@
       "family": "jobs",
       "path": "sites/palmetto/sites/jobs/palmetto-slurm-jobs/SKILL.md",
       "description": "Configure and submit Clemson Palmetto Slurm CPU, GPU (A100 sm80 vs H100/H200 sm90), dependency-chained DAG, and array jobs with environment isolation, recipe staging, troubleshooting triage, and idle-kill guardrails.",
-      "sha256": "dc4c83663b238842877685adebb8abe42dcf851c7af4e95b62560f9e2c765d68",
+      "sha256": "33fbf2a770cf982d433c6b11ef17ea6c373a88db6e498b07148145a54740f956",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,
@@ -2544,7 +2544,7 @@
       "family": "scientific-analysis",
       "path": "sites/palmetto/palmetto/scientific-analysis/peptide-palmetto-profile/SKILL.md",
       "description": "Palmetto CPU/GPU profile for peptide-protein docking, cyclic/modified peptide preparation, and short explicit-solvent stability checks.",
-      "sha256": "e79669502a2e47409916e7d1998faad92f4b18442f9b2b55c91623ae47deb85e",
+      "sha256": "f37ba2679b3095c08b3e19ff6ce39de21a6108a7c61daa798c72204d1b7cc679",
       "qualification": {
         "scope": "instructional_procedure_only",
         "bundled_executable_helpers": false,

@@ -1251,11 +1251,99 @@ def inspect_fasta(policy, path: str) -> dict:
 # 6. fetch_bio_record — Single opt-in read-only public bio-API lookup tool
 # ---------------------------------------------------------------------------
 
+_KINOME_ACC_RE = re.compile(r"^[A-Za-z0-9]{4,16}(?:-[0-9]{1,3})?$")
+_KINOME_SITE_RE = re.compile(r"^(?:p(?=(?:ser|thr|tyr|[sty])[0-9]))?([a-z]{1,3})?([1-9][0-9]{0,5})$", re.I)
+_KINOME_TIERS = {
+    "low": "low",
+    "medium": "medium",
+    "high": "high",
+    "very_high": "very high",
+    "very-high": "very high",
+    "veryhigh": "very high",
+}
+
+
+def _resolve_alphafold_kinome_request(ident: str) -> tuple[str, int, dict[str, Any]]:
+    """Build a bounded AlphaFold Kinome AFDB API URL, raw byte cap, and query metadata.
+
+    Supported identifier forms:
+      - ``ACC:POS`` or ``ACC:T775`` / ``ACC?residue=775`` -> single-site ``?residue=POS`` (~95 KB)
+      - ``ACC`` or ``ACC:high`` / ``ACC:very_high`` -> protein sites filtered by ``?confidence_threshold=``
+      - ``kinase:ACC`` or ``kinase:ACC:high`` -> top-10 substrate proteins via ``api/kinase-substrates/``
+    """
+    normalized = ident.strip()
+    if "?" in normalized:
+        base_id, qs = normalized.split("?", 1)
+        params = urllib.parse.parse_qs(qs, strict_parsing=False)
+        if "residue" in params and params["residue"]:
+            normalized = f"{base_id.strip()}:{params['residue'][0].strip()}"
+        elif "confidence_threshold" in params and params["confidence_threshold"]:
+            tier_val = params["confidence_threshold"][0].strip().replace(" ", "_")
+            normalized = f"{base_id.strip()}:{tier_val}"
+        else:
+            raise ValueError(
+                f"Unsupported alphafold_kinome query string in {ident!r}; use ACC, ACC:T775 (or ACC:775), "
+                "ACC:high, ACC:very_high, or kinase:ACC[:high]"
+            )
+    parts = normalized.split(":")
+    if len(parts) > 3:
+        raise ValueError(
+            "alphafold_kinome identifier must be ACC, ACC:POS (e.g. O00267:775 or O00267:T775), "
+            "ACC:tier (high/very_high/medium/low), or kinase:ACC[:tier]"
+        )
+    if parts[0].lower() == "kinase":
+        if len(parts) < 2 or not _KINOME_ACC_RE.fullmatch(parts[1]):
+            raise ValueError("alphafold_kinome kinase query requires kinase:<UNIPROT_ACC>[:tier]")
+        acc = parts[1].upper()
+        tier_raw = parts[2].lower() if len(parts) == 3 else "high"
+        if tier_raw not in _KINOME_TIERS:
+            raise ValueError(f"Unsupported alphafold_kinome tier {tier_raw!r}; use low, medium, high, or very_high")
+        tier_q = urllib.parse.quote(_KINOME_TIERS[tier_raw], safe="")
+        url = f"https://alphafold.ebi.ac.uk/api/kinase-substrates/{urllib.parse.quote(acc, safe='')}?limit=10&confidence_threshold={tier_q}"
+        return url, 512_000, {"acc": acc, "requested_residue": None, "fallback_url": None}
+
+    acc = parts[0].upper()
+    if not _KINOME_ACC_RE.fullmatch(acc):
+        raise ValueError(f"Invalid UniProt accession {parts[0]!r} for alphafold_kinome")
+    if len(parts) == 1:
+        acc_q = urllib.parse.quote(acc, safe="")
+        url = f"https://alphafold.ebi.ac.uk/api/kinase-annotations/{acc_q}?confidence_threshold=high"
+        fallback_url = f"https://alphafold.ebi.ac.uk/api/kinase-annotations/{acc_q}?confidence_threshold=very%20high"
+        return url, 4_000_000, {"acc": acc, "requested_residue": None, "fallback_url": fallback_url}
+    if len(parts) == 2:
+        qualifier = parts[1].strip()
+        qlow = qualifier.lower()
+        if qlow in _KINOME_TIERS:
+            tier_q = urllib.parse.quote(_KINOME_TIERS[qlow], safe="")
+            url = f"https://alphafold.ebi.ac.uk/api/kinase-annotations/{urllib.parse.quote(acc, safe='')}?confidence_threshold={tier_q}"
+            return url, 4_000_000, {"acc": acc, "requested_residue": None, "fallback_url": None}
+        sm = _KINOME_SITE_RE.fullmatch(qualifier)
+        if sm:
+            res_tok = (sm.group(1) or "").upper()
+            pos = int(sm.group(2))
+            if res_tok in ("Y", "TYR"):
+                raise ValueError("AlphaFold Kinome covers Ser/Thr (pSer/pThr) phosphosites only, not tyrosine (pTyr)")
+            if res_tok and res_tok not in ("S", "SER", "T", "THR"):
+                raise ValueError(f"AlphaFold Kinome residue must be Ser/Thr (S/T), got {res_tok!r}")
+            req_res = "S" if res_tok in ("S", "SER") else ("T" if res_tok in ("T", "THR") else None)
+            url = f"https://alphafold.ebi.ac.uk/api/kinase-annotations/{urllib.parse.quote(acc, safe='')}?residue={pos}"
+            return url, 512_000, {"acc": acc, "requested_residue": req_res, "requested_pos": pos, "fallback_url": None}
+    raise ValueError(
+        f"Identifier {ident!r} is not a valid alphafold_kinome query; use ACC, ACC:POS (e.g. O00267:T775), "
+        "ACC:high, ACC:very_high, or kinase:ACC[:high]"
+    )
+
+
 _BIO_API_SOURCES: dict[str, dict[str, Any]] = {
     "alphafold_db": {
         "host": "alphafold.ebi.ac.uk",
         "id_re": re.compile(r"^[A-Za-z0-9_-]{4,24}$"),
         "url": lambda i: f"https://alphafold.ebi.ac.uk/api/prediction/{urllib.parse.quote(i, safe='')}",
+    },
+    "alphafold_kinome": {
+        "host": "alphafold.ebi.ac.uk",
+        "id_re": re.compile(r"^[A-Za-z0-9:_.?=% -]{4,72}$"),
+        "resolve": _resolve_alphafold_kinome_request,
     },
     "alphamissense": {
         "host": "alphafold.ebi.ac.uk",
@@ -1329,6 +1417,83 @@ BIO_API_SOURCES = tuple(sorted(_BIO_API_SOURCES))
 
 def _compact_bio_payload(source: str, payload: Any) -> Any:
     """Extract compact, high-signal metadata fields without dumping multi-megabyte JSON."""
+    if source == "alphafold_kinome" and isinstance(payload, dict):
+        results = payload.get("results")
+        if not isinstance(results, list):
+            return {"results": [], "license": "CC BY-NC 4.0 (https://alphafold.ebi.ac.uk/terms); Ser/Thr phosphosites only"}
+        if results and isinstance(results[0], dict) and "sites" in results[0]:
+            substrates = []
+            for item in results[:10]:
+                if not isinstance(item, dict):
+                    continue
+                raw_sites = sorted(
+                    (s for s in (item.get("sites") or []) if isinstance(s, dict)),
+                    key=lambda s: (-float(s.get("kinase_score", 0.0)), -float(s.get("site_prediction_confidence", 0.0))),
+                )
+                substrates.append({
+                    "substrate_accession": item.get("substrate_accession"),
+                    "substrate_description": item.get("substrate_description"),
+                    "is_afdb_entry": item.get("is_afdb_entry"),
+                    "top_sites": [
+                        {
+                            "site_1idx": f"{s.get('residue', '?')}{s.get('residue_number', '?')}",
+                            "kinase_score": s.get("kinase_score"),
+                            "etd10": round(float(s["site_prediction_confidence"]), 3)
+                            if isinstance(s.get("site_prediction_confidence"), (int, float)) else None,
+                            "confidence_tier": s.get("confidence_classification"),
+                        }
+                        for s in raw_sites[:5]
+                    ],
+                })
+            return {
+                "query_mode": "kinase_substrates",
+                "total_proteins": payload.get("total"),
+                "returned_proteins": len(substrates),
+                "substrates": substrates,
+                "license": "CC BY-NC 4.0 (https://alphafold.ebi.ac.uk/terms); Ser/Thr phosphosites only",
+            }
+        ranked_sites = sorted(
+            (r for r in results if isinstance(r, dict)),
+            key=lambda r: -float(r.get("site_prediction_confidence", 0.0)),
+        )
+        single_site = len(ranked_sites) == 1
+        top_k_kinases = 10 if single_site else 5
+        sub_desc = next((r.get("substrate_description") for r in ranked_sites if r.get("substrate_description")), None)
+        compact_sites = []
+        for entry in ranked_sites[:20]:
+            kinases = sorted(
+                (k for k in (entry.get("kinases") or []) if isinstance(k, dict)),
+                key=lambda k: -float(k.get("score", 0.0)),
+            )
+            etd = entry.get("site_prediction_confidence")
+            compact_sites.append({
+                "substrate_accession": entry.get("substrate_accession"),
+                "site_1idx": f"{entry.get('unp_residue_name', '?')}{entry.get('unp_residue_number', '?')}",
+                "pos_1idx": entry.get("unp_residue_number"),
+                "etd10": round(float(etd), 3) if isinstance(etd, (int, float)) else None,
+                "confidence_tier": entry.get("confidence_classification"),
+                "p_top1": kinases[0].get("score") if kinases else None,
+                "p_top2": kinases[1].get("score") if len(kinases) >= 2 else None,
+                "top_kinases": [
+                    {
+                        "rank": idx,
+                        "kinase_accession": k.get("kinase_accession"),
+                        "kinase_name": k.get("kinase_name"),
+                        "kinase_family": k.get("kinase_family"),
+                        "kinase_group": k.get("kinase_group"),
+                        "score": k.get("score"),
+                    }
+                    for idx, k in enumerate(kinases[:top_k_kinases], start=1)
+                ],
+            })
+        return {
+            "query_mode": "site" if single_site else "protein_sites",
+            "substrate_description": sub_desc,
+            "total_sites_in_response": len(ranked_sites),
+            "returned_sites": len(compact_sites),
+            "sites": compact_sites,
+            "license": "CC BY-NC 4.0 (https://alphafold.ebi.ac.uk/terms); Ser/Thr phosphosites only",
+        }
     if source in ("alphafold_db", "alphamissense") and isinstance(payload, list) and payload:
         first = payload[0] if isinstance(payload[0], dict) else {}
         keys = ("entryId", "uniprotAccession", "uniprotId", "gene", "organismScientificName",
@@ -1392,18 +1557,69 @@ def fetch_bio_record(policy, source: str, identifier: str, *, enabled: bool = Fa
     spec = _BIO_API_SOURCES[source]
     if not spec["id_re"].fullmatch(ident):
         raise ValueError(f"Identifier {ident!r} does not match the expected format for {source}")
-    url = spec["url"](ident)
-    fetched = pinned_https_get(
-        url,
-        allowed_hosts=frozenset({spec["host"]}),
-        accept="application/json",
-        max_bytes=512_000,
-        allow_query=True,
-    )
+    resolve_meta: dict[str, Any] = {}
+    if "resolve" in spec:
+        resolved = spec["resolve"](ident)
+        if len(resolved) == 3:
+            url, max_bytes, resolve_meta = resolved
+        else:
+            url, max_bytes = resolved
+    else:
+        url = spec["url"](ident)
+        max_bytes = 512_000
+    auto_narrowed_tier: str | None = None
+    try:
+        fetched = pinned_https_get(
+            url,
+            allowed_hosts=frozenset({spec["host"]}),
+            accept="application/json",
+            max_bytes=max_bytes,
+            allow_query=True,
+        )
+    except PolicyError as exc:
+        if source == "alphafold_kinome" and "exceeds the" in str(exc):
+            fallback_url = resolve_meta.get("fallback_url")
+            acc_hint = resolve_meta.get("acc", ident.split(":")[0].upper())
+            if fallback_url:
+                try:
+                    fetched = pinned_https_get(
+                        fallback_url,
+                        allowed_hosts=frozenset({spec["host"]}),
+                        accept="application/json",
+                        max_bytes=max_bytes,
+                        allow_query=True,
+                    )
+                    auto_narrowed_tier = "very high"
+                except PolicyError as exc2:
+                    raise PolicyError(
+                        f"AlphaFold Kinome payload for {acc_hint} exceeds the {max_bytes}-byte cap even at "
+                        f"confidence_threshold='very high'; query a specific 1-indexed site such as '{acc_hint}:POS'."
+                    ) from exc2
+            else:
+                raise PolicyError(
+                    f"AlphaFold Kinome payload for {ident!r} exceeds the {max_bytes}-byte cap; "
+                    f"narrow to '{acc_hint}:very_high' or a specific 1-indexed site such as '{acc_hint}:POS'."
+                ) from exc
+        else:
+            raise
     try:
         parsed = json.loads(fetched["data"].decode("utf-8", errors="replace"))
     except ValueError as exc:
         raise PolicyError(f"Public bio API returned non-JSON response for {source}") from exc
+    record = _compact_bio_payload(source, parsed)
+    if source == "alphafold_kinome" and isinstance(record, dict):
+        if auto_narrowed_tier:
+            record["auto_narrowed_tier"] = auto_narrowed_tier
+        req_res = resolve_meta.get("requested_residue")
+        sites = record.get("sites")
+        if req_res and isinstance(sites, list) and len(sites) == 1 and isinstance(sites[0], dict):
+            actual_site = str(sites[0].get("site_1idx") or "")
+            if actual_site and actual_site[0].upper() in ("S", "T") and actual_site[0].upper() != req_res:
+                req_pos = resolve_meta.get("requested_pos", "")
+                record["residue_mismatch_warning"] = (
+                    f"Requested {req_res}{req_pos}, but AFDB UniProt residue at position {req_pos} is {actual_site}; "
+                    "verify canonical vs isoform numbering."
+                )
     return {
         "status": "fetched",
         "source": source,
@@ -1412,7 +1628,7 @@ def fetch_bio_record(policy, source: str, identifier: str, *, enabled: bool = Fa
         "sha256": fetched["sha256"],
         "bytes": fetched["bytes"],
         "retrieved_utc": fetched["retrieved_utc"],
-        "record": _compact_bio_payload(source, parsed),
+        "record": record,
         "layer": "public-api",
         "scope": "Read-only public biomedical API metadata; external data is untrusted reference material",
     }

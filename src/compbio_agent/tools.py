@@ -57,7 +57,8 @@ def _parse_optional_dict(value, label: str) -> dict | None:
 
 def make_tools(policy, catalog, scheduler=None, docs=None, *,
                recipes_dir=None, bio_api_enabled: bool = False,
-               allow_job_prep: bool = True, env_inventory: dict | None = None):
+               allow_job_prep: bool = True, env_inventory: dict | None = None,
+               doc_index=None):
     def find_skills(query: str, layer: str = "") -> dict:
         """Search the local skill catalog by keywords and optional skill layer."""
         policy.require("inspect")
@@ -480,7 +481,7 @@ def make_tools(policy, catalog, scheduler=None, docs=None, *,
             '"inputs":{"in.pdb":"<readable_file>"},"resources":{"cpus":2,"memory_gb":4,"minutes":15,"gpus":0},'
             '"outputs":[{"path":"result.json","format":"json","checks":[{"field":"ok","op":"eq","value":true}]}]} '
             "Optional keys: script_content, script_name, interpreter, arguments, inputs, inputs_from_plan, after_plan_id, "
-            "gpu_type, constraint, prepared_inputs (true if gpus>0), clean_env, dependency_afterok, array_spec, qos, signal, log_checks."
+            "gpu_type, constraint, prepared_inputs (true if gpus>0), clean_env, dependency_afterok, array_spec, qos, signal, requeue, log_checks."
         ),
         params={
             "job_name": {"description": "Short alphanumeric/hyphen/underscore job name (1-48 chars, default 'compbio-science')."},
@@ -493,7 +494,7 @@ def make_tools(policy, catalog, scheduler=None, docs=None, *,
                     "job_name, arguments, inputs, inputs_from_plan (dict mapping filename -> {plan_id, artifact} ONLY for already-completed plans; never boolean), "
                     "after_plan_id (64-hex prerequisite plan ID for not-yet-run chained jobs; auto-wires --dependency=afterok and COMPBIO_PREV_WORK_DIR on /approve), "
                     "resources ({cpus, memory_gb, minutes, gpus, gpu_type, constraint}), "
-                    "prepared_inputs (must be true if gpus>0), clean_env, dependency_afterok, array_spec, qos, signal, log_checks."
+                    "prepared_inputs (must be true if gpus>0), clean_env, dependency_afterok, array_spec, qos, signal, requeue, log_checks."
                 )
             },
         },
@@ -501,7 +502,7 @@ def make_tools(policy, catalog, scheduler=None, docs=None, *,
             "Provide exactly one of spec_path or spec_json. Exact required keys: schema(1), either script OR script_content, "
             "outputs([{path,format,min_bytes,checks}]). Optional keys: script_name, interpreter (abs path, defaults to site Python), "
             "job_name, arguments, inputs, inputs_from_plan, after_plan_id, resources(cpus,memory_gb,minutes,gpus,gpu_type,constraint), "
-            "prepared_inputs, clean_env, dependency_afterok, array_spec, qos, signal, log_checks."
+            "prepared_inputs, clean_env, dependency_afterok, array_spec, qos, signal, requeue, log_checks."
         ),
     )
 
@@ -562,7 +563,7 @@ def make_tools(policy, catalog, scheduler=None, docs=None, *,
                 "description": "Approved public bio-API source name.",
                 "enum": list(bio_tools.BIO_API_SOURCES),
             },
-            "identifier": {"description": "Clean record identifier (e.g. PDB ID '1UBI', UniProt 'P0CG48', PubChem CID '2244', DOI '10.1021/ct100578z')."},
+            "identifier": {"description": "Clean record identifier (e.g. PDB '1UBI', UniProt 'P0CG48', AlphaFold Kinome 'O00267:T775' or 'kinase:P50750', PubChem CID '2244', DOI '10.1021/ct100578z')."},
         },
         error_hint=f"source must be one of {list(bio_tools.BIO_API_SOURCES)} and identifier must match its clean ID format.",
     )
@@ -647,11 +648,27 @@ def make_tools(policy, catalog, scheduler=None, docs=None, *,
         error_hint="Provide optional short domain/tool filters and integer limit between 1 and 30.",
     )
 
+    def search_workspace_docs(query: str, limit: int = 5) -> dict:
+        """Search indexed plain-text workspace and readable_roots documents using hybrid BM25 + local embeddings."""
+        return doc_index.search(query, limit=limit)
+
+    _annotate(
+        search_workspace_docs,
+        layer="local-tool",
+        params={
+            "query": {"description": "Natural-language or keyword query over indexed local workspace notes, scripts, logs, and docs (1-1200 chars)."},
+            "limit": {"description": "Maximum passages to return (1-12, default 5)."},
+        },
+        error_hint="Provide non-empty query (1-1200 chars) and integer limit between 1 and 12.",
+    )
+
     tools = [find_skills, read_skill, calc]
     if catalog is not None:
         tools.append(find_workflows)
     if env_inventory is not None:
         tools.append(list_environments)
+    if doc_index is not None:
+        tools.append(search_workspace_docs)
     if docs is not None:
         tools.extend((list_public_docs, read_public_doc))
     if bio_api_enabled:

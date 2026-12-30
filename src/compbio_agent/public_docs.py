@@ -137,7 +137,7 @@ class PublicDocs:
             raise PolicyError("Public documentation resolved to a non-public destination")
         connection = _PinnedHTTPSConnection(parsed.hostname, addresses[0])
         try:
-            connection.request("GET", parsed.path or "/", headers={"User-Agent": "CompBioAgent/0.1",
+            connection.request("GET", parsed.path or "/", headers={"User-Agent": "CompBioAgent/0.5",
                                                                       "Accept": "text/html,text/plain"})
             with connection.getresponse() as response:
                 if 300 <= response.status < 400:
